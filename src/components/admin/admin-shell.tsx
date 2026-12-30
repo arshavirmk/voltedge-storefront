@@ -60,23 +60,20 @@ function AdminNav({ active }: { active: AdminSection }) {
   };
 
   return (
-    <nav
-      aria-label="Admin navigation"
-      className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm"
-    >
-      <div className="flex items-center gap-2.5 px-2.5 pb-2 pt-1.5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-amber-400">
+    <nav aria-label="Admin navigation" className="border border-slate-300 bg-white">
+      <div className="flex items-center gap-2.5 border-b-2 border-navy-950 px-3.5 py-3">
+        <span className="flex size-8 shrink-0 items-center justify-center bg-navy-950 text-amber-400">
           <ShieldCheck size={16} aria-hidden="true" />
         </span>
         <div>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-700">
             Admin demo
           </p>
           <p className="text-xs font-bold text-navy-950">Store manager</p>
         </div>
       </div>
 
-      <ul className="flex gap-1 overflow-x-auto border-t border-slate-200 pt-2 lg:flex-col lg:gap-0.5 lg:overflow-visible">
+      <ul className="flex gap-1 overflow-x-auto p-2 lg:flex-col lg:gap-1 lg:overflow-visible">
         {NAV_ITEMS.map((item) => {
           const isActive = item.key === active;
           const Icon = item.icon;
@@ -86,10 +83,10 @@ function AdminNav({ active }: { active: AdminSection }) {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500",
+                  "flex items-center gap-2.5 whitespace-nowrap rounded-[2px] border-l-[3px] px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600",
                   isActive
-                    ? "bg-navy-950 text-white"
-                    : "text-slate-600 hover:bg-navy-50 hover:text-navy-950",
+                    ? "border-l-amber-500 bg-navy-950 text-white"
+                    : "border-l-transparent text-slate-600 hover:bg-canvas hover:text-navy-950",
                 )}
               >
                 <Icon
@@ -104,10 +101,10 @@ function AdminNav({ active }: { active: AdminSection }) {
         })}
       </ul>
 
-      <div className="mt-2.5 flex flex-col gap-0.5 border-t border-slate-200 pt-2.5">
+      <div className="flex flex-col gap-0.5 border-t border-slate-200 p-2">
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-navy-50 hover:text-navy-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          className="flex items-center gap-2.5 rounded-[2px] border-l-[3px] border-l-transparent px-3 py-2.5 text-sm font-bold text-slate-600 transition-colors hover:bg-canvas hover:text-navy-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
         >
           <Store size={16} className="text-slate-400" aria-hidden="true" />
           View storefront
@@ -115,7 +112,7 @@ function AdminNav({ active }: { active: AdminSection }) {
         <Button
           type="button"
           variant="ghost"
-          className="w-full justify-start whitespace-nowrap text-slate-600"
+          className="w-full justify-start whitespace-nowrap rounded-[2px] px-3 text-slate-600"
           onClick={handleSignOut}
         >
           <LogOut size={16} aria-hidden="true" />
@@ -131,27 +128,35 @@ function AdminSignInRequired() {
   const signInHref = `/admin/sign-in?redirect=${encodeURIComponent(pathname)}`;
 
   return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-card sm:p-10">
-      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-navy-50 text-navy-700">
+    <div className="relative mx-auto max-w-2xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
+      <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
+      <span className="flex size-14 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
         <Lock size={25} aria-hidden="true" />
       </span>
-      <h2 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+      <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
+        Admin demo / Locked
+      </p>
+      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950 sm:text-4xl">
         Admin sign-in required
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">
         The admin demo manages the local catalog, stock levels and order statuses. Sign in with the
         published admin credentials to continue.
       </p>
-      <div className="mx-auto mt-4 max-w-sm rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs">
-        <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">Email</p>
-        <p className="select-all break-all font-mono text-[12.5px] text-navy-950">{ADMIN_EMAIL}</p>
-        <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">
+      <div className="mt-5 border border-slate-300 bg-canvas px-4 py-3 text-left text-xs">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+          Email
+        </p>
+        <p className="mt-1 select-all break-all font-mono text-[12.5px] text-navy-950">
+          {ADMIN_EMAIL}
+        </p>
+        <p className="mt-3 border-t border-slate-200 pt-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
           Password
         </p>
-        <p className="select-all font-mono text-[12.5px] text-navy-950">{ADMIN_PASSWORD}</p>
+        <p className="mt-1 select-all font-mono text-[12.5px] text-navy-950">{ADMIN_PASSWORD}</p>
       </div>
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <ButtonLink href={signInHref} variant="secondary">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <ButtonLink href={signInHref}>
           Go to admin sign-in
           <ArrowRight size={16} aria-hidden="true" />
         </ButtonLink>
@@ -166,14 +171,15 @@ function AdminSignInRequired() {
 export function AdminLoadingSkeleton() {
   return (
     <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8" aria-hidden="true">
-      <div className="h-64 animate-pulse rounded-2xl bg-slate-200 lg:h-72" />
+      <div className="h-64 animate-pulse border border-slate-300 bg-slate-100 lg:h-72" />
       <div className="space-y-5">
+        <div className="h-28 animate-pulse border border-slate-300 bg-slate-200" />
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 4 }, (_, index) => (
-            <div key={index} className="h-28 animate-pulse rounded-2xl bg-slate-200" />
+            <div key={index} className="h-28 animate-pulse border border-slate-300 bg-slate-100" />
           ))}
         </div>
-        <div className="h-72 animate-pulse rounded-2xl bg-slate-100" />
+        <div className="h-72 animate-pulse border border-slate-300 bg-slate-200" />
       </div>
     </div>
   );

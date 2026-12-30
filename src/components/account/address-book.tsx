@@ -101,7 +101,7 @@ function AddressBookContent({ user }: { user: DemoUser }) {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.03em] text-navy-950">
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
             Saved addresses
           </h2>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
@@ -116,11 +116,11 @@ function AddressBookContent({ user }: { user: DemoUser }) {
       </div>
 
       {addresses.length === 0 ? (
-        <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-navy-50 text-navy-700">
+        <div className="mt-5 border border-slate-300 bg-white p-8 text-center sm:p-10">
+          <span className="mx-auto flex size-14 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
             <MapPin size={25} aria-hidden="true" />
           </span>
-          <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-navy-950">
+          <h3 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
             No saved addresses yet
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
@@ -138,8 +138,8 @@ function AddressBookContent({ user }: { user: DemoUser }) {
             <article
               key={address.id}
               className={cn(
-                "flex flex-col rounded-2xl border bg-white p-5 shadow-sm",
-                address.isDefault ? "border-navy-900 ring-1 ring-navy-900" : "border-slate-200",
+                "flex flex-col border bg-white p-5",
+                address.isDefault ? "border-navy-950 ring-1 ring-inset ring-navy-950" : "border-slate-300",
               )}
             >
               <div className="flex items-start justify-between gap-3">
@@ -162,7 +162,7 @@ function AddressBookContent({ user }: { user: DemoUser }) {
               </address>
 
               {deletingId === address.id ? (
-                <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3.5">
+                <div className="mt-4 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 p-3.5">
                   <p className="text-xs font-semibold leading-relaxed text-red-800">
                     Remove {address.label}? Orders already placed keep their delivery details.
                   </p>
@@ -186,7 +186,7 @@ function AddressBookContent({ user }: { user: DemoUser }) {
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3.5">
                   <Button
                     type="button"
                     variant="outline"
@@ -324,7 +324,7 @@ function AddressFormModal({
         {submitError ? (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-800"
+            className="mb-4 flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
           >
             <CircleAlert size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
             <span>{submitError}</span>
@@ -456,7 +456,7 @@ function AddressFormModal({
           <input
             type="checkbox"
             disabled={isCurrentDefault}
-            className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-navy-900 disabled:opacity-60"
+            className="mt-0.5 size-4 shrink-0 rounded-[2px] border-slate-300 accent-navy-950 disabled:opacity-60"
             {...register("isDefault")}
           />
           <span>

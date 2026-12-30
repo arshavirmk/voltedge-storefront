@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { CatalogSkeleton } from "@/components/catalog/catalog-skeleton";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHero } from "@/components/ui/page-hero";
 import { CATEGORIES } from "@/data/categories";
 import { SEED_PRODUCTS } from "@/data/products";
 import { hasNoindexCatalogParams, type SearchParamsRecord } from "@/lib/catalog-query";
@@ -14,6 +14,21 @@ import { buildPageMetadata } from "@/lib/seo";
 const SHOP_TITLE = "Shop All Electrical Supplies";
 const SHOP_DESCRIPTION =
   "Browse 28 electrical supplies across circuit protection, cables, LED lighting, wiring devices, test tools and power distribution. Filter by brand, price and stock.";
+
+const TRUST_POINTS = [
+  {
+    icon: Truck,
+    label: "Free standard shipping over $250",
+  },
+  {
+    icon: ShieldCheck,
+    label: "Clear specs on every listing",
+  },
+  {
+    icon: RotateCcw,
+    label: "30-day demo returns",
+  },
+];
 
 interface ShopPageProps {
   searchParams: Promise<SearchParamsRecord>;
@@ -53,46 +68,34 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     <>
       <JsonLd data={structuredData} />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="container-page relative py-8 sm:py-11">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop all" }]} />
+      <PageHero
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Shop all" }]}
+        label={`Catalog / ${SEED_PRODUCTS.length} products · ${CATEGORIES.length} categories`}
+        title="Shop all electrical supplies"
+        description="Circuit protection, cables, lighting, wiring devices, tools and power distribution — each listing with its specs, stock and demo reviews upfront. Use the filters to narrow the line card in seconds."
+        size="lg"
+        titleTransform="normal"
+      />
 
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
-            <div className="max-w-2xl">
-              <p className="eyebrow text-amber-600">
-                <span className="font-mono text-[10px] font-bold text-slate-500">Catalog</span>
-                {SEED_PRODUCTS.length} products · {CATEGORIES.length} categories
-              </p>
-              <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] text-navy-950 sm:text-[2.6rem]">
-                Shop all electrical supplies
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                Circuit protection, cables, lighting, wiring devices, tools and power distribution — each
-                listing with its specs, stock and demo reviews upfront. Use the filters to narrow the line
-                card in seconds.
-              </p>
-            </div>
-
-            <ul className="hidden shrink-0 flex-col gap-2.5 text-xs font-semibold text-slate-600 sm:flex">
-              <li className="flex items-center gap-2">
-                <Truck size={15} className="text-amber-600" aria-hidden="true" />
-                Free standard shipping over $250
-              </li>
-              <li className="flex items-center gap-2">
-                <ShieldCheck size={15} className="text-amber-600" aria-hidden="true" />
-                Clear specs on every listing
-              </li>
-              <li className="flex items-center gap-2">
-                <RotateCcw size={15} className="text-amber-600" aria-hidden="true" />
-                30-day demo returns
-              </li>
-            </ul>
-          </div>
-        </div>
+      <section aria-label="Catalog benefits" className="border-b border-slate-300 bg-white">
+        <ul className="container-page grid sm:grid-cols-3">
+          {TRUST_POINTS.map((point) => (
+            <li
+              key={point.label}
+              className="flex items-center gap-3.5 border-b border-slate-200 py-4 last:border-b-0 sm:border-b-0 sm:border-l sm:border-slate-200 sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center border border-slate-300 bg-canvas text-navy-950">
+                <point.icon size={17} aria-hidden="true" />
+              </span>
+              <span className="text-[13px] font-semibold leading-snug text-slate-700">
+                {point.label}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="bg-canvas pb-20 pt-8 sm:pt-10">
+      <section className="bg-canvas pb-20 pt-8 sm:pb-24 sm:pt-10">
         <div className="container-page">
           <Suspense fallback={<CatalogSkeleton />}>
             <CatalogBrowser basePath="/shop" />

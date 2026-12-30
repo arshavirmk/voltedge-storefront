@@ -19,21 +19,22 @@ export function Logo({
       className={cn("group inline-flex shrink-0 items-center gap-2.5", className)}
     >
       <svg
-        viewBox="0 0 40 40"
+        viewBox="0 0 36 36"
         className={cn(
-          "size-9 shrink-0 transition-transform duration-200 group-hover:-rotate-3",
-          light ? "drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]" : "shadow-[0_6px_14px_-6px_rgba(7,21,37,0.55)] rounded-[10px]",
+          "size-9 shrink-0 transition-transform duration-300 ease-out group-hover:scale-[1.04]",
+          light && "ring-1 ring-white/20",
         )}
         aria-hidden="true"
       >
-        <rect width="40" height="40" rx="10" fill="#071525" />
-        <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5" />
-        <path d="M22.9 6.5 10.2 22.9h7.9L16.6 33.5 29.8 16.8h-8L22.9 6.5Z" fill="#FBBF24" />
+        <rect width="36" height="36" fill="#161916" />
+        <rect x="0" y="0" width="5" height="36" fill="#e84a1c" />
+        <path d="M23.4 5.5 12.2 19.1h6.9l-2.8 11.4 12.1-15.6h-7.1l2.1-9.4Z" fill="#ff6b3d" />
+        <path d="M8 31h24" stroke="#fbfaf5" strokeOpacity="0.35" strokeWidth="1" />
       </svg>
       <span className="flex flex-col">
         <span
           className={cn(
-            "font-display text-[21px] font-extrabold leading-none tracking-[-0.045em]",
+            "font-display text-[22px] font-extrabold leading-none tracking-[-0.035em]",
             light ? "text-white" : "text-navy-950",
           )}
         >
@@ -41,7 +42,7 @@ export function Logo({
         </span>{" "}
         <span
           className={cn(
-            "mt-1 text-[8px] font-extrabold uppercase leading-none tracking-[0.25em]",
+            "mt-1 text-[8px] font-extrabold uppercase leading-none tracking-[0.24em]",
             light ? "text-slate-400" : "text-slate-500",
           )}
         >

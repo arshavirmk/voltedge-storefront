@@ -35,7 +35,7 @@ export function NewsletterForm({ className }: { className?: string }) {
     return (
       <div
         className={cn(
-          "flex items-start gap-3 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3.5 text-sm text-emerald-100",
+          "flex items-start gap-3 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-4 py-3.5 text-sm text-emerald-50",
           className,
         )}
         role="status"
@@ -69,9 +69,9 @@ export function NewsletterForm({ className }: { className?: string }) {
           }}
           aria-invalid={status === "error"}
           aria-describedby={status === "error" ? errorId : undefined}
-          className="h-11 border-white/20 bg-white/10 text-white placeholder:text-slate-400 hover:border-white/40 focus:bg-white/15"
+          className="h-11 rounded-[3px] border-white/25 bg-white/10 text-white placeholder:text-slate-300 hover:border-white/50 focus:bg-white/15"
         />
-        <Button type="submit" className="h-11 shrink-0 px-5">
+        <Button type="submit" className="h-11 shrink-0 rounded-[3px] px-5">
           Subscribe
           <ArrowRight size={16} aria-hidden="true" />
         </Button>

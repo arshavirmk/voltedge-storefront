@@ -14,27 +14,27 @@ export type ButtonVariant =
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const baseClasses =
-  "inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-lg font-sans font-bold tracking-[-0.01em] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55";
+  "inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-md border font-sans font-bold tracking-[-0.005em] transition-[background-color,border-color,color,transform] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55 active:translate-y-px";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-amber-400 text-navy-950 shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_24px_-12px_rgba(245,158,11,0.9)] hover:bg-amber-300 active:bg-amber-500 focus-visible:outline-navy-950",
+    "border-amber-500 bg-amber-500 text-black hover:border-amber-400 hover:bg-amber-400 active:bg-amber-600 focus-visible:outline-navy-950",
   secondary:
-    "bg-navy-950 text-white shadow-[0_10px_24px_-14px_rgba(7,21,37,0.8)] hover:bg-navy-800 active:bg-navy-900 focus-visible:outline-amber-500",
+    "border-navy-950 bg-navy-950 text-white hover:border-navy-800 hover:bg-navy-800 active:bg-navy-700 focus-visible:outline-amber-600",
   outline:
-    "border border-slate-300 bg-white text-navy-900 hover:border-navy-900 hover:bg-navy-50 active:bg-navy-100 focus-visible:outline-amber-500",
+    "border-slate-300 bg-white text-navy-950 hover:border-navy-950 hover:bg-navy-50 active:bg-navy-100 focus-visible:outline-amber-600",
   ghost:
-    "text-navy-800 hover:bg-navy-50 hover:text-navy-950 active:bg-navy-100 focus-visible:outline-amber-500",
+    "border-transparent text-navy-900 hover:bg-navy-50 hover:text-navy-950 active:bg-navy-100 focus-visible:outline-amber-600",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 focus-visible:outline-amber-500",
+    "border-red-700 bg-red-700 text-white hover:border-red-800 hover:bg-red-800 active:bg-red-900 focus-visible:outline-red-700",
   light:
-    "bg-white text-navy-950 hover:bg-slate-100 active:bg-slate-200 focus-visible:outline-amber-400",
+    "border-white bg-white text-navy-950 hover:border-slate-100 hover:bg-slate-100 active:bg-slate-200 focus-visible:outline-amber-400",
   "outline-light":
-    "border border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/10 active:bg-white/15 focus-visible:outline-amber-400",
+    "border-white/30 bg-transparent text-white hover:border-white hover:bg-white/10 active:bg-white/15 focus-visible:outline-amber-400",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-[13px]",
+  sm: "h-9 px-4 text-[13px]",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-[15px]",
   icon: "size-10 p-0",

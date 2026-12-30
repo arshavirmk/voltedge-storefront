@@ -80,7 +80,7 @@ function ProfileContent({ user }: { user: DemoUser }) {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-xl font-extrabold tracking-[-0.03em] text-navy-950">
+        <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
           Profile & security
         </h2>
         <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
@@ -92,12 +92,12 @@ function ProfileContent({ user }: { user: DemoUser }) {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <section
           aria-labelledby="profile-details-heading"
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          className="border border-slate-300 border-t-2 border-t-navy-950 bg-white p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3
               id="profile-details-heading"
-              className="font-display text-base font-bold tracking-[-0.02em] text-navy-950"
+              className="font-display text-[16px] font-extrabold uppercase tracking-[-0.005em] text-navy-950"
             >
               Profile details
             </h3>
@@ -110,7 +110,7 @@ function ProfileContent({ user }: { user: DemoUser }) {
             {submitError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-800"
+                className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
               >
                 <CircleAlert size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
                 <span>{submitError}</span>
@@ -169,16 +169,17 @@ function ProfileContent({ user }: { user: DemoUser }) {
         </section>
 
         <div className="space-y-5">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
+          <section className="border border-slate-300 bg-white p-4 sm:p-5">
+            <span className="flex size-10 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
               <Lock size={18} aria-hidden="true" />
             </span>
-            <h3 className="mt-3 font-display text-base font-bold tracking-[-0.02em] text-navy-950">
+            <h3 className="mt-3.5 font-display text-[16px] font-extrabold uppercase tracking-[-0.005em] text-navy-950">
               Demo account & security
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
               This account exists only in this browser. Its password is kept as a local obfuscation
-              digest — not encryption or production-grade hashing — and is never sent to a server.
+              digest &mdash; not encryption or production-grade hashing &mdash; and is never sent to a
+              server.
             </p>
             <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600">
               <li className="flex items-start gap-2">
@@ -187,7 +188,7 @@ function ProfileContent({ user }: { user: DemoUser }) {
               </li>
               <li className="flex items-start gap-2">
                 <ShieldCheck size={14} className="mt-px shrink-0 text-emerald-600" aria-hidden="true" />
-                <span>Never reuse a real password — the published demo credentials are safe to share.</span>
+                <span>Never reuse a real password &mdash; the published demo credentials are safe to share.</span>
               </li>
               <li className="flex items-start gap-2">
                 <ShieldCheck size={14} className="mt-px shrink-0 text-emerald-600" aria-hidden="true" />
@@ -196,8 +197,8 @@ function ProfileContent({ user }: { user: DemoUser }) {
             </ul>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="font-display text-base font-bold tracking-[-0.02em] text-navy-950">
+          <section className="border border-slate-300 bg-white p-4 sm:p-5">
+            <h3 className="font-display text-[16px] font-extrabold uppercase tracking-[-0.005em] text-navy-950">
               Need a clean slate?
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">

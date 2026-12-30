@@ -1,104 +1,113 @@
-# VoltEdge — Project Progress Checkpoint
+# VoltEdge — Project Progress & Verification Log
 
-> Durable state file. Read this first after any context compaction or new session.
-> Update after every phase. Do not record secrets or personal data.
+> Engineering record for the VoltEdge “Panel Schedule” redesign and portfolio demo release. See [`README.md`](../README.md) for setup, demo limitations, credentials, and deployment notes.
 
 ## Project
-- **Goal:** Premium, production-quality English/LTR/USD e-commerce portfolio demo for the fictional electrical brand **VoltEdge**.
-- **Workspace:** project root (`voltedge-ecommerce-demo`); Git repository initialized on branch `main` for the initial release commit. No remote configured.
-- **Status:** **Complete and verified** — storefront, cart, demo checkout, local customer accounts, local admin, content pages, SEO, accessibility, tests, screenshots, and documentation are delivered. The initial commit exists locally on `main`; push/deploy/publish have not been performed and require explicit approval.
-- **Constraints:** No commit/push/publish/deploy without explicit approval. No paid services. English only, LTR, USD. Demo auth/admin must be clearly local-only. Never fabricate verification results. No secrets or personal data.
 
-## Final stack and decisions
-- Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 6 strict, Tailwind CSS v4, Lucide icons, Fontsource Sora + Manrope.
-- Single persisted Zustand store (`src/store/demo-store.ts`, storage key `voltedge-demo-v1`, skipHydration + client rehydrate) with pure domain modules in `src/lib/*`; all money in integer cents.
-- React Hook Form + Zod 4 for forms; custom modal + toast providers; system Chrome for Playwright.
-- Real Pexels photography processed locally with `sharp`; credited in `src/data/image-credits.ts`, `/image-credits`, and `CREDITS.md`.
-- Playwright uses `channel: "chrome"` with webServer `npm run start -- -p 3100`; requires `npm run build` before E2E. Single worker/parallel file groups, trace retain-on-failure.
-- `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` and is read at build time for canonical/OG/JSON-LD/sitemap/robots.
-- Vitest config renamed to `vitest.config.mts` to remove the Vite CJS/ESM config warning.
-- Screenshot script expects a running server on `http://localhost:3000` (or `SCREENSHOT_BASE_URL`), waits for toasts to clear before capture, and outputs 22 JPGs into `docs/screenshots/`.
+- **Goal:** A production-quality, English/LTR/USD e-commerce portfolio demo for the fictional electrical brand **VoltEdge**.
+- **Status:** **Release-ready and verified** — storefront, cart, simulated checkout, local customer accounts, local admin, content pages, SEO, accessibility, tests, screenshots, Render configuration, and documentation are complete. Public repository: `https://github.com/arshavirmk/voltedge-storefront` (not yet deployed).
+- **Demo boundaries:** VoltEdge is fictional. The application runs entirely in the browser with `localStorage`; it has no backend, real authentication, payments, email, inventory service, or order fulfillment. Nothing in this repository processes real transactions.
+- **License:** Source code is available under the [MIT License](../LICENSE). Pexels photography remains subject to the [Pexels License](https://www.pexels.com/license/) and is credited in [`CREDITS.md`](../CREDITS.md) and at `/image-credits`.
 
-## Business rules (implemented + tested)
+## Stack and design decisions
+
+- Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 6 strict, Tailwind CSS v4, Lucide icons, Fontsource Archivo Variable (display) + Manrope (body).
+- “Panel Schedule” art direction: graphite ink, warm paper surfaces, signal orange, numbered section markers, hard rules, condensed Archivo display, asymmetric photography, and restrained CSS-first motion (route enter + RevealObserver + hover/transform states) with `prefers-reduced-motion` fallbacks. Utility names such as `navy-*` are retained in Tailwind tokens but mapped to graphite.
+- Single persisted Zustand store (`src/store/demo-store.ts`, storage key `voltedge-demo-v1`, `skipHydration` + client rehydrate) with pure domain modules in `src/lib/*`; all money is stored in integer cents.
+- React Hook Form + Zod 4 for forms; custom accessible modal and toast providers; system Chrome for Playwright.
+- Real Pexels photography processed locally with `sharp` and saved as optimized JPEGs, credited in `src/data/image-credits.ts`, `/image-credits`, and `CREDITS.md`.
+- Playwright uses `channel: "chrome"` with a webServer running `npm run start -- -p 3100`; E2E requires `npm run build` first. Traces are retained on failure.
+- `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` and is read at build time for canonical/OG/JSON-LD/sitemap/robots URLs. Set it to the public origin and rebuild before hosting.
+- Vitest is configured in `vitest.config.mts`; 38 screenshots (26 desktop + 12 mobile) are generated by `scripts/screenshots.mjs` against a running server on port 3000 (or `SCREENSHOT_BASE_URL`).
+- Render deployment preparation lives in `render.yaml` (Node Web Service, `npm ci && npm run build`, `npm run start -- -H 0.0.0.0 -p $PORT`, health check `/`, and a prompted `NEXT_PUBLIC_SITE_URL`). No Render service has been created or deployed.
+
+## Business rules
+
 - Discounts (one at a time): `VOLT10` 10% off merchandise; `POWER25` $25 off when merchandise subtotal ≥ $200; `FREESHIP` free standard shipping (Express still $49.99).
 - Shipping: Standard $24.99, free when discounted merchandise ≥ $250; Express $49.99. Tax: 8.25% demo estimate on discounted merchandise only.
-- Order placement revalidates contact + cart stock, snapshots prices, decrements stock, saves the order, clears the cart, sets `lastOrderId`. Max quantity per cart line is 99.
-- Admin status changes append history and never alter stock. Deleting a product removes it from carts but keeps order snapshots.
-- Account order history = orders with `userId` plus guest orders matching the account email.
-- Seed: 28 products / 7 categories / 8 brands / 12 sample orders (4 belong to demo user `usr_demo`; `VE-10001`–`VE-10012`). Demo ratings/reviews are seeded illustrative content.
-- Demo credentials: customer `demo@voltedge.example` / `VoltDemo2026!`; admin `admin@voltedge.example` / `AdminDemo2026!`. Password digest is local obfuscation only, not real security.
-- Stock edge cases: low stock — LumaTouch smart switch (5), installation test kit (4), main distribution switchboard (2); out of stock — right-angle gear motor (0). Primary demo product: `din-rail-miniature-circuit-breaker` (`prd_001`, SKU `BP-MCB1P20`, 140 stock, $18.50).
-- Product form image default: `/images/library/circuit-protection.jpg`; image picker library includes category photos under `/images/library/` and product photos under `/images/products/`.
+- Order placement revalidates contact and cart stock, snapshots prices, decrements stock, saves the order, clears the cart, and sets `lastOrderId`. Maximum quantity per cart line is 99.
+- Admin status changes append history and never alter stock. Deleting a product removes it from carts while preserving order snapshots.
+- Account order history includes orders with a matching `userId` plus guest orders matching the account email.
+- Seed data: 28 products, 7 categories, 8 brands, and 12 sample orders (`VE-10001`–`VE-10012`; 4 belong to demo user `usr_demo`). Ratings and reviews are illustrative demo content.
+- Demo credentials: customer `demo@voltedge.example` / `VoltDemo2026!`; admin `admin@voltedge.example` / `AdminDemo2026!`. Passwords are locally obfuscated with a non-cryptographic digest for demo realism only — never reuse the pattern for real authentication.
+- Stock edge cases: low stock — LumaTouch smart switch (5), installation test kit (4), main distribution switchboard (2); out of stock — right-angle gear motor (0). Primary demo product: `din-rail-miniature-circuit-breaker` (`prd_001`, SKU `BP-MCB1P20`, $18.50, 140 stock).
+- Product form image default: `/images/library/circuit-protection.jpg`; image library includes category photos under `/images/library/` and product photos under `/images/products/`.
 - New order number format: `VE-261230-NAEU` (`/^VE-[0-9]{6}-[A-Z0-9]+$/`).
 
-## SEO and accessibility policy (implemented)
-- Indexable: `/`, `/shop` (bare), `/categories/[slug]`, `/product/[slug]`, `/brands`, `/about`, `/faq`, `/shipping-returns`, `/image-credits`.
+## SEO and accessibility
+
+- Indexable: `/`, bare `/shop`, `/categories/[slug]`, `/product/[slug]`, `/brands`, `/about`, `/faq`, `/shipping-returns`, `/image-credits`.
 - `noindex, follow`: filtered/searched/sorted/offer/paginated `/shop` URLs (canonical `/shop`) and all transactional/account/admin/auth pages.
-- Sitemap has 42 `<loc>` entries (7 static + 7 categories + 28 products). Root canonical `http://localhost:3000` (no trailing slash); subpages `http://localhost:3000/<path>`.
-- JSON-LD: home Organization/WebSite; product Product/Offer/BreadcrumbList (no aggregateRating/review); FAQ FAQPage/Question/Answer/BreadcrumbList; category CollectionPage/ItemList/BreadcrumbList; content pages BreadcrumbList. Product page OG image is its product photo; default is `/images/og-image.jpg` (>100 KB, generated by `scripts/generate-og.mjs`).
-- Sitemap, robots, metadata, and JSON-LD are built from seed catalog/data; browser-local admin edits never affect them.
-- Contrast tokens in `src/app/globals.css` `@theme`: `--color-slate-500: #5d6e86` and `--color-amber-600: #bb4d00`; `text-slate-400` is reserved for dark surfaces/decorative icons/hover; normal logo accent is `text-amber-700`.
-- Accessibility structure: skip link; Rating outer span `role="img"`; catalog active filters `role="group"`; cart link accessible name `${cartCount} Cart, ${cartCount} item(s)` with explicit space text node between badge and label; Logo accessible name `"VoltEdge Electrical Supply home"` with explicit space text node between wordmark and tagline (fixes axe `visibleVirtual` concatenation that produced `1cart` / `voltedgeelectrical` tokens).
-- Axe scans use tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, `wcag22aa`; helper `expectNoA11yViolations` is in `tests/e2e/helpers.ts`.
+- Sitemap contains 42 `<loc>` entries (7 static + 7 categories + 28 products). Canonical host defaults to `http://localhost:3000`; subpages use `/<path>`.
+- JSON-LD: home Organization/WebSite; product Product/Offer/BreadcrumbList (no aggregateRating or review); FAQ FAQPage/Question/Answer/BreadcrumbList; category CollectionPage/ItemList/BreadcrumbList; content pages BreadcrumbList. Product Open Graph images use the product photo; the default is `/images/og-image.jpg` (generated by `scripts/generate-og.mjs`).
+- Sitemap, robots, metadata, and JSON-LD are generated from seed data at build time; browser-local admin edits never affect them.
+- Contrast tokens in `src/app/globals.css` `@theme`: graphite ink `--color-navy-950: #161916`; warm steel `--color-slate-500: #626057`; signal orange `--color-amber-500: #e84a1c` with darker `--color-amber-600: #bf350d` and `--color-amber-700: #95290a` for text on paper. Small or body text on `amber-500` surfaces uses solid `text-black` without opacity modifiers to clear WCAG AA with margin. `text-slate-400` is reserved for dark surfaces, decorative icons, and hover states.
+- Accessibility structure: skip link; rating stars expose `role="img"`; catalog active filters use `role="group"`; cart link announces its item count; logo wordmark and tagline expose a readable accessible name. Axe scans use `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, and `wcag22aa` tags via `tests/e2e/helpers.ts`.
 
 ## Completed work
-- [x] Environment verified: Node 24.19.0, npm 11.17.0, Google Chrome available.
-- [x] Foundation/config created (`package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `.gitignore`, `.env.example`, `vitest.config.mts`, `playwright.config.ts`).
-- [x] 38 Pexels source photos processed with sharp into product sets (28 × 2 views), category tiles (7), application images (8), editorial images (4), image-library photos (7) + manifest, and generated brand OG image. 84 optimized image files in `public/images`.
-- [x] Domain/data/store: `src/lib/*`, `src/types/index.ts`, `src/data/*`, `src/store/demo-store.ts`, `src/store/use-demo-store.tsx`; 57 unit tests.
-- [x] Shared UI/layout/design system: header + mega menu + mobile nav + search dialog, footer, buttons, fields, badges, modal, toasts, logo, rating, quantity stepper, breadcrumbs, product card.
-- [x] Storefront pages: home, `/shop`, `/categories/[slug]`, `/product/[slug]`, `/brands`, `/about`, `/faq`, `/shipping-returns`, `/image-credits`, branded 404.
-- [x] Cart and demo checkout: promo codes, quantity/stock guards, shipping methods, totals, order confirmation.
-- [x] Local auth/account: register, sign-in/out, guarded account pages, overview, order history/detail, address book, profile update. Admin session independent from customer session.
-- [x] Local admin: guarded sign-in/dashboard/products/orders, product CRUD with image-library modal, order search/filter, status workflow, reset demo data.
-- [x] SEO routes/assets: `sitemap.xml`, `robots.txt`, manifest, icon, OG image, JSON-LD components.
-- [x] Modal overflow bug fixed in `src/components/ui/modal.tsx` (tall image-library dialog scrolls internally on desktop and mobile).
-- [x] E2E/SEO/a11y fixes completed:
-  - `tests/e2e/account.spec.ts` exact text match `"Seeded sample order"`.
-  - `tests/e2e/helpers.ts` `PersistedState.products` uses `images: Array<{ src: string; alt: string; label: string }>`.
-  - `tests/e2e/admin.spec.ts` image assertion accepts `/images/(library|products)/...`; SKU validation regex tolerates the UTF-8 en dash in `Use 3–24 uppercase letters, numbers, or hyphens.`.
-  - `tests/e2e/seo-a11y.spec.ts` OG assertions accept actual product/category photos where applicable.
-  - Axe contrast remediation (token overrides + targeted `text-slate-400`/`text-slate-500` changes), Rating `role="img"`, active-filter `role="group"`, search button aria-label removed, logo/cart accessible-name fixes.
-- [x] Screenshot script fixed to wait for toast clear before the cart capture; all 22 screenshots generated and spot-checked (home, shop, product, cart, checkout, admin dashboard, account, mobile).
-- [x] Documentation delivered: `README.md`, `CREDITS.md` (38 Pexels photo credits), `docs/PROGRESS.md`, screenshots in `docs/screenshots/`.
-- [x] Cleanup completed: removed `.tmp/`, `.playwright-mcp/`, `test-results/`; `.gitignore` covers build/test/scratch/env artifacts and `*.tsbuildinfo`.
 
-## Verification log (actual)
-- **2026-12-30 — final verification:**
-  - `npm run verify`: lint clean, typecheck clean, Vitest **4 files / 57 tests passed**, Next production build **55 pages** succeeded.
-  - `npx playwright test`: **46/46 passed** (52.3s) — 21 functional/SEO tests + 25 axe accessibility scans (public pages, cart/checkout, account, admin).
-  - `npm run screenshots`: **22/22 saved** (~2 MB total).
-  - Earlier unit run after Vitest `.mts` rename: 57/57 passed with no Vite warning.
-- **2026-12-29:** Domain/store tests 57/57 passed; initial build + lint + typecheck clean after app implementation.
+- [x] Project scaffold, domain modules, 28-product seed catalog, 7 categories, 8 brands, 12 sample orders, and 57 unit tests.
+- [x] 38 Pexels source photographs processed into optimized product (28 × 2 views), category (7), application (8), editorial (4), image-library (7), and Open Graph assets.
+- [x] “Panel Schedule” foundation: Archivo Variable + Manrope, theme tokens and surface utilities, route-enter template, RevealObserver, and reduced-motion handling.
+- [x] Shared components: header with mega menu, mobile drawer, and `Ctrl/Cmd K` search; footer; logo; buttons; badges; form controls; modal; toasts; newsletter form; quantity stepper; product card; breadcrumbs; `PageHero` with exact-case title support.
+- [x] Storefront pages: homepage, `/shop`, `/categories/[slug]`, `/product/[slug]`, `/brands`, `/about`, `/faq`, `/shipping-returns`, `/image-credits`, and branded 404.
+- [x] Cart, promo codes, shipping methods, tax, simulated checkout, and order confirmation with stock revalidation and order snapshots.
+- [x] Local registration, sign-in/out, guarded account pages, overview, order history/detail, address book, profile update, and an independent admin session.
+- [x] Admin dashboard, product CRUD with image-library picker, order search/filter, status workflow, and demo reset.
+- [x] SEO assets: sitemap, robots, manifest, icon, OG image, JSON-LD; generated from seed data.
+- [x] Accessibility/responsive remediation: solid-black text on signal-orange surfaces, fixed `/shipping-returns` (`min-w-0` grid child) and `/image-credits` (wrapped usage badges) mobile overflow, intentional inner table scrolling, and inner modal scrolling. Final account/admin mobile fixes added single-column grids and `min-w-0` to `AccountLayout` and `AdminDashboard`.
+- [x] E2E coverage for storefront, purchase flow, accounts, admin, SEO, and axe accessibility contracts.
+- [x] 38 desktop/mobile screenshots (26 desktop + 12 mobile, including mobile FAQ) regenerated from the final production build with `scripts/screenshots.mjs`.
+- [x] Publication hardening: `.gitignore` coverage for local tooling, credentials, and internal notes; no secrets or personal data in tracked/untracked release files; README rewritten as a detailed portfolio presentation with all 38 screenshots; Render Blueprint added; 121 images checked (83 in `public/images/` + 38 screenshots) with no EXIF/XMP/IPTC metadata (ICC color profile only on 39 generated/OG images); MIT license, credits, and deployment notes finalized.
+
+## Verification log
+
+- **2026-12-30 — final release verification:**
+  - `npm run lint`: clean. `npm run typecheck`: clean.
+  - `npm run test`: **4 files / 57 tests passed**.
+  - Production build: **55 pages** succeeded after the account/admin responsive fixes (no further code changes after that build).
+  - `npm run test:e2e`: **46/46 passed** — 21 functional/SEO tests + **25 axe WCAG 2.2 A/AA scans**.
+  - `npm audit`: **0 known vulnerabilities**.
+  - Browser/responsive audit: **27 routes × 2 viewports** (1440×900 and 390×844, 54 scans) — zero horizontal page overflow, zero broken images, one `h1`, one `main`, and a skip link on every route. Runtime logs were clean except the expected 404 document response on `/missing-route` and an aborted RSC prefetch during client navigation.
+  - `npm run screenshots`: **38/38 saved** (~4.1 MB; 26 desktop + 12 mobile) against the running production server on port 3000, without restarting it.
+  - Image metadata scan: **121 checked** (83 in `public/images/` + 38 in `docs/screenshots/`), 0 with EXIF/XMP/IPTC; ICC color profile only on 39 generated/OG images.
+  - `README.md` rewritten and `render.yaml` added; Render deployment not performed.
+- **2026-12-30 — post-redesign verification (interim 22-screenshot pass):**
+  - `npm run verify`: ESLint clean, TypeScript clean, Vitest **4 files / 57 tests passed**, production build **55 pages** succeeded.
+  - `npm run test:e2e`: **46/46 passed** — 21 functional/SEO tests + **25 axe WCAG 2.2 A/AA scans**. The first post-redesign run exposed two contrast failures (homepage orange trade-offers band and About orange line-card box); both were fixed and the suite reran clean.
+  - Production responsive/console audit: **22 public routes × 2 viewports** (390×844 and 1440×900, 44 scans) — zero horizontal page overflow, console errors/warnings, broken images, or heading/landmark issues.
+  - `npm run screenshots`: **22/22 saved** (~2 MB total), reflecting the redesign.
+  - Signed-in `/account/profile` smoke check: title `Profile & security`, no mojibake, clean layout.
+  - Publication-hardening re-check: `npm run verify` passed (57/57 unit tests, 55-page build); `npm run test:e2e` passed (46/46, including 25 axe scans); `scripts/generate-og.mjs` produced a 1200×630 JPEG (119,997 bytes); all 105 images in `public/images/` and `docs/screenshots/` contain no EXIF/XMP/IPTC metadata.
+- **2026-12-30 — pre-redesign baseline:**
+  - `npm run verify`: lint and typecheck clean, 57/57 unit tests, 55-page build.
+  - `npm run test:e2e`: 46/46 passed, including 25 axe scans.
 
 ## Commands
+
 - `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run verify`, `npm run test:e2e`, `npm run screenshots`.
-- Playwright: run `npm run build` first; config starts production server on port 3100. Screenshots: start production server on port 3000, then `npm run screenshots`.
+- Playwright runs against a production server on port 3100 (`npm run build` first). Screenshot capture expects a server on port 3000.
 
 ## Key files
+
 - `README.md` — overview, screenshots, setup, demo credentials/walkthrough, verification, structure, limitations.
-- `CREDITS.md` — 38 Pexels image credits table + license note.
-- `docs/screenshots/` — 22 portfolio screenshots.
-- `docs/PROGRESS.md` — this checkpoint.
-- `src/app/` — all routes, `globals.css`, `layout.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts`, `not-found.tsx`.
-- `src/components/` — `account`, `admin`, `cart`, `catalog`, `checkout`, `layout`, `product`, `providers`, `seo`, `ui`.
-- `src/data/` — `products.ts` (28 products), `categories.ts`, `brands.ts`, `seed-orders.ts`, `users.ts`, `content.ts`, `image-credits.ts`, `image-library.ts`.
-- `src/lib/` — `pricing.ts`, `orders.ts`, `catalog.ts`, `catalog-query.ts`, `validation.ts`, `seo.ts`, `format.ts`, `id.ts`, `account.ts`.
+- `CREDITS.md` — 38 Pexels image credits and license note.
+- `docs/screenshots/` — 38 portfolio screenshots (26 desktop + 12 mobile).
+- `render.yaml` — Render Blueprint for deployment (prepared, not yet applied).
+- `src/app/` — routes, `globals.css`, `layout.tsx`, `template.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts`, `icon.svg`, `not-found.tsx`.
+- `src/components/` — `account`, `admin`, `cart`, `catalog`, `checkout`, `layout`, `motion`, `product`, `providers`, `seo`, and `ui`.
+- `src/data/` — `products.ts`, `categories.ts`, `brands.ts`, `seed-orders.ts`, `users.ts`, `content.ts`, `image-credits.ts`, `image-library.ts`.
+- `src/lib/` — pricing, orders, catalog queries, validation, SEO, formatting, IDs, account helpers.
 - `src/store/demo-store.ts`, `src/store/use-demo-store.tsx`, `src/types/index.ts`.
-- `tests/unit/*.test.ts` (4 files, 57 tests); `tests/e2e/{helpers,storefront,purchase,account,admin,seo-a11y}.spec.ts` (46 Playwright tests).
+- `tests/unit/*.test.ts` (4 files, 57 tests); `tests/e2e/*.spec.ts` (46 Playwright tests).
 - `scripts/prepare-images.mjs`, `scripts/generate-og.mjs`, `scripts/screenshots.mjs`.
-- `playwright.config.ts`, `vitest.config.mts`, `package.json`, `.env.example`, `.gitignore`.
 
-## Known limitations (documented in README)
-- Browser-only persistence and auth; clearing localStorage starts fresh; no server sync or multi-user support.
-- Demo password digest is local obfuscation only; no real security.
-- No real payments, email, tax remittance, shipping carriers, or inventory service.
-- Admin edits are browser-local and do not change server-rendered SEO metadata/JSON-LD/sitemap.
-- Stock photos are representative of similar electrical equipment, not actual VoltEdge products; specs, ratings, reviews, prices, and stock are illustrative.
-- Playwright/screenshot scripts target installed Google Chrome.
-- No remote configured; nothing pushed, deployed, or published. The initial commit exists only in the local repository on `main`.
+## Known limitations
 
-## Next steps (awaiting explicit user approval)
-1. Add and push to a remote repository only if requested (create the remote with the user's chosen host/visibility; no remote is configured now).
-2. Deploy to a hosting provider only if requested; set `NEXT_PUBLIC_SITE_URL` to the production origin and rebuild.
-3. No known blocking bugs remain. Optional future enhancements (server persistence, real auth/payments) are out of scope for this demo.
+- **Browser-only persistence:** cart, accounts, catalog edits, and orders live in `localStorage`; clearing storage or switching browsers starts fresh. There is no server sync or multi-user support.
+- **Not real authentication:** demo password digests are local non-cryptographic obfuscation only.
+- **No real commerce:** no payment gateway, email delivery, tax remittance, shipping carrier, or inventory service is connected.
+- **Admin edits are local:** browser-local admin changes do not alter server-rendered SEO metadata, JSON-LD, sitemap, or robots output.
+- **Representative content:** stock photos show similar electrical equipment, not actual VoltEdge products; specs, ratings, reviews, prices, and inventory are illustrative.
+- **Deployment configuration and status:** `render.yaml` prepares a Render Web Service, but no deployment exists yet. Set `NEXT_PUBLIC_SITE_URL` to the public origin and rebuild so canonical, Open Graph, JSON-LD, sitemap, and robots URLs point to the live host.
+- **Browser dependency:** Playwright and screenshot scripts target installed Google Chrome (`channel: "chrome"`), not bundled Chromium.

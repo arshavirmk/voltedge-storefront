@@ -88,7 +88,7 @@ export function Modal({
           "flex flex-col overflow-hidden bg-white",
           variant === "drawer"
             ? "drawer-enter h-full"
-            : "modal-enter max-h-[min(90dvh,880px)] rounded-2xl shadow-2xl",
+            : "modal-enter max-h-[min(90dvh,880px)] border border-slate-300 shadow-[var(--shadow-float)]",
         )}
       >
         {hideHeader ? null : (
@@ -108,7 +108,7 @@ export function Modal({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="-mr-1 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-navy-950"
+              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-transparent text-slate-600 transition hover:border-slate-300 hover:bg-canvas hover:text-navy-950"
             >
               <X size={18} aria-hidden="true" />
             </button>

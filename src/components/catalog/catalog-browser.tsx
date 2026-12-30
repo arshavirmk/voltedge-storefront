@@ -47,14 +47,15 @@ interface CatalogBrowserProps {
   fixedCategory?: CategorySlug;
 }
 
-const filterLabelClass = "text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500";
+const filterLabelClass =
+  "font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-600";
 
 function filterRowClass(selected: boolean): string {
   return cn(
-    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors",
+    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[3px] border-l-2 px-2.5 py-2 text-left text-[13px] transition-colors",
     selected
-      ? "bg-navy-950 font-bold text-white"
-      : "text-slate-700 hover:bg-navy-50 hover:text-navy-950",
+      ? "border-amber-500 bg-navy-950 font-bold text-white"
+      : "border-transparent text-slate-700 hover:border-slate-300 hover:bg-canvas hover:text-navy-950",
   );
 }
 
@@ -313,13 +314,13 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
           onClick={() => setFiltersOpen((previous) => !previous)}
           aria-expanded={filtersOpen}
           aria-controls="catalog-filters"
-          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-navy-950 lg:hidden"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-navy-950 transition hover:border-navy-950 lg:hidden"
         >
           <span className="flex items-center gap-2">
             <SlidersHorizontal size={16} aria-hidden="true" />
             Filters &amp; refinements
             {activeFacetCount > 0 ? (
-              <span className="rounded-full bg-navy-950 px-2 py-0.5 text-[10px] font-extrabold leading-4 text-white">
+              <span className="rounded-[2px] bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold leading-4 text-black">
                 {activeFacetCount}
               </span>
             ) : null}
@@ -334,7 +335,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         <div
           id="catalog-filters"
           className={cn(
-            "mt-3 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 lg:mt-0 lg:block lg:max-h-[calc(100vh-146px)] lg:overflow-y-auto lg:overscroll-contain lg:pr-4",
+            "mt-3 space-y-6 rounded-md border border-slate-300 bg-white p-5 lg:mt-0 lg:block lg:max-h-[calc(100vh-146px)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-none lg:border-0 lg:border-t-2 lg:border-navy-950 lg:bg-transparent lg:p-0 lg:pb-2 lg:pt-5 lg:pr-4",
             filtersOpen ? "block" : "hidden",
           )}
         >
@@ -455,7 +456,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
           </div>
 
           {hasActiveFilters ? (
-            <div className="border-t border-slate-100 pt-4">
+            <div className="border-t border-slate-300 pt-4">
               <Button type="button" variant="outline" size="sm" onClick={clearAll} className="w-full">
                 Clear all filters
               </Button>
@@ -488,7 +489,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                 type="button"
                 onClick={() => applyPatch({ q: undefined, page: 1 })}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-navy-900"
+                className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2px] text-slate-500 transition hover:bg-navy-950 hover:text-white"
               >
                 <X size={15} aria-hidden="true" />
               </button>
@@ -499,7 +500,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
           </Button>
         </form>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 sm:px-5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-slate-300 py-3 sm:mt-5">
           <p role="status" aria-live="polite" className="text-sm text-slate-600">
             {results.total === 0 ? (
               "No products found"
@@ -547,17 +548,17 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                 key={chip.key}
                 type="button"
                 onClick={chip.onRemove}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white py-1.5 pl-3 pr-2 text-xs font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-navy-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white py-1.5 pl-2.5 pr-2 text-xs font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-canvas"
               >
                 {chip.label}
-                <X size={12} className="text-slate-400" aria-hidden="true" />
+                <X size={12} className="text-slate-500" aria-hidden="true" />
                 <span className="sr-only">Remove filter</span>
               </button>
             ))}
             <button
               type="button"
               onClick={clearAll}
-              className="cursor-pointer rounded-full px-2 py-1.5 text-xs font-bold text-navy-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-navy-950"
+              className="cursor-pointer rounded-[3px] px-2 py-1.5 text-xs font-bold text-navy-800 underline decoration-amber-500 decoration-2 underline-offset-4 transition hover:text-amber-700"
             >
               Clear all
             </button>
@@ -565,8 +566,8 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         ) : null}
 
         {results.items.length === 0 ? (
-          <div className="mt-5 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-navy-50 text-navy-700">
+          <div className="mt-5 flex flex-col items-center justify-center rounded-md border border-dashed border-slate-300 bg-canvas px-6 py-14 text-center">
+            <span className="flex size-14 items-center justify-center border border-slate-300 bg-white text-navy-700">
               <PackageSearch size={26} aria-hidden="true" />
             </span>
             <h2 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-navy-950">
@@ -583,7 +584,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         ) : (
           <div
             className={cn(
-              "mt-5 grid grid-cols-1 gap-x-5 gap-y-7 transition-opacity duration-200 sm:grid-cols-2 xl:grid-cols-3",
+              "mt-6 grid grid-cols-1 gap-x-5 gap-y-10 transition-opacity duration-200 sm:grid-cols-2 xl:grid-cols-3",
               isPending && "opacity-60",
             )}
           >
@@ -599,7 +600,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
               type="button"
               onClick={() => goToPage(results.page - 1)}
               disabled={results.page <= 1}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-300"
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white px-3.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-300"
             >
               <ChevronLeft size={16} aria-hidden="true" />
               Previous
@@ -614,7 +615,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                   aria-current={current ? "page" : undefined}
                   aria-label={`Page ${pageNumber}`}
                   className={cn(
-                    "size-10 cursor-pointer rounded-lg border text-sm font-bold transition",
+                    "size-10 cursor-pointer rounded-[3px] border text-sm font-bold transition",
                     current
                       ? "border-navy-950 bg-navy-950 text-white"
                       : "border-slate-300 bg-white text-navy-900 hover:border-navy-900",
@@ -628,7 +629,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
               type="button"
               onClick={() => goToPage(results.page + 1)}
               disabled={results.page >= results.totalPages}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-300"
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white px-3.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-300"
             >
               Next
               <ChevronRight size={16} aria-hidden="true" />

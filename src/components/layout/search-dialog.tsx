@@ -88,7 +88,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             aria-label="Search products"
             aria-invalid={showMinLength}
             aria-describedby={showMinLength ? "site-search-min" : undefined}
-            className="h-12 border-slate-300 pl-11 pr-4 text-[15px] shadow-sm"
+            className="h-12 rounded-[3px] border-slate-300 pl-11 pr-4 text-[15px]"
             autoComplete="off"
             spellCheck={false}
           />
@@ -110,7 +110,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   key={suggestion}
                   type="button"
                   onClick={() => applySuggestion(suggestion)}
-                  className="cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-navy-800 transition hover:border-navy-300 hover:bg-navy-50"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-navy-800 transition hover:border-navy-950 hover:bg-navy-950 hover:text-white focus-visible:outline-navy-950"
                 >
                   {suggestion}
                 </button>
@@ -118,7 +118,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             </div>
           </div>
         ) : visibleResults.length > 0 ? (
-          <ul className="mt-4 space-y-1" aria-label="Search results">
+          <ul className="mt-4 border-t border-slate-200" aria-label="Search results">
             {visibleResults.map((product) => {
               const image = product.images[0];
               const onSale = product.compareAtPriceCents !== null && product.compareAtPriceCents > product.priceCents;
@@ -127,9 +127,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   <Link
                     href={`/product/${product.slug}`}
                     onClick={onClose}
-                    className="flex items-center gap-3.5 rounded-xl p-2.5 transition-colors hover:bg-navy-50"
+                    className="flex items-center gap-3.5 border-b border-slate-200 px-1 py-3 transition-colors hover:bg-canvas"
                   >
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-[2px] border border-slate-200 bg-slate-100">
                       <Image
                         src={image?.src ?? "/images/editorial/hero.jpg"}
                         alt=""
@@ -139,7 +139,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
+                      <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-700">
                         {BRAND_MAP[product.brand]?.name ?? product.brand}
                       </span>
                       <span className="mt-0.5 block truncate text-sm font-bold text-navy-950">
@@ -162,7 +162,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             })}
           </ul>
         ) : (
-          <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center" role="status">
+          <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-canvas px-4 py-6 text-center" role="status">
             <p className="text-sm font-bold text-navy-950">No matches for “{trimmed}”</p>
             <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
               Try a shorter keyword, a brand name or a product SKU. You can also browse the full catalog with
@@ -171,7 +171,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
           <p className="text-xs text-slate-500" aria-live="polite">
             {isSearchable
               ? matches.length > 6

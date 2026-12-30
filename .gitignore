@@ -19,17 +19,28 @@ next-env.d.ts
 /blob-report
 /playwright/.cache
 
-# local tooling / scratch / caches
+# local tooling / scratch / caches / internal notes
 /.tmp/
 /.playwright-mcp/
+/.opencode/
+/.claude/
+/.cursor/
+/.vscode/
+/.idea/
+/Nikoopipe_Audit/
 /tmp/
 /temp/
 /.cache/
 /.eslintcache
+*.code-workspace
+*.har
+*.trace.zip
 
 # local env files
 .env
 .env.*
+.envrc
+.direnv/
 !.env.example
 
 # credentials and secrets
@@ -37,9 +48,17 @@ next-env.d.ts
 *.key
 *.p12
 *.pfx
+*.ppk
+*.jks
+*.keystore
 secrets/
 credentials*.json
 service-account*.json
+.npmrc
+.yarnrc
+.yarnrc.*
+.netrc
+.git-credentials
 
 # local databases
 *.db

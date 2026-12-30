@@ -134,18 +134,22 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
 
   if (isEdit && !existing) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-card sm:p-10">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-navy-50 text-navy-700">
+      <div className="relative mx-auto max-w-xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
+        <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
+        <span className="flex size-14 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
           <Package size={25} aria-hidden="true" />
         </span>
-        <h2 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+        <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
+          Catalog register / Missing
+        </p>
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950">
           Product not found
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">
           This product is not in the local demo catalog. It may have been deleted, or the demo data
           may have been reset in this browser.
         </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <ButtonLink href="/admin/products" variant="secondary">
             Back to products
           </ButtonLink>
@@ -222,10 +226,10 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
 
   return (
     <>
-      <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-2 border-b border-slate-300 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/admin/products"
-          className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-navy-800 hover:text-navy-950 hover:underline"
+          className="inline-flex items-center gap-1.5 self-start rounded-sm text-xs font-bold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:decoration-navy-950"
         >
           <ArrowLeft size={15} aria-hidden="true" />
           Back to products
@@ -233,38 +237,46 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
         {existing ? (
           <p className="text-xs text-slate-500">
             Editing <span className="font-bold text-navy-950">{existing.name}</span>
-            <span className="mx-1.5 text-slate-300">·</span>
+            <span className="mx-1.5 text-slate-300">/</span>
             <span className="font-mono text-[11.5px]">{existing.sku}</span>
           </p>
         ) : (
-          <p className="text-xs text-slate-500">New catalog entry · not saved yet</p>
+          <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-slate-500">
+            New catalog entry / Not saved yet
+          </p>
         )}
       </div>
 
       <form
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_330px] xl:items-start"
+        className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start"
       >
         <div className="space-y-5">
           {submitError ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+              className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] font-medium leading-relaxed text-red-900"
             >
-              <CircleAlert size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
+              <CircleAlert size={17} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
               <span>{submitError}</span>
             </div>
           ) : null}
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
-              Product basics
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Names, copy and classification shown across the storefront and product page.
-            </p>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <section className="border border-slate-300 bg-white">
+            <div className="border-b border-slate-300 bg-canvas/60 px-5 py-4 sm:px-6">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+                01 / Listing
+              </p>
+              <h2 className="mt-1 font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
+                Product basics
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Names, copy and classification shown across the storefront and product page.
+              </p>
+            </div>
+            <div className="p-5 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-2">
               <FormField
                 label="Product name"
                 htmlFor="product-name"
@@ -368,16 +380,23 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
                 />
               </FormField>
             </div>
+            </div>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
-              Features &amp; specifications
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Structured details are rendered as a checklist and a spec table on the product page.
-            </p>
-            <div className="mt-5 space-y-4">
+          <section className="border border-slate-300 bg-white">
+            <div className="border-b border-slate-300 bg-canvas/60 px-5 py-4 sm:px-6">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+                02 / Technical
+              </p>
+              <h2 className="mt-1 font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
+                Features &amp; specifications
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Structured details are rendered as a checklist and a spec table on the product page.
+              </p>
+            </div>
+            <div className="p-5 sm:p-6">
+            <div className="space-y-4">
               <FormField
                 label="Key features"
                 htmlFor="product-features"
@@ -430,21 +449,26 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
                 />
               </FormField>
             </div>
+            </div>
           </section>
         </div>
 
         <aside className="space-y-5 xl:sticky xl:top-[122px]">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+          <section className="border border-slate-300 border-t-[3px] border-t-amber-500 bg-white p-5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+              Visual / Library
+            </p>
+            <h2 className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
               Product image
             </h2>
-            <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+            <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden border border-slate-300 bg-canvas">
               {imageValue ? (
                 <Image
                   src={imageValue}
                   alt={selectedImage ? `Preview of ${selectedImage.label}` : "Selected product image"}
                   fill
-                  sizes="(min-width: 1280px) 290px, 100vw"
+                  sizes="(min-width: 1280px) 300px, 100vw"
+                  loading="eager"
                   className="object-cover"
                 />
               ) : (
@@ -474,8 +498,11 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+          <section className="border border-slate-300 bg-white p-5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+              03 / Commercial
+            </p>
+            <h2 className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
               Pricing &amp; stock
             </h2>
             <div className="mt-4 space-y-4">
@@ -537,14 +564,17 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+          <section className="border border-slate-300 bg-white p-5">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+              04 / Merchandising
+            </p>
+            <h2 className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
               Merchandising
             </h2>
             <div className="mt-4 space-y-2.5">
               <label
                 htmlFor="product-is-new"
-                className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 transition-colors hover:border-slate-300"
+                className="flex cursor-pointer items-start gap-2.5 border border-slate-200 bg-canvas/50 px-3 py-2.5 transition-colors hover:border-navy-300"
               >
                 <input
                   id="product-is-new"
@@ -561,7 +591,7 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
               </label>
               <label
                 htmlFor="product-is-best-seller"
-                className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 transition-colors hover:border-slate-300"
+                className="flex cursor-pointer items-start gap-2.5 border border-slate-200 bg-canvas/50 px-3 py-2.5 transition-colors hover:border-navy-300"
               >
                 <input
                   id="product-is-best-seller"
@@ -578,7 +608,7 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
               </label>
               <label
                 htmlFor="product-is-featured"
-                className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 transition-colors hover:border-slate-300"
+                className="flex cursor-pointer items-start gap-2.5 border border-slate-200 bg-canvas/50 px-3 py-2.5 transition-colors hover:border-navy-300"
               >
                 <input
                   id="product-is-featured"
@@ -596,7 +626,10 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="border border-slate-300 border-t-[3px] border-t-amber-500 bg-white p-5">
+            <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+              Save / Local browser only
+            </p>
             <Button type="submit" variant="secondary" size="lg" className="w-full">
               {existing ? (
                 <>
@@ -678,7 +711,7 @@ function ImageLibraryModal({
         </p>
 
         {images.length === 0 ? (
-          <p className="mt-8 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-600">
+          <p className="mt-8 border border-dashed border-slate-300 bg-canvas px-4 py-8 text-center text-sm text-slate-600">
             No library images match &ldquo;{query.trim()}&rdquo;. Try a different search term.
           </p>
         ) : (
@@ -692,13 +725,13 @@ function ImageLibraryModal({
                     aria-pressed={selected}
                     onClick={() => onSelect(image.src)}
                     className={cn(
-                      "group block w-full cursor-pointer overflow-hidden rounded-xl border bg-white text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500",
+                      "group block w-full cursor-pointer overflow-hidden border bg-white text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500",
                       selected
                         ? "border-navy-950 ring-2 ring-navy-950 ring-offset-2"
-                        : "border-slate-200 hover:border-navy-400",
+                        : "border-slate-300 hover:border-navy-900",
                     )}
                   >
-                    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-canvas">
                       <Image
                         src={image.src}
                         alt=""
@@ -707,7 +740,7 @@ function ImageLibraryModal({
                         className="object-cover transition duration-300 group-hover:scale-[1.03]"
                       />
                       {selected ? (
-                        <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-navy-950 text-white shadow-sm">
+                        <span className="absolute right-2 top-2 flex size-6 items-center justify-center bg-navy-950 text-amber-400 shadow-sm">
                           <Check size={13} aria-hidden="true" />
                         </span>
                       ) : null}

@@ -46,13 +46,16 @@ export function AccountLayout({
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-8">
-      <aside className="lg:sticky lg:top-[122px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start lg:gap-8">
+      <aside className="min-w-0 lg:sticky lg:top-[122px]">
         <nav
           aria-label="Account navigation"
-          className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm"
+          className="border border-slate-300 bg-white"
         >
-          <ul className="flex gap-1 overflow-x-auto lg:flex-col lg:gap-0.5 lg:overflow-visible">
+          <p className="border-b-2 border-navy-950 px-3.5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-700">
+            Account / Menu
+          </p>
+          <ul className="flex gap-1 overflow-x-auto p-2 lg:flex-col lg:gap-1 lg:overflow-visible">
             {NAV_ITEMS.map((item) => {
               const isActive = item.key === active;
               const Icon = item.icon;
@@ -62,10 +65,10 @@ export function AccountLayout({
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500",
+                      "flex items-center gap-2.5 whitespace-nowrap rounded-[2px] border-l-[3px] px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600",
                       isActive
-                        ? "bg-navy-950 text-white"
-                        : "text-slate-600 hover:bg-navy-50 hover:text-navy-950",
+                        ? "border-l-amber-500 bg-navy-950 text-white"
+                        : "border-l-transparent text-slate-600 hover:bg-canvas hover:text-navy-950",
                     )}
                   >
                     <Icon
@@ -79,11 +82,11 @@ export function AccountLayout({
               );
             })}
           </ul>
-          <div className="mt-2.5 border-t border-slate-200 pt-2.5">
+          <div className="border-t border-slate-200 p-2">
             <Button
               type="button"
               variant="ghost"
-              className="w-full justify-start whitespace-nowrap text-slate-600"
+              className="w-full justify-start whitespace-nowrap rounded-[2px] px-3 text-slate-600"
               onClick={handleSignOut}
             >
               <LogOut size={16} aria-hidden="true" />

@@ -9,8 +9,6 @@ import {
   Phone,
   Search,
   ShoppingCart,
-  Sparkles,
-  Truck,
   UserRound,
   X,
 } from "lucide-react";
@@ -22,10 +20,12 @@ import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { Modal } from "@/components/ui/modal";
 import { CATEGORIES } from "@/data/categories";
-import { getCategoryIcon } from "@/lib/category-icons";
 import { getCategoryCounts } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { useDemoStore, useStoreHydrated } from "@/store/use-demo-store";
+
+const navLinkClass =
+  "group relative inline-flex items-center gap-1.5 px-3 py-2 font-display text-[15px] font-bold leading-none text-slate-700 transition-colors after:absolute after:inset-x-3 after:-bottom-[2px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-amber-500 after:transition-transform after:duration-300 hover:text-navy-950 hover:after:scale-x-100";
 
 function DesktopNavLink({
   href,
@@ -43,10 +43,7 @@ function DesktopNavLink({
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors",
-        active ? "bg-navy-50 text-navy-950" : "text-slate-600 hover:bg-navy-50 hover:text-navy-950",
-      )}
+      className={cn(navLinkClass, active && "text-navy-950 after:scale-x-100")}
     >
       {children}
     </Link>
@@ -64,6 +61,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
 
   const megaRef = useRef<HTMLDivElement>(null);
@@ -79,6 +77,20 @@ export function SiteHeader() {
     setMobileOpen(false);
     setSearchOpen(false);
   }
+
+  useEffect(() => {
+    let frame = 0;
+    const handleScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setScrolled(window.scrollY > 12));
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (!megaOpen) return;
@@ -127,11 +139,11 @@ export function SiteHeader() {
   const shopActive = pathname === "/shop";
 
   return (
-    <header className="sticky top-0 z-40">
+    <header className="sticky top-0 z-40" data-scrolled={scrolled}>
       <div className="bg-navy-950 text-slate-300">
-        <div className="container-page flex h-9 items-center justify-between gap-4 text-[11.5px] font-medium">
+        <div className="container-page flex h-8 items-center justify-between gap-4 text-[11.5px] font-medium">
           <p className="flex min-w-0 items-center gap-2">
-            <Truck size={13} className="shrink-0 text-amber-400" aria-hidden="true" />
+            <span className="size-1.5 shrink-0 bg-amber-500" aria-hidden="true" />
             <span className="truncate">
               Free standard shipping on orders over <span className="font-bold text-white">$250</span>
             </span>
@@ -140,7 +152,7 @@ export function SiteHeader() {
             <span className="text-slate-400">Demo store — no real orders or payments</span>
             <Link
               href="/admin/sign-in"
-              className="rounded-sm font-semibold text-slate-200 underline-offset-4 transition hover:text-white hover:underline"
+              className="rounded-sm font-semibold text-slate-200 underline-offset-4 transition hover:text-amber-400 hover:underline"
             >
               Admin demo
             </Link>
@@ -148,15 +160,22 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
-        <div className="container-page flex h-[70px] items-center justify-between gap-3 sm:gap-5">
+      <div
+        className={cn(
+          "border-b bg-white transition-[border-color,box-shadow] duration-300",
+          scrolled
+            ? "border-slate-300 shadow-[0_16px_36px_-30px_rgba(22,25,22,0.65)]"
+            : "border-slate-200",
+        )}
+      >
+        <div className="container-page flex h-[68px] items-center justify-between gap-3 sm:gap-5">
           <div className="flex min-w-0 items-center gap-2 lg:gap-7">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-navy-900 transition hover:bg-navy-50 lg:hidden"
+              className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-navy-900 transition-colors hover:bg-navy-950 hover:text-white lg:hidden"
             >
               <Menu size={21} aria-hidden="true" />
             </button>
@@ -176,16 +195,15 @@ export function SiteHeader() {
                 aria-controls="categories-mega-menu"
                 onClick={() => setMegaOpen((previous) => !previous)}
                 className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors",
-                  categoriesActive || megaOpen
-                    ? "bg-navy-50 text-navy-950"
-                    : "text-slate-600 hover:bg-navy-50 hover:text-navy-950",
+                  navLinkClass,
+                  "cursor-pointer",
+                  (categoriesActive || megaOpen) && "text-navy-950 after:scale-x-100",
                 )}
               >
                 Categories
                 <ChevronDown
-                  size={15}
-                  className={cn("transition-transform duration-200", megaOpen && "rotate-180")}
+                  size={14}
+                  className={cn("transition-transform duration-300", megaOpen && "rotate-180")}
                   aria-hidden="true"
                 />
               </button>
@@ -193,32 +211,34 @@ export function SiteHeader() {
               {megaOpen ? (
                 <div
                   id="categories-mega-menu"
-                  className="modal-enter absolute left-0 top-full z-50 mt-3 w-[min(76vw,740px)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-float)]"
+                  className="modal-enter absolute left-0 top-full z-50 mt-4 w-[min(78vw,760px)] overflow-hidden rounded-lg border border-slate-300 bg-white shadow-[var(--shadow-float)]"
                 >
-                  <div className="grid grid-cols-[1.35fr_0.75fr]">
-                    <div className="p-3.5">
-                      <p className="px-3 pb-2 pt-1 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-slate-500">
-                        Shop by category
+                  <div className="grid grid-cols-[1.4fr_0.72fr]">
+                    <div className="p-4">
+                      <p className="flex items-center justify-between px-2 pb-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                        Circuit directory
+                        <span className="font-semibold normal-case tracking-normal">
+                          {CATEGORIES.length} categories
+                        </span>
                       </p>
-                      <ul className="grid grid-cols-2 gap-0.5">
-                        {CATEGORIES.map((category) => {
-                          const Icon = getCategoryIcon(category.slug);
+                      <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+                        {CATEGORIES.map((category, index) => {
                           const count = categoryCounts[category.slug];
                           return (
                             <li key={category.slug}>
                               <Link
                                 href={`/categories/${category.slug}`}
                                 onClick={closeMega}
-                                className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-navy-50"
+                                className="group/item flex items-center gap-3 rounded-[3px] px-2 py-2.5 transition-colors hover:bg-navy-950 focus-visible:bg-navy-950 focus-visible:text-white"
                               >
-                                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-amber-400 transition-colors group-hover:bg-amber-400 group-hover:text-navy-950">
-                                  <Icon size={17} aria-hidden="true" />
+                                <span className="font-mono text-[10px] font-bold text-amber-700 transition-colors group-hover/item:text-amber-400">
+                                  {String(index + 1).padStart(2, "0")}
                                 </span>
-                                <span className="min-w-0">
-                                  <span className="block truncate text-[13px] font-bold text-navy-950">
+                                <span className="min-w-0 flex-1">
+                                  <span className="block truncate font-display text-[14px] font-bold leading-tight text-navy-950 transition-colors group-hover/item:text-white">
                                     {category.shortName}
                                   </span>
-                                  <span className="block text-[11px] text-slate-500">
+                                  <span className="mt-0.5 block text-[11px] text-slate-500 transition-colors group-hover/item:text-slate-300">
                                     {count} {count === 1 ? "product" : "products"}
                                   </span>
                                 </span>
@@ -227,37 +247,40 @@ export function SiteHeader() {
                           );
                         })}
                       </ul>
-                      <div className="mt-2 border-t border-slate-100 px-3 pt-3">
+                      <div className="mt-2 border-t border-slate-200 px-2 pt-3">
                         <Link
                           href="/shop"
                           onClick={closeMega}
-                          className="inline-flex items-center gap-1.5 rounded-sm text-[13px] font-bold text-navy-900 transition hover:text-amber-700"
+                          className="group/all inline-flex items-center gap-1.5 rounded-sm text-[13px] font-bold text-navy-950 transition hover:text-amber-700"
                         >
                           Browse the full catalog
-                          <ArrowRight size={14} aria-hidden="true" />
+                          <ArrowRight
+                            size={14}
+                            className="transition-transform group-hover/all:translate-x-0.5"
+                            aria-hidden="true"
+                          />
                         </Link>
                       </div>
                     </div>
 
-                    <div className="relative flex flex-col justify-between overflow-hidden bg-navy-950 p-6 text-white">
-                      <div className="blueprint-grid absolute inset-0 opacity-80" aria-hidden="true" />
-                      <div className="relative">
-                        <p className="eyebrow text-amber-400">
-                          <Sparkles size={13} aria-hidden="true" />
-                          Start here
+                    <div className="relative flex flex-col justify-between overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-6 text-white">
+                      <div>
+                        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-400">
+                          Quick routes
                         </p>
-                        <p className="mt-3 font-display text-xl font-bold leading-tight tracking-[-0.03em]">
+                        <p className="type-condensed mt-3 text-[2rem] leading-[0.92]">
                           The essentials, ready to spec.
                         </p>
-                        <p className="mt-2 text-[13px] leading-relaxed text-slate-300">
-                          Top-rated components and the newest arrivals, hand-picked for busy crews.
+                        <p className="mt-3 text-[13px] leading-relaxed text-slate-300">
+                          Jump straight to frequently specified components or the newest additions to the
+                          line card.
                         </p>
                       </div>
-                      <div className="relative mt-6 space-y-2">
+                      <div className="mt-8 border-t border-white/15 pt-3">
                         <Link
                           href="/shop?sort=rating"
                           onClick={closeMega}
-                          className="flex items-center justify-between rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-[13px] font-bold text-white transition hover:border-amber-400/60 hover:bg-white/10"
+                          className="flex items-center justify-between border-b border-white/10 py-2.5 text-[13px] font-bold text-white transition hover:text-amber-400"
                         >
                           Shop top-rated
                           <ArrowRight size={14} className="text-amber-400" aria-hidden="true" />
@@ -265,7 +288,7 @@ export function SiteHeader() {
                         <Link
                           href="/shop?sort=newest"
                           onClick={closeMega}
-                          className="flex items-center justify-between rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-[13px] font-bold text-white transition hover:border-amber-400/60 hover:bg-white/10"
+                          className="flex items-center justify-between py-2.5 text-[13px] font-bold text-white transition hover:text-amber-400"
                         >
                           See new arrivals
                           <ArrowRight size={14} className="text-amber-400" aria-hidden="true" />
@@ -282,7 +305,7 @@ export function SiteHeader() {
             </DesktopNavLink>
             <DesktopNavLink href="/shop?availability=on_sale">
               Offers
-              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.08em] text-amber-800">
+              <span className="rounded-[2px] bg-amber-500 px-1.5 py-0.5 text-[9px] font-extrabold uppercase leading-none tracking-[0.08em] text-black">
                 Sale
               </span>
             </DesktopNavLink>
@@ -291,15 +314,15 @@ export function SiteHeader() {
             </DesktopNavLink>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
             <button
               type="button"
               onClick={openSearch}
-              className="hidden h-10 w-44 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-left text-[13px] text-slate-500 transition hover:border-slate-300 hover:bg-white md:flex xl:w-56"
+              className="hidden h-10 w-44 cursor-pointer items-center gap-2 rounded-[3px] border border-slate-300 bg-white px-3 text-left text-[13px] font-semibold text-slate-600 transition hover:border-navy-950 hover:text-navy-950 md:flex xl:w-56"
             >
-              <Search size={16} aria-hidden="true" />
+              <Search size={15} aria-hidden="true" />
               <span className="flex-1 truncate">Search products…</span>
-              <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-sans text-[10px] font-bold leading-none text-slate-500">
+              <kbd className="rounded-[2px] border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-sans text-[10px] font-bold leading-none text-slate-500">
                 Ctrl K
               </kbd>
             </button>
@@ -307,18 +330,18 @@ export function SiteHeader() {
               type="button"
               onClick={openSearch}
               aria-label="Search products"
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg text-navy-900 transition hover:bg-navy-50 md:hidden"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-navy-900 transition-colors hover:bg-navy-950 hover:text-white md:hidden"
             >
-              <Search size={20} aria-hidden="true" />
+              <Search size={19} aria-hidden="true" />
             </button>
 
             <Link
               href="/account"
               aria-label="Account"
               title="Account"
-              className="inline-flex size-10 items-center justify-center rounded-lg text-navy-900 transition hover:bg-navy-50"
+              className="inline-flex size-10 items-center justify-center rounded-md text-navy-900 transition-colors hover:bg-navy-950 hover:text-white"
             >
-              <UserRound size={20} aria-hidden="true" />
+              <UserRound size={19} aria-hidden="true" />
             </Link>
 
             <Link
@@ -328,14 +351,15 @@ export function SiteHeader() {
                   ? `${cartCount} Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`
                   : "Cart"
               }
-              className="relative inline-flex h-10 items-center gap-2 rounded-lg px-2.5 text-navy-900 transition hover:bg-navy-50"
+              className="relative inline-flex h-10 items-center gap-2 rounded-md px-2.5 text-navy-900 transition-colors hover:bg-navy-950 hover:text-white"
             >
               <span className="relative">
-                <ShoppingCart size={20} aria-hidden="true" />
+                <ShoppingCart size={19} aria-hidden="true" />
                 {cartCount > 0 ? (
                   <span
+                    key={cartCount}
                     aria-hidden="true"
-                    className="absolute -right-2 -top-1.5 min-w-[18px] rounded-full bg-amber-400 px-1 text-center text-[10px] font-extrabold leading-[18px] text-navy-950 ring-2 ring-white"
+                    className="badge-pop absolute -right-2 -top-1.5 min-w-[18px] rounded-[2px] bg-amber-500 px-1 text-center text-[10px] font-extrabold leading-[17px] text-black ring-2 ring-white"
                   >
                     {cartCount > 99 ? "99+" : cartCount}
                   </span>
@@ -357,14 +381,14 @@ export function SiteHeader() {
         hideHeader
         bodyClassName="flex min-h-0 flex-col overflow-hidden"
       >
-        <div className="flex h-full min-h-0 flex-col">
+        <div className="flex h-full min-h-0 flex-col bg-white">
           <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
             <Logo onClick={closeMobile} />
             <button
               type="button"
               onClick={closeMobile}
               aria-label="Close navigation menu"
-              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-navy-950"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-slate-600 transition hover:bg-navy-950 hover:text-white"
             >
               <X size={20} aria-hidden="true" />
             </button>
@@ -374,14 +398,14 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={openSearch}
-              className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left text-sm text-slate-500 transition hover:border-slate-300"
+              className="flex w-full cursor-pointer items-center gap-2.5 rounded-[3px] border border-slate-300 bg-white px-3.5 py-2.5 text-left text-sm font-semibold text-slate-600 transition hover:border-navy-950"
             >
               <Search size={16} aria-hidden="true" />
               Search products…
             </button>
 
             <nav aria-label="Mobile" className="mt-4">
-              <ul className="space-y-0.5">
+              <ul className="border-t border-slate-200">
                 {[
                   { label: "Shop all", href: "/shop" },
                   { label: "Offers & sale", href: "/shop?availability=on_sale" },
@@ -390,11 +414,11 @@ export function SiteHeader() {
                   { label: "FAQ", href: "/faq" },
                   { label: "Shipping & returns", href: "/shipping-returns" },
                 ].map((item) => (
-                  <li key={item.href}>
+                  <li key={item.href} className="border-b border-slate-200">
                     <Link
                       href={item.href}
                       onClick={closeMobile}
-                      className="flex items-center justify-between rounded-lg px-3 py-2.5 text-[15px] font-bold text-navy-950 transition hover:bg-navy-50"
+                      className="flex items-center justify-between py-3 font-display text-[17px] font-bold text-navy-950 transition hover:text-amber-700"
                     >
                       {item.label}
                       <ArrowRight size={15} className="text-slate-400" aria-hidden="true" />
@@ -405,27 +429,26 @@ export function SiteHeader() {
             </nav>
 
             <div className="mt-6">
-              <p className="px-3 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-slate-500">
-                Categories
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
+                Circuit directory
               </p>
-              <ul className="mt-2 space-y-0.5">
-                {CATEGORIES.map((category) => {
-                  const Icon = getCategoryIcon(category.slug);
+              <ul className="mt-2 border-t border-slate-200">
+                {CATEGORIES.map((category, index) => {
                   const count = categoryCounts[category.slug];
                   return (
-                    <li key={category.slug}>
+                    <li key={category.slug} className="border-b border-slate-200">
                       <Link
                         href={`/categories/${category.slug}`}
                         onClick={closeMobile}
-                        className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-navy-50"
+                        className="flex items-center gap-3 py-2.5 transition hover:text-amber-700"
                       >
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-amber-400">
-                          <Icon size={15} aria-hidden="true" />
+                        <span className="font-mono text-[10px] font-bold text-amber-700">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="min-w-0 flex-1 text-sm font-semibold text-navy-950">
+                        <span className="min-w-0 flex-1 font-display text-[15px] font-bold text-navy-950">
                           {category.name}
                         </span>
-                        <span className="text-xs text-slate-500">{count}</span>
+                        <span className="text-xs font-semibold text-slate-500">{count}</span>
                       </Link>
                     </li>
                   );
@@ -433,28 +456,27 @@ export function SiteHeader() {
               </ul>
             </div>
 
-            <div className="relative mt-6 overflow-hidden rounded-2xl bg-navy-950 p-5 text-white">
-              <div className="blueprint-grid absolute inset-0 opacity-70" aria-hidden="true" />
-              <div className="relative">
+            <div className="relative mt-6 overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white">
+              <div>
                 {hydrated && currentUser ? (
                   <>
-                    <p className="text-sm font-bold">Signed in as {currentUser.name}</p>
+                    <p className="font-display text-base font-bold">Signed in as {currentUser.name}</p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-300">
                       Track orders, manage addresses and check out faster.
                     </p>
-                    <ButtonLink href="/account" size="sm" onClick={closeMobile} className="mt-3 w-full">
+                    <ButtonLink href="/account" size="sm" onClick={closeMobile} className="mt-4 w-full">
                       Go to my account
                       <ArrowRight size={15} aria-hidden="true" />
                     </ButtonLink>
                   </>
                 ) : (
                   <>
-                    <p className="text-sm font-bold">Try the demo account</p>
+                    <p className="font-display text-base font-bold">Try the demo account</p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-300">
                       Sign in as Alex Morgan to see order history and saved addresses. All data stays in this
                       browser.
                     </p>
-                    <ButtonLink href="/sign-in" size="sm" onClick={closeMobile} className="mt-3 w-full">
+                    <ButtonLink href="/sign-in" size="sm" onClick={closeMobile} className="mt-4 w-full">
                       Sign in to demo account
                       <ArrowRight size={15} aria-hidden="true" />
                     </ButtonLink>
@@ -467,13 +489,13 @@ export function SiteHeader() {
           <div className="shrink-0 space-y-1.5 border-t border-slate-200 px-5 py-4 text-xs text-slate-500">
             <p className="font-bold text-navy-900">Questions? Talk to a human.</p>
             <p className="flex items-center gap-2">
-              <Mail size={13} aria-hidden="true" /> support@voltedge.example
+              <Mail size={13} className="text-amber-700" aria-hidden="true" /> support@voltedge.example
             </p>
             <p className="flex items-center gap-2">
-              <Phone size={13} aria-hidden="true" /> +1 (206) 555-0142 (demo)
+              <Phone size={13} className="text-amber-700" aria-hidden="true" /> +1 (206) 555-0142 (demo)
             </p>
             <p className="flex items-center gap-2">
-              <Clock size={13} aria-hidden="true" /> Mon–Fri, 7:00am–6:00pm PT
+              <Clock size={13} className="text-amber-700" aria-hidden="true" /> Mon–Fri, 7:00am–6:00pm PT
             </p>
             <div className="pt-1.5">
               <Link

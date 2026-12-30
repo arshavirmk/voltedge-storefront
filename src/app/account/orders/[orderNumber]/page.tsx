@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AccountOrderDetail } from "@/components/account/account-order-detail";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHero } from "@/components/ui/page-hero";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -19,24 +19,17 @@ export default async function AccountOrderDetailPage({
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-white">
-        <div className="container-page py-7 sm:py-8">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Account", href: "/account" },
-              { label: "Orders", href: "/account/orders" },
-              { label: orderNumber },
-            ]}
-          />
-          <h1 className="mt-4 font-display text-[2rem] font-extrabold leading-tight tracking-[-0.04em] text-navy-950 sm:text-4xl">
-            Order {orderNumber}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-            Items, status history, totals and delivery details for this demo order.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Account", href: "/account" },
+          { label: "Orders", href: "/account/orders" },
+          { label: orderNumber },
+        ]}
+        label="Account desk / Order record"
+        title={`Order ${orderNumber}`}
+        description="Items, status history, totals and delivery details for this demo order."
+      />
 
       <section className="section-pad bg-canvas">
         <div className="container-page">

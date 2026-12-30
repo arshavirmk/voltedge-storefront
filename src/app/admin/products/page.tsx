@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdminProducts } from "@/components/admin/admin-products";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHero } from "@/components/ui/page-hero";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,28 +12,22 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AdminProductsPage() {
   return (
-    <section className="bg-canvas pb-20 pt-6 sm:pb-24">
-      <div className="container-page">
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Admin", href: "/admin" },
-            { label: "Products" },
-          ]}
-        />
-        <div className="mt-6 max-w-2xl">
-          <h1 className="font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950 sm:text-4xl">
-            Manage products
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Search the demo catalog, update pricing and stock, or add a new product using photos from
-            the local image library.
-          </p>
-        </div>
-        <div className="mt-8">
+    <>
+      <PageHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Admin", href: "/admin" },
+          { label: "Products" },
+        ]}
+        label="Admin / Catalog"
+        title="Manage products"
+        description="Search the demo catalog, update pricing and stock, or add a new product using photos from the local image library."
+      />
+      <section className="section-pad bg-canvas">
+        <div className="container-page">
           <AdminProducts />
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

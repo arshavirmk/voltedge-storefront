@@ -1,15 +1,19 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { ResetDemoButton } from "@/components/ui/reset-demo-button";
 import { CATEGORIES } from "@/data/categories";
 
-function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+function FooterColumn({ index, title, children }: { index: string; title: string; children: ReactNode }) {
   return (
     <div>
-      <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-400">{title}</p>
-      <ul className="mt-4 space-y-2.5 text-sm">{children}</ul>
+      <p className="flex items-baseline gap-2 border-b border-white/15 pb-2.5 font-display text-[15px] font-bold text-white">
+        <span className="text-[10px] font-bold tracking-[0.08em] text-amber-400">{index}</span>
+        {title}
+      </p>
+      <ul className="mt-3.5 space-y-2.5 text-[13px]">{children}</ul>
     </div>
   );
 }
@@ -17,53 +21,84 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <Link href={href} className="rounded-sm text-slate-300 transition-colors hover:text-white">
-        {children}
+      <Link
+        href={href}
+        className="group inline-flex rounded-sm text-slate-300 transition-colors hover:text-amber-400"
+      >
+        <span className="border-b border-transparent pb-px transition-colors group-hover:border-amber-400/70">
+          {children}
+        </span>
       </Link>
     </li>
   );
 }
+
+const CONTACT = [
+  { icon: Mail, text: "support@voltedge.example", suffix: "(fictional · not monitored)" },
+  { icon: Phone, text: "+1 (206) 555-0142", suffix: "(demo number)" },
+  { icon: Clock, text: "Mon–Fri, 7:00am–6:00pm PT" },
+  { icon: MapPin, text: "Seattle, WA · Shipping across the US & Canada (demo)" },
+];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-slate-300">
-      <div className="blueprint-grid absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="h-[3px] bg-amber-500" aria-hidden="true" />
+      <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+
       <div className="relative">
-        <div className="container-page py-14 lg:py-16">
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_1.85fr]">
+        <div className="border-b border-white/10">
+          <div className="container-page grid gap-8 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:py-16">
+            <div>
+              <p className="eyebrow text-amber-400">VoltEdge line card · Est. for the trades</p>
+              <p className="type-condensed mt-4 max-w-[14ch] text-[clamp(2.75rem,6vw,5.25rem)] text-white">
+                Power the next install.
+              </p>
+            </div>
+            <div className="lg:pb-1">
+              <p className="max-w-md text-sm leading-relaxed text-slate-300">
+                Clear specs, real package quantities and a checkout built for fast procurement. Start with the
+                full catalog or ask us to help match a part to the job.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <ButtonLink href="/shop">
+                  Browse the catalog
+                  <span aria-hidden="true">→</span>
+                </ButtonLink>
+                <ButtonLink href="/faq" variant="outline-light">
+                  Read the FAQ
+                  <span aria-hidden="true">→</span>
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="container-page py-12 lg:py-16">
+          <div className="grid gap-12 lg:grid-cols-[1.05fr_1.95fr]">
             <div>
               <Logo variant="light" />
-              <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300">
                 Spec-first electrical supplies for the people who keep buildings, workshops and job sites
                 running. VoltEdge is a fictional brand — this is an interactive portfolio demo, not a real
                 store.
               </p>
-              <ul className="mt-6 space-y-2.5 text-sm">
-                <li className="flex items-center gap-2.5">
-                  <Mail size={15} className="shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>support@voltedge.example</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone size={15} className="shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>
-                    +1 (206) 555-0142 <span className="text-xs text-slate-400">(demo number)</span>
-                  </span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Clock size={15} className="shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>Mon–Fri, 7:00am–6:00pm PT</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <MapPin size={15} className="shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>Seattle, WA · Shipping across the US & Canada (demo)</span>
-                </li>
+              <ul className="mt-6 space-y-2.5 text-[13px]">
+                {CONTACT.map(({ icon: Icon, text, suffix }) => (
+                  <li key={text} className="flex items-start gap-2.5">
+                    <Icon size={15} className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+                    <span>
+                      {text} {suffix ? <span className="text-xs text-slate-400">{suffix}</span> : null}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-              <FooterColumn title="Shop">
+              <FooterColumn index="A" title="Shop">
                 <FooterLink href="/shop">All products</FooterLink>
                 <FooterLink href="/shop?availability=on_sale">Offers & sale</FooterLink>
                 <FooterLink href="/shop?sort=newest">New arrivals</FooterLink>
@@ -71,7 +106,7 @@ export function SiteFooter() {
                 <FooterLink href="/brands">Our brands</FooterLink>
               </FooterColumn>
 
-              <FooterColumn title="Categories">
+              <FooterColumn index="B" title="Categories">
                 {CATEGORIES.map((category) => (
                   <FooterLink key={category.slug} href={`/categories/${category.slug}`}>
                     {category.shortName}
@@ -79,14 +114,14 @@ export function SiteFooter() {
                 ))}
               </FooterColumn>
 
-              <FooterColumn title="Support">
+              <FooterColumn index="C" title="Support">
                 <FooterLink href="/about">About VoltEdge</FooterLink>
                 <FooterLink href="/faq">Help & FAQ</FooterLink>
                 <FooterLink href="/shipping-returns">Shipping & returns</FooterLink>
                 <FooterLink href="/image-credits">Image credits</FooterLink>
               </FooterColumn>
 
-              <FooterColumn title="Demo">
+              <FooterColumn index="D" title="Demo">
                 <FooterLink href="/sign-in">Sign in</FooterLink>
                 <FooterLink href="/register">Create account</FooterLink>
                 <FooterLink href="/account">My account</FooterLink>
@@ -104,18 +139,24 @@ export function SiteFooter() {
               shipments or warranties. Product data, prices and reviews are illustrative.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-              <Link href="/shipping-returns" className="rounded-sm transition-colors hover:text-slate-300">
+              <Link href="/shipping-returns" className="rounded-sm transition-colors hover:text-slate-200">
                 Shipping & returns
               </Link>
-              <Link href="/faq" className="rounded-sm transition-colors hover:text-slate-300">
+              <Link href="/faq" className="rounded-sm transition-colors hover:text-slate-200">
                 FAQ
               </Link>
-              <Link href="/image-credits" className="rounded-sm transition-colors hover:text-slate-300">
+              <Link href="/image-credits" className="rounded-sm transition-colors hover:text-slate-200">
                 Image credits
               </Link>
               <ResetDemoButton tone="on-dark" />
             </div>
           </div>
+        </div>
+
+        <div className="pointer-events-none relative overflow-hidden" aria-hidden="true">
+          <p className="type-condensed -mb-[0.17em] select-none whitespace-nowrap pt-4 text-center text-[clamp(5.5rem,19.5vw,18rem)] leading-[0.78] tracking-[-0.02em] text-white/[0.055]">
+            VOLTEDGE
+          </p>
         </div>
       </div>
     </footer>

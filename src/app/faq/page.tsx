@@ -2,7 +2,7 @@ import { Mail, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHero } from "@/components/ui/page-hero";
 import {
   FAQ_CATEGORIES,
   FAQ_ITEMS,
@@ -47,70 +47,71 @@ export default function FaqPage() {
         ]}
       />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div
-          className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-70"
-          aria-hidden="true"
-        />
-        <div className="container-page relative py-8 sm:py-11">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Help & FAQ" }]} />
-          <div className="mt-6 max-w-3xl">
-            <p className="eyebrow text-amber-600">
-              <span className="font-mono text-[10px] font-bold text-slate-500">Support</span>
-              {FAQ_ITEMS.length} answers · demo store
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] text-navy-950 sm:text-[2.6rem]">
-              Help &amp; FAQ
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-              Shipping estimates, promo codes, product compatibility and exactly what happens to your
-              data in this demo — answered without fine print. VoltEdge is a fictional store, so
-              every policy here is illustrative.
-            </p>
+      <PageHero
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Help & FAQ" }]}
+        label={`Support / ${FAQ_ITEMS.length} answers · demo store`}
+        title="Help & FAQ"
+        description="Shipping estimates, promo codes, product compatibility and exactly what happens to your data in this demo — answered without fine print. VoltEdge is a fictional store, so every policy here is illustrative."
+        size="lg"
+        titleTransform="normal"
+      />
 
-            <nav aria-label="FAQ categories" className="mt-6 flex flex-wrap gap-2">
-              {groups.map((group) => (
-                <a
-                  key={group.anchor}
-                  href={`#${group.anchor}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-navy-300 hover:text-navy-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-                >
-                  {group.category}
-                  <span className="tabular-nums text-slate-500">{group.items.length}</span>
-                </a>
-              ))}
-            </nav>
-          </div>
+      <section className="border-b border-slate-200 bg-navy-950 text-white">
+        <div className="container-page flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+            Jump to
+          </span>
+          <nav aria-label="FAQ categories" className="flex flex-wrap gap-2">
+            {groups.map((group) => (
+              <a
+                key={group.anchor}
+                href={`#${group.anchor}`}
+                className="group inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-amber-500 hover:bg-amber-500 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <span className="font-mono text-[10px] text-amber-400 group-hover:text-navy-950">
+                  {group.number}
+                </span>
+                {group.category}
+                <span className="font-mono text-[10px] text-slate-400 group-hover:text-navy-950">
+                  ({group.items.length})
+                </span>
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      <section className="bg-canvas pb-20 pt-10 sm:pb-24">
+      <section className="bg-canvas pb-20 pt-10 sm:pb-24 sm:pt-14">
         <div className="container-page max-w-4xl">
-          <div className="space-y-12">
+          <div className="space-y-11">
             {groups.map((group) => (
               <section key={group.anchor} id={group.anchor} className="scroll-mt-28">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-mono text-xs font-bold text-amber-600">{group.number}</span>
-                  <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950 sm:text-[1.7rem]">
-                    {group.category}
-                  </h2>
-                  <span className="text-xs font-semibold text-slate-500">
+                <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b-2 border-navy-950 pb-4">
+                  <div className="flex items-baseline gap-3">
+                    <span className="index-tag self-center">{group.number}</span>
+                    <h2 className="type-condensed text-[clamp(2rem,3.4vw,2.8rem)] leading-[0.95] text-navy-950">
+                      {group.category}
+                    </h2>
+                  </div>
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
                     {group.items.length} {group.items.length === 1 ? "question" : "questions"}
                   </span>
                 </div>
 
-                <div className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div className="mt-5 divide-y divide-slate-200 border border-slate-300 bg-white">
                   {group.items.map((item) => (
                     <details key={item.question} className="group">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-[15px] font-bold leading-snug text-navy-950 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-500 sm:px-6 sm:text-base [&::-webkit-details-marker]:hidden">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 font-display text-[15px] font-bold leading-snug text-navy-950 transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-600 sm:px-6 sm:text-base [&::-webkit-details-marker]:hidden">
                         <span>{item.question}</span>
-                        <Plus
-                          size={18}
-                          className="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-45 group-open:text-navy-950"
-                          aria-hidden="true"
-                        />
+                        <span className="flex size-7 shrink-0 items-center justify-center border border-slate-300 text-slate-600 transition-colors group-open:border-amber-500 group-open:bg-amber-500 group-open:text-navy-950">
+                          <Plus
+                            size={15}
+                            className="transition-transform duration-200 group-open:rotate-45"
+                            aria-hidden="true"
+                          />
+                        </span>
                       </summary>
-                      <div className="px-5 pb-5 pr-10 text-sm leading-relaxed text-slate-600 sm:px-6 sm:pr-14">
+                      <div className="px-4 pb-5 pr-10 text-sm leading-relaxed text-slate-600 sm:px-6 sm:pr-14">
                         <p>{item.answer}</p>
                       </div>
                     </details>
@@ -120,27 +121,30 @@ export default function FaqPage() {
             ))}
           </div>
 
-          <aside className="mt-14 rounded-[28px] border border-slate-200 bg-white p-7 shadow-card sm:p-9">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-lg">
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-navy-950 text-amber-400">
+          <aside className="mt-14 border-t-[4px] border-amber-500 bg-navy-950 p-6 text-white sm:p-9">
+            <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl">
+                <span className="flex size-11 items-center justify-center bg-amber-500 text-navy-950">
                   <Mail size={20} aria-hidden="true" />
                 </span>
-                <h2 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+                <p className="mt-5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-400">
+                  Demo support desk
+                </p>
+                <h2 className="type-condensed mt-2 text-[clamp(2rem,3.4vw,2.8rem)] uppercase leading-[0.92] text-white">
                   Still stuck? Talk to a human (well, a demo one).
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
                   Email{" "}
-                  <span className="font-semibold text-navy-950">support@voltedge.example</span> — it is
+                  <span className="font-semibold text-white">support@voltedge.example</span> — it is
                   a fictional address created for this project and is not monitored. For policy
                   details, the shipping and returns page has the full illustrative text.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col">
-                <ButtonLink href="/shipping-returns" variant="secondary">
+                <ButtonLink href="/shipping-returns" variant="primary">
                   Shipping &amp; returns policy
                 </ButtonLink>
-                <ButtonLink href="/about#demo" variant="outline">
+                <ButtonLink href="/about#demo" variant="outline-light">
                   How the demo works
                 </ButtonLink>
               </div>

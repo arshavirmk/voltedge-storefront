@@ -1,10 +1,10 @@
 # VoltEdge Image Credits
 
-All photographs used in this demo come from [Pexels](https://www.pexels.com/) and are used under the [Pexels License](https://www.pexels.com/license/). Images were downloaded, cropped, resized, and converted to WebP locally for this fictional storefront. VoltEdge, its products, prices, specifications, reviews, and branding are fictional; the photos are representative stock imagery, not photographs of actual VoltEdge products.
+All photographs used in this demo come from [Pexels](https://www.pexels.com/) and are used under the [Pexels License](https://www.pexels.com/license/). Images were downloaded, cropped, resized, and saved as optimized JPEGs locally for this fictional storefront. VoltEdge, its products, prices, specifications, reviews, and branding are fictional; the photos are representative stock imagery, not photographs of actual VoltEdge products.
 
 - 38 source photographs are used across product galleries, category tiles, application references, editorial sections, the homepage hero, and the generated Open Graph image.
 - The canonical data lives in [`src/data/image-credits.ts`](src/data/image-credits.ts) and is rendered at `/image-credits`.
-- Generated brand assets (`/icon.svg`, `/images/og-image.jpg`) and all product illustrations/copy are original to this demo.
+- The generated vector icon (`/icon.svg`), layout, and product copy are original to this demo. The Open Graph image (`/images/og-image.jpg`) is an original generated brand composition that incorporates the Pexels editorial photo `hero.jpg` credited below.
 
 | Pexels ID | Photographer | Used for | Source |
 | --- | --- | --- | --- |

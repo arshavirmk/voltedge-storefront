@@ -1,10 +1,11 @@
 import { ArrowRight, Info, Mail, Package, RotateCcw, Truck } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHero } from "@/components/ui/page-hero";
 import { COUNTRIES } from "@/data/users";
 import { formatCurrency } from "@/lib/format";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
@@ -29,12 +30,14 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/shipping-returns",
 });
 
-function Card({
+function PolicySection({
   id,
+  index,
   title,
   children,
 }: {
   id?: string;
+  index: string;
   title: string;
   children: ReactNode;
 }) {
@@ -42,12 +45,17 @@ function Card({
     <section
       id={id}
       aria-label={title}
-      className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+      className="scroll-mt-28 border-b border-slate-300 p-5 last:border-b-0 sm:p-7"
     >
-      <h2 className="font-display text-xl font-extrabold tracking-[-0.025em] text-navy-950 sm:text-2xl">
-        {title}
-      </h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600">{children}</div>
+      <div className="flex items-start gap-3">
+        <span className="index-tag mt-0.5 shrink-0" aria-hidden="true">
+          {index}
+        </span>
+        <h2 className="font-display text-xl font-extrabold tracking-[-0.025em] text-navy-950 sm:text-2xl">
+          {title}
+        </h2>
+      </div>
+      <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600">{children}</div>
     </section>
   );
 }
@@ -58,6 +66,24 @@ export default function ShippingReturnsPage() {
   const standard = formatCurrency(STANDARD_SHIPPING_CENTS);
   const express = formatCurrency(EXPRESS_SHIPPING_CENTS);
 
+  const summary: Array<{ icon: LucideIcon; title: string; description: string }> = [
+    {
+      icon: Truck,
+      title: `Free standard shipping from ${threshold}`,
+      description: "Based on discounted merchandise after any promo code, before tax.",
+    },
+    {
+      icon: Package,
+      title: `${standard} standard · ${express} express`,
+      description: "Flat demo rates. No live carrier quotes or real parcels.",
+    },
+    {
+      icon: RotateCcw,
+      title: "30-day returns (illustrative)",
+      description: "Unused and unopened items in original packaging — if this were a real store.",
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -67,81 +93,51 @@ export default function ShippingReturnsPage() {
         ])}
       />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div
-          className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-70"
-          aria-hidden="true"
-        />
-        <div className="container-page relative py-8 sm:py-11">
-          <Breadcrumbs
-            items={[{ label: "Home", href: "/" }, { label: "Shipping & returns" }]}
-          />
-          <div className="mt-6 max-w-3xl">
-            <p className="eyebrow text-amber-600">
-              <span className="font-mono text-[10px] font-bold text-slate-500">Policies</span>
-              Illustrative demo terms
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] text-navy-950 sm:text-[2.6rem]">
-              Shipping &amp; returns
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-              VoltEdge is a fictional store, so this page is an illustrative policy rather than a
-              commercial offer. It does, however, describe exactly how the demo checkout calculates
-              shipping, discounts and tax.
-            </p>
-          </div>
+      <PageHero
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Shipping & returns" }]}
+        label="Policies / Illustrative demo terms"
+        title="Shipping & returns"
+        description="VoltEdge is a fictional store, so this page is an illustrative policy rather than a commercial offer. It does, however, describe exactly how the demo checkout calculates shipping, discounts and tax."
+        size="lg"
+        titleTransform="normal"
+      />
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-                <Truck size={18} aria-hidden="true" />
+      <section aria-label="Shipping and returns summary" className="border-b border-slate-300 bg-white">
+        <ul className="container-page grid sm:grid-cols-3">
+          {summary.map((item) => (
+            <li
+              key={item.title}
+              className="flex gap-3.5 border-b border-slate-200 py-5 last:border-b-0 sm:border-b-0 sm:border-l sm:border-slate-200 sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center border border-slate-300 bg-canvas text-navy-950">
+                <item.icon size={17} aria-hidden="true" />
               </span>
-              <p className="mt-3 text-sm font-extrabold text-navy-950">
-                Free standard shipping from {threshold}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Based on discounted merchandise after any promo code, before tax.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-                <Package size={18} aria-hidden="true" />
+              <span>
+                <span className="block text-[13px] font-extrabold leading-snug text-navy-950">
+                  {item.title}
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                  {item.description}
+                </span>
               </span>
-              <p className="mt-3 text-sm font-extrabold text-navy-950">
-                {standard} standard · {express} express
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Flat demo rates. No live carrier quotes or real parcels.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-                <RotateCcw size={18} aria-hidden="true" />
-              </span>
-              <p className="mt-3 text-sm font-extrabold text-navy-950">
-                30-day returns (illustrative)
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Unused and unopened items in original packaging — if this were a real store.
-              </p>
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="bg-canvas pb-20 pt-8 sm:pb-24 sm:pt-10">
         <div className="container-page grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start xl:gap-8">
-          <div className="space-y-5">
-            <Card id="shipping" title="Shipping options">
+          <div className="min-w-0 border border-slate-300 border-t-[3px] border-t-navy-950 bg-white">
+            <PolicySection id="shipping" index="01" title="Shipping options">
               <p>
                 Two flat-rate demo methods are available at checkout. Prices and delivery windows are
                 hard-coded estimates for the portfolio demo and do not reflect live carrier rates.
               </p>
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <div className="overflow-x-auto border border-slate-300">
                 <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                   <caption className="sr-only">Available demo shipping methods</caption>
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-[10.5px] uppercase tracking-[0.1em] text-slate-500">
+                    <tr className="border-b border-slate-300 bg-canvas text-[10.5px] uppercase tracking-[0.1em] text-slate-500">
                       <th scope="col" className="px-4 py-3 font-extrabold">
                         Method
                       </th>
@@ -156,7 +152,7 @@ export default function ShippingReturnsPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-200">
                     {SHIPPING_METHOD_IDS.map((methodId) => {
                       const option = SHIPPING_OPTIONS[methodId];
                       return (
@@ -180,7 +176,7 @@ export default function ShippingReturnsPage() {
                 </table>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+                <div className="border-l-2 border-amber-500 bg-canvas px-4 py-3.5">
                   <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-500">
                     Free standard shipping
                   </p>
@@ -190,7 +186,7 @@ export default function ShippingReturnsPage() {
                     {threshold}. The cart shows how much more is needed.
                   </p>
                 </div>
-                <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+                <div className="border-l-2 border-amber-500 bg-canvas px-4 py-3.5">
                   <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-500">
                     Business days only
                   </p>
@@ -200,9 +196,9 @@ export default function ShippingReturnsPage() {
                   </p>
                 </div>
               </div>
-            </Card>
+            </PolicySection>
 
-            <Card id="discounts" title="Promo codes & discounts">
+            <PolicySection id="discounts" index="02" title="Promo codes & discounts">
               <p>
                 Three demo codes exist and{" "}
                 <span className="font-semibold text-navy-950">only one can be applied per order</span>.
@@ -213,9 +209,9 @@ export default function ShippingReturnsPage() {
                 {DISCOUNT_CODES.map((code) => {
                   const discount = DISCOUNTS[code];
                   return (
-                    <li key={code} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                    <li key={code} className="border border-slate-300 bg-canvas p-4">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-md bg-navy-950 px-2 py-1 font-mono text-xs font-bold tracking-wide text-amber-400">
+                        <span className="inline-flex bg-navy-950 px-2 py-1 font-mono text-xs font-bold tracking-wide text-amber-400">
                           {code}
                         </span>
                         <Badge tone="accent">{discount.shortLabel}</Badge>
@@ -236,9 +232,9 @@ export default function ShippingReturnsPage() {
                 Try a code in the cart summary — it is validated against the current merchandise total
                 and explains itself if the minimum is not met. Codes are case-insensitive.
               </p>
-            </Card>
+            </PolicySection>
 
-            <Card id="tax" title="Taxes & duties">
+            <PolicySection id="tax" index="03" title="Taxes & duties">
               <p>
                 The demo applies a flat{" "}
                 <span className="font-semibold text-navy-950">{taxRate} tax estimate</span> to
@@ -250,9 +246,9 @@ export default function ShippingReturnsPage() {
                 In a real store, those charges would depend on the destination and product
                 classifications.
               </p>
-            </Card>
+            </PolicySection>
 
-            <Card id="processing" title="Countries, processing & delivery">
+            <PolicySection id="processing" index="04" title="Countries, processing & delivery">
               <p>
                 The checkout form accepts addresses in {COUNTRIES.length} countries. Shipping charges
                 and delivery windows stay flat demo values regardless of destination.
@@ -271,16 +267,16 @@ export default function ShippingReturnsPage() {
                 is sent — the on-screen confirmation and your account order history are the only
                 records.
               </p>
-            </Card>
+            </PolicySection>
 
-            <Card id="returns" title="Returns & warranty (illustrative)">
+            <PolicySection id="returns" index="05" title="Returns & warranty (illustrative)">
               <p>
                 If VoltEdge were a real store, this would be the returns summary. As written, it is
                 fictional policy copy: there is no return address, no refunds team and no warranty
                 registration.
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-200 p-4">
+                <div className="border border-slate-300 border-t-2 border-t-navy-950 bg-canvas p-4">
                   <h3 className="text-sm font-extrabold text-navy-950">
                     What would be eligible
                   </h3>
@@ -291,7 +287,7 @@ export default function ShippingReturnsPage() {
                     <li>Custom or special-order items would be non-returnable</li>
                   </ul>
                 </div>
-                <div className="rounded-xl border border-slate-200 p-4">
+                <div className="border border-slate-300 border-t-2 border-t-navy-950 bg-canvas p-4">
                   <h3 className="text-sm font-extrabold text-navy-950">
                     Refunds &amp; warranty
                   </h3>
@@ -303,7 +299,7 @@ export default function ShippingReturnsPage() {
                   </ul>
                 </div>
               </div>
-              <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+              <div className="border-l-2 border-amber-500 bg-canvas px-4 py-3.5">
                 <p className="text-[13px] leading-relaxed text-slate-600">
                   <span className="font-semibold text-navy-950">How to start a return:</span> email{" "}
                   <span className="font-semibold">support@voltedge.example</span> with your order
@@ -311,9 +307,9 @@ export default function ShippingReturnsPage() {
                   and no return can be processed.
                 </p>
               </div>
-            </Card>
+            </PolicySection>
 
-            <Card id="cancellations" title="Order changes & cancellations">
+            <PolicySection id="cancellations" index="06" title="Order changes & cancellations">
               <p>
                 In the demo, an order can be cancelled from the admin dashboard while its status is{" "}
                 <span className="font-semibold text-navy-950">Processing</span> or{" "}
@@ -326,46 +322,54 @@ export default function ShippingReturnsPage() {
                 Admin status changes never alter product stock or totals, and cancelling an order does
                 not restock its items.
               </p>
-            </Card>
+            </PolicySection>
           </div>
 
-          <aside className="space-y-5 lg:sticky lg:top-[122px]">
+          <aside className="space-y-5 lg:sticky lg:top-28">
             <section
               aria-label="Shipping and returns at a glance"
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"
+              className="border border-slate-300 border-t-[3px] border-t-navy-950 bg-white p-5"
             >
               <h2 className="font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
                 At a glance
               </h2>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex items-baseline justify-between gap-3">
+              <dl className="mt-4 divide-y divide-slate-200 text-sm">
+                <div className="flex items-baseline justify-between gap-3 pb-3">
                   <dt className="text-slate-600">Standard Ground</dt>
                   <dd className="text-right">
-                    <span className="block font-bold tabular-nums text-navy-950">{standard}</span>
-                    <span className="block text-[11px] text-slate-500">Free from {threshold}</span>
+                    <span className="block font-display text-lg font-extrabold leading-none tabular-nums text-navy-950">
+                      {standard}
+                    </span>
+                    <span className="mt-1 block text-[11px] text-slate-500">Free from {threshold}</span>
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-3">
+                <div className="flex items-baseline justify-between gap-3 py-3">
                   <dt className="text-slate-600">Express</dt>
                   <dd className="text-right">
-                    <span className="block font-bold tabular-nums text-navy-950">{express}</span>
-                    <span className="block text-[11px] text-slate-500">1–2 business days</span>
+                    <span className="block font-display text-lg font-extrabold leading-none tabular-nums text-navy-950">
+                      {express}
+                    </span>
+                    <span className="mt-1 block text-[11px] text-slate-500">1–2 business days</span>
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-3">
+                <div className="flex items-baseline justify-between gap-3 py-3">
                   <dt className="text-slate-600">Sales tax</dt>
                   <dd className="text-right">
-                    <span className="block font-bold tabular-nums text-navy-950">{taxRate}</span>
-                    <span className="block text-[11px] text-slate-500">
+                    <span className="block font-display text-lg font-extrabold leading-none tabular-nums text-navy-950">
+                      {taxRate}
+                    </span>
+                    <span className="mt-1 block text-[11px] text-slate-500">
                       Discounted merchandise
                     </span>
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-3">
+                <div className="flex items-baseline justify-between gap-3 pt-3">
                   <dt className="text-slate-600">Returns window</dt>
                   <dd className="text-right">
-                    <span className="block font-bold text-navy-950">30 days</span>
-                    <span className="block text-[11px] text-slate-500">Unused &amp; unopened</span>
+                    <span className="block font-display text-lg font-extrabold leading-none text-navy-950">
+                      30 days
+                    </span>
+                    <span className="mt-1 block text-[11px] text-slate-500">Unused &amp; unopened</span>
                   </dd>
                 </div>
               </dl>
@@ -375,29 +379,32 @@ export default function ShippingReturnsPage() {
               </ButtonLink>
             </section>
 
-            <section className="rounded-2xl bg-navy-950 p-5 text-white shadow-card">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-amber-400 text-navy-950">
-                <Info size={18} aria-hidden="true" />
-              </span>
-              <h2 className="mt-3 font-display text-base font-extrabold tracking-[-0.02em]">
-                This is a demo policy
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                VoltEdge is fictional. No orders are packed or shipped, no payments are taken and no
-                refunds can be issued. Estimates are illustrative and do not reflect real carrier
-                rates or tax rules.
-              </p>
-              <ButtonLink href="/about#demo" variant="outline-light" size="sm" className="mt-4 w-full">
-                How the demo works
-              </ButtonLink>
+            <section className="relative overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white">
+              <div
+                className="blueprint-grid pointer-events-none absolute inset-0 opacity-50"
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <span className="flex size-9 items-center justify-center bg-amber-500 text-navy-950">
+                  <Info size={18} aria-hidden="true" />
+                </span>
+                <h2 className="mt-3 font-display text-base font-extrabold tracking-[-0.02em] text-white">
+                  This is a demo policy
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                  VoltEdge is fictional. No orders are packed or shipped, no payments are taken and no
+                  refunds can be issued. Estimates are illustrative and do not reflect real carrier
+                  rates or tax rules.
+                </p>
+                <ButtonLink href="/about#demo" variant="outline-light" size="sm" className="mt-4 w-full">
+                  How the demo works
+                </ButtonLink>
+              </div>
             </section>
 
-            <section
-              aria-label="Contact support"
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
+            <section aria-label="Contact support" className="border border-slate-300 bg-white p-5">
               <h2 className="flex items-center gap-2 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
-                <Mail size={16} className="text-amber-600" aria-hidden="true" />
+                <Mail size={16} className="text-amber-700" aria-hidden="true" />
                 Questions?
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">

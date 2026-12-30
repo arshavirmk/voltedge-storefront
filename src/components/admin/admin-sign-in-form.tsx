@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, CircleAlert, CircleCheck, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -50,23 +50,27 @@ export function AdminSignInForm() {
     };
 
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-card sm:p-10">
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
-          <ShieldCheck size={22} aria-hidden="true" />
+      <div className="relative mx-auto max-w-2xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
+        <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
+        <span className="flex size-14 items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700">
+          <CircleCheck size={26} aria-hidden="true" />
         </span>
-        <h2 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+        <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
+          Admin session / Active
+        </p>
+        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950">
           You are signed in to the admin demo
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">
           The local management session is active on this browser. Continue to the dashboard to manage
           products, stock and order statuses.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <ButtonLink href={redirect} variant="secondary">
+          <ButtonLink href={redirect}>
             Open admin dashboard
             <ArrowRight size={16} aria-hidden="true" />
           </ButtonLink>
-          <Button type="button" variant="ghost" onClick={handleSignOut}>
+          <Button type="button" variant="outline" onClick={handleSignOut}>
             Sign out of admin
           </Button>
         </div>
@@ -102,23 +106,27 @@ export function AdminSignInForm() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8">
-        <h2 className="font-display text-xl font-extrabold tracking-[-0.02em] text-navy-950">
+    <div className="grid overflow-hidden border border-slate-300 bg-white shadow-[8px_8px_0_0_#d5d0c2] lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)]">
+      <div className="p-6 sm:p-8 lg:p-10">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-amber-700">
+          Admin access / Local demo
+        </p>
+        <h2 className="mt-2.5 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950 sm:text-4xl">
           Admin demo sign-in
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">
           Manage the local demo catalog, stock and order statuses. Admin access is a separate local
           session from customer accounts.
         </p>
 
-        <form className="mt-6 space-y-4" noValidate onSubmit={handleSubmit(onSubmit)}>
+        <form noValidate className="mt-7 space-y-4" onSubmit={handleSubmit(onSubmit)}>
           {submitError ? (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+              className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
             >
-              {submitError}
+              <CircleAlert size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
+              <span>{submitError}</span>
             </div>
           ) : null}
 
@@ -128,7 +136,8 @@ export function AdminSignInForm() {
               type="email"
               autoComplete="username"
               placeholder="admin@voltedge.example"
-              aria-invalid={errors.email ? true : undefined}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "admin-email-error" : undefined}
               {...register("email")}
             />
           </FormField>
@@ -139,77 +148,91 @@ export function AdminSignInForm() {
               type="password"
               autoComplete="current-password"
               placeholder="Enter the admin demo password"
-              aria-invalid={errors.password ? true : undefined}
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={errors.password ? "admin-password-error" : undefined}
               {...register("password")}
             />
           </FormField>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button type="submit" variant="secondary" size="lg" disabled={isSubmitting}>
-              Sign in to admin
-              <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-            <Button type="button" variant="outline" onClick={fillDemoCredentials}>
-              Fill admin credentials
-            </Button>
-          </div>
+          <Button type="submit" size="lg" className="w-full rounded-[3px]" disabled={isSubmitting}>
+            Sign in to admin
+            <ArrowRight size={16} aria-hidden="true" />
+          </Button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500">
-          Looking for your customer account?{" "}
+        <div className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-600">
           <Link
             href="/sign-in"
-            className="font-bold text-navy-800 underline decoration-navy-300 underline-offset-2 hover:text-navy-950"
+            className="rounded-sm font-bold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:decoration-navy-950"
           >
             Customer sign-in
           </Link>{" "}
-          ·{" "}
+          <span className="mx-1 text-slate-400">/</span>{" "}
           <Link
             href="/"
-            className="font-bold text-navy-800 underline decoration-navy-300 underline-offset-2 hover:text-navy-950"
+            className="rounded-sm font-bold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:decoration-navy-950"
           >
             Back to store
           </Link>
         </div>
       </div>
 
-      <aside className="rounded-3xl border border-navy-900 bg-navy-950 p-6 text-white shadow-card sm:p-7">
-        <p className="eyebrow text-amber-400">Published demo access</p>
-        <h3 className="mt-2 font-display text-lg font-bold tracking-[-0.02em]">
-          Admin demo credentials
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-navy-100">
-          This admin account is seeded for the portfolio demo. Use the credentials below or press
-          &ldquo;Fill admin credentials&rdquo;.
-        </p>
-        <dl className="mt-4 space-y-3 text-sm">
-          <div className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5">
-            <dt className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-navy-200">
-              Email
-            </dt>
-            <dd className="mt-0.5 select-all break-all font-mono text-[13px]">{ADMIN_EMAIL}</dd>
-          </div>
-          <div className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5">
-            <dt className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-navy-200">
-              Password
-            </dt>
-            <dd className="mt-0.5 select-all font-mono text-[13px]">{ADMIN_PASSWORD}</dd>
-          </div>
-        </dl>
-        <p className="mt-4 text-xs leading-relaxed text-navy-200">
-          Demo only: this is a browser-side credential check, not production authentication. Nothing
-          is sent to a server, and changes apply only to this browser&rsquo;s local demo data.
-        </p>
-      </aside>
+      <div className="relative overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-6 text-white sm:p-8 lg:border-l-[3px] lg:border-t-0 lg:p-10">
+        <div className="blueprint-grid absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="relative">
+          <span className="inline-flex items-center gap-2 border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-300">
+            <ShieldCheck size={13} aria-hidden="true" />
+            Published demo access
+          </span>
+          <h3 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-white">
+            Admin demo credentials
+          </h3>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+            This admin account is seeded for the portfolio demo. Use the credentials below or press
+            &ldquo;Fill admin credentials&rdquo;.
+          </p>
+
+          <dl className="mt-6 space-y-3 border border-white/15 bg-white/[0.05] p-4 text-sm">
+            <div>
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-400">
+                Email
+              </dt>
+              <dd className="mt-1 select-all break-all font-mono text-[13px] text-white">
+                {ADMIN_EMAIL}
+              </dd>
+            </div>
+            <div className="border-t border-white/10 pt-3">
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-400">
+                Password
+              </dt>
+              <dd className="mt-1 select-all font-mono text-[13px] text-white">{ADMIN_PASSWORD}</dd>
+            </div>
+          </dl>
+
+          <Button
+            type="button"
+            size="lg"
+            className="mt-4 w-full rounded-[3px]"
+            onClick={fillDemoCredentials}
+          >
+            Fill admin credentials
+          </Button>
+
+          <p className="mt-4 border-t border-white/15 pt-4 text-xs leading-relaxed text-slate-400">
+            Demo only: this is a browser-side credential check, not production authentication. Nothing
+            is sent to a server, and changes apply only to this browser&rsquo;s local demo data.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
 
 export function AdminAuthSkeleton() {
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]" aria-hidden="true">
-      <div className="h-[420px] animate-pulse rounded-3xl bg-slate-200" />
-      <div className="h-[320px] animate-pulse rounded-3xl bg-slate-200" />
-    </div>
+    <div
+      className="h-[620px] animate-pulse border border-slate-300 bg-slate-100 lg:h-[570px]"
+      aria-hidden="true"
+    />
   );
 }
