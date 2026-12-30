@@ -212,7 +212,7 @@ To start fresh manually, clear site data for the app in the browser (or use the 
 
 ## Getting started
 
-**Prerequisites:** Node.js 20.9 or newer (tested on Node.js 24), npm, and Google Chrome installed for Playwright and screenshot capture.
+**Prerequisites:** Node.js 24.19.0 (pinned in [`.node-version`](.node-version); Next.js requires 20.9 or newer), npm, and Google Chrome installed for Playwright and screenshot capture.
 
 ```bash
 git clone https://github.com/arshavirmk/voltedge-storefront.git
@@ -307,7 +307,8 @@ The Blueprint defines one Node web service:
 | --- | --- |
 | Service type / runtime | Web Service / Node |
 | Service name | `voltedge-storefront` |
-| Build command | `npm ci && npm run build` |
+| Node.js version | `24.19.0`, pinned in [`.node-version`](.node-version) so Render does not pick up a newer default major version |
+| Build command | `npm ci --include=dev && npm run build` (installs build tooling even if `NODE_ENV=production` is present during the build) |
 | Start command | `npm run start -- -H 0.0.0.0 -p $PORT` |
 | Health check path | `/` |
 | Environment variable | `NEXT_PUBLIC_SITE_URL` (`sync: false`, entered in the Render dashboard) |
@@ -321,7 +322,7 @@ The Blueprint defines one Node web service:
 4. Wait for the health check at `/` to pass, then smoke-test `/`, `/shop`, `/product/[slug]`, checkout, sign-in, `/admin/sign-in`, `/sitemap.xml`, `/robots.txt`, and `/image-credits`.
 5. Because `NEXT_PUBLIC_SITE_URL` is build-time, **any change to it requires a rebuild/redeploy** so canonical, Open Graph, sitemap, and robots URLs match the live origin.
 
-For a manual Render Web Service instead of a Blueprint, use the same build and start commands, set the health check path to `/`, and add `NEXT_PUBLIC_SITE_URL` before the first production build.
+For a manual Render Web Service instead of a Blueprint, use the same Node version, build, and start commands, set the health check path to `/`, and add `NEXT_PUBLIC_SITE_URL` before the first production build.
 
 No persistent disk, database, or secrets are needed: all demo state is per-visitor `localStorage`, so each visitor starts from seed data. Do not use this architecture to store real customer or order information.
 
@@ -335,6 +336,7 @@ No persistent disk, database, or secrets are needed: all demo state is per-visit
 ├─ public/
 │  ├─ images/                  # Processed product, category, editorial and OG images
 │  └─ icon.svg
+├─ .node-version               # Node.js 24.19.0 (used by Render)
 ├─ render.yaml                 # Render Blueprint (not yet applied)
 ├─ scripts/
 │  ├─ prepare-images.mjs       # Image optimization pipeline
