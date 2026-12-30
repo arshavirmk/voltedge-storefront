@@ -1,0 +1,762 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  ArrowRight,
+  CircleAlert,
+  CircleCheck,
+  CreditCard,
+  Info,
+  Lock,
+  ShieldCheck,
+  ShoppingCart,
+  Truck,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { useToast } from "@/components/providers/toast-provider";
+import { Badge } from "@/components/ui/badge";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { FormField, Input, Select, Textarea } from "@/components/ui/form-controls";
+import { COUNTRIES } from "@/data/users";
+import { formatCurrency, pluralize } from "@/lib/format";
+import {
+  SHIPPING_METHOD_IDS,
+  SHIPPING_OPTIONS,
+  computePricing,
+} from "@/lib/pricing";
+import { cn } from "@/lib/utils";
+import {
+  checkoutDefaultValues,
+  checkoutSchema,
+  type CheckoutFormInput,
+  type CheckoutFormValues,
+} from "@/lib/validation";
+import { useDemoStore, useStoreHydrated } from "@/store/use-demo-store";
+import type { CartState, DemoUser, Product, SavedAddress, ShippingMethodId } from "@/types";
+
+const KNOWN_ERROR_PATHS = [
+  "customer.name",
+  "customer.email",
+  "customer.phone",
+  "shipping.fullName",
+  "shipping.phone",
+  "shipping.street",
+  "shipping.city",
+  "shipping.state",
+  "shipping.postalCode",
+  "shipping.country",
+] as const;
+
+function addressToShipping(address: SavedAddress): CheckoutFormInput["shipping"] {
+  return {
+    fullName: address.fullName,
+    phone: address.phone,
+    street: address.street,
+    city: address.city,
+    state: address.state,
+    postalCode: address.postalCode,
+    country: address.country,
+  };
+}
+
+function buildInitialValues(user: DemoUser | null): CheckoutFormInput {
+  const defaultAddress = user?.addresses.find((address) => address.isDefault) ?? user?.addresses[0];
+  return {
+    customer: {
+      name: user?.name ?? "",
+      email: user?.email ?? "",
+      phone: user?.phone || defaultAddress?.phone || "",
+    },
+    shipping: defaultAddress
+      ? addressToShipping(defaultAddress)
+      : { ...checkoutDefaultValues.shipping },
+    shippingMethod: "standard",
+    customerNote: "",
+  };
+}
+
+function CheckoutSkeleton() {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]" aria-hidden="true">
+      <div className="space-y-5">
+        <div className="h-56 animate-pulse rounded-2xl bg-slate-200" />
+        <div className="h-80 animate-pulse rounded-2xl bg-slate-200" />
+        <div className="h-40 animate-pulse rounded-2xl bg-slate-100" />
+      </div>
+      <div className="h-[520px] animate-pulse rounded-2xl bg-slate-200" />
+    </div>
+  );
+}
+
+function CheckoutEmpty() {
+  return (
+    <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-card sm:p-10">
+      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-navy-50 text-navy-700">
+        <ShoppingCart size={26} aria-hidden="true" />
+      </span>
+      <h2 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+        Your cart is empty
+      </h2>
+      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        Add at least one product before heading to the demo checkout. Everything you add is saved in
+        this browser.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <ButtonLink href="/shop" variant="secondary">
+          Browse the shop
+          <ArrowRight size={16} aria-hidden="true" />
+        </ButtonLink>
+        <ButtonLink href="/cart" variant="outline">
+          Back to cart
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}
+
+function OrderPlacedPanel({ orderNumber }: { orderNumber: string }) {
+  return (
+    <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-card sm:p-10">
+      <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+        <CircleCheck size={28} aria-hidden="true" />
+      </span>
+      <h2 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+        Order {orderNumber} placed
+      </h2>
+      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        No payment was collected. Taking you to the confirmation page now…
+      </p>
+      <ButtonLink
+        href={`/order-confirmation?order=${encodeURIComponent(orderNumber)}`}
+        variant="secondary"
+        className="mt-6"
+      >
+        View order confirmation
+        <ArrowRight size={16} aria-hidden="true" />
+      </ButtonLink>
+    </div>
+  );
+}
+
+export function CheckoutView() {
+  const hydrated = useStoreHydrated();
+  const cart = useDemoStore((state) => state.cart);
+  const products = useDemoStore((state) => state.products);
+  const currentUser = useDemoStore((state) =>
+    state.sessionUserId ? (state.users.find((user) => user.id === state.sessionUserId) ?? null) : null,
+  );
+  const [placedOrderNumber, setPlacedOrderNumber] = useState<string | null>(null);
+
+  if (!hydrated) return <CheckoutSkeleton />;
+  if (placedOrderNumber) return <OrderPlacedPanel orderNumber={placedOrderNumber} />;
+
+  const preview = computePricing(cart.items, products, cart.discountCode, "standard");
+  if (preview.lines.length === 0) return <CheckoutEmpty />;
+
+  return (
+    <CheckoutForm
+      key={currentUser?.id ?? "guest"}
+      cart={cart}
+      products={products}
+      currentUser={currentUser}
+      onOrderPlaced={setPlacedOrderNumber}
+    />
+  );
+}
+
+interface CheckoutFormProps {
+  cart: CartState;
+  products: Product[];
+  currentUser: DemoUser | null;
+  onOrderPlaced: (orderNumber: string) => void;
+}
+
+function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFormProps) {
+  const router = useRouter();
+  const { toast } = useToast();
+  const placeOrder = useDemoStore((state) => state.placeOrder);
+
+  const defaultAddressId =
+    currentUser?.addresses.find((address) => address.isDefault)?.id ??
+    currentUser?.addresses[0]?.id ??
+    null;
+  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(defaultAddressId);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<CheckoutFormInput, unknown, CheckoutFormValues>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: buildInitialValues(currentUser),
+  });
+
+  const watchedMethod = useWatch({ control, name: "shippingMethod" });
+  const shippingMethod: ShippingMethodId = watchedMethod === "express" ? "express" : "standard";
+  const pricing = computePricing(cart.items, products, cart.discountCode, shippingMethod);
+  const standardPricing = computePricing(cart.items, products, cart.discountCode, "standard");
+  const expressPricing = computePricing(cart.items, products, cart.discountCode, "express");
+  const shippingPrices: Record<ShippingMethodId, number> = {
+    standard: standardPricing.shippingCents,
+    express: expressPricing.shippingCents,
+  };
+
+  const handleSelectAddress = (address: SavedAddress) => {
+    setSelectedAddressId(address.id);
+    setValue("shipping", addressToShipping(address), { shouldValidate: true, shouldDirty: true });
+  };
+
+  const onSubmit = (values: CheckoutFormValues) => {
+    setSubmitError(null);
+    const note = values.customerNote?.trim();
+    const result = placeOrder({
+      customer: values.customer,
+      shippingAddress: values.shipping,
+      shippingMethod: values.shippingMethod,
+      ...(note ? { customerNote: note } : {}),
+    });
+
+    if (result.ok) {
+      toast({
+        title: "Order placed",
+        description: result.message,
+        variant: "success",
+      });
+      onOrderPlaced(result.orderNumber);
+      router.push(`/order-confirmation?order=${encodeURIComponent(result.orderNumber)}`);
+      return;
+    }
+
+    const fieldErrors = result.fieldErrors ?? {};
+    for (const path of KNOWN_ERROR_PATHS) {
+      const message = fieldErrors[path];
+      if (message) setError(path, { type: "server", message });
+    }
+    const general = [fieldErrors.items, fieldErrors.discount].filter(Boolean).join(" ");
+    const message = general || result.message;
+    setSubmitError(message);
+    toast({ title: "Could not place order", description: message, variant: "error" });
+  };
+
+  return (
+    <form noValidate onSubmit={handleSubmit(onSubmit)}>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div className="space-y-5">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-[13px] leading-relaxed text-amber-950">
+            <Info size={17} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+            <p>
+              <span className="font-bold">Demo checkout.</span> No payment details are requested, no
+              payment is taken and nothing ships. Placing an order saves it to this browser&apos;s
+              local demo data.
+            </p>
+          </div>
+
+          {submitError ? (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+            >
+              <CircleAlert size={18} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
+              <div>
+                <p className="font-bold">We could not place your order</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed">{submitError}</p>
+                <Link
+                  href="/cart"
+                  className="mt-2 inline-block rounded-sm text-[13px] font-bold underline underline-offset-2 hover:text-red-950"
+                >
+                  Return to cart to review items
+                </Link>
+              </div>
+            </div>
+          ) : null}
+
+          <section
+            aria-labelledby="contact-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2
+                id="contact-heading"
+                className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.02em] text-navy-950"
+              >
+                <span className="flex size-7 items-center justify-center rounded-full bg-navy-950 text-xs font-extrabold text-amber-400">
+                  1
+                </span>
+                Contact
+              </h2>
+              {currentUser ? (
+                <span className="text-xs text-slate-500">
+                  Signed in as <span className="font-semibold text-navy-900">{currentUser.email}</span>
+                </span>
+              ) : (
+                <Link
+                  href="/sign-in?redirect=%2Fcheckout"
+                  className="rounded-sm text-xs font-bold text-navy-900 underline decoration-amber-400 decoration-2 underline-offset-4 hover:decoration-navy-900"
+                >
+                  Sign in for saved addresses
+                </Link>
+              )}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              In a real store, order updates would be emailed here. In this demo, order details are
+              only shown on the confirmation page and in this browser.
+            </p>
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <FormField
+                label="Full name"
+                htmlFor="customer-name"
+                error={errors.customer?.name?.message}
+                className="sm:col-span-2"
+              >
+                <Input
+                  id="customer-name"
+                  autoComplete="name"
+                  placeholder="Alex Morgan"
+                  aria-invalid={Boolean(errors.customer?.name)}
+                  aria-describedby={errors.customer?.name ? "customer-name-error" : undefined}
+                  {...register("customer.name")}
+                />
+              </FormField>
+              <FormField
+                label="Email address"
+                htmlFor="customer-email"
+                error={errors.customer?.email?.message}
+              >
+                <Input
+                  id="customer-email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  aria-invalid={Boolean(errors.customer?.email)}
+                  aria-describedby={errors.customer?.email ? "customer-email-error" : undefined}
+                  {...register("customer.email")}
+                />
+              </FormField>
+              <FormField
+                label="Phone number"
+                htmlFor="customer-phone"
+                error={errors.customer?.phone?.message}
+              >
+                <Input
+                  id="customer-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="(206) 555-0142"
+                  aria-invalid={Boolean(errors.customer?.phone)}
+                  aria-describedby={errors.customer?.phone ? "customer-phone-error" : undefined}
+                  {...register("customer.phone")}
+                />
+              </FormField>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="delivery-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          >
+            <h2
+              id="delivery-heading"
+              className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.02em] text-navy-950"
+            >
+              <span className="flex size-7 items-center justify-center rounded-full bg-navy-950 text-xs font-extrabold text-amber-400">
+                2
+              </span>
+              Delivery address
+            </h2>
+
+            {currentUser && currentUser.addresses.length > 0 ? (
+              <div className="mt-4">
+                <p className="text-xs font-semibold text-slate-600">Saved addresses</p>
+                <div className="mt-2 grid gap-2.5 sm:grid-cols-2">
+                  {currentUser.addresses.map((address) => {
+                    const selected = selectedAddressId === address.id;
+                    return (
+                      <button
+                        key={address.id}
+                        type="button"
+                        onClick={() => handleSelectAddress(address)}
+                        aria-pressed={selected}
+                        className={cn(
+                          "cursor-pointer rounded-xl border p-3.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500",
+                          selected
+                            ? "border-navy-900 bg-navy-50/60 ring-1 ring-navy-900"
+                            : "border-slate-200 bg-white hover:border-navy-300",
+                        )}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-navy-900">
+                            {address.label}
+                          </span>
+                          {address.isDefault ? (
+                            <Badge tone="neutral">Default</Badge>
+                          ) : selected ? (
+                            <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-emerald-700">
+                              <CircleCheck size={12} aria-hidden="true" />
+                              Selected
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="mt-2 block text-xs font-semibold leading-relaxed text-navy-950">
+                          {address.fullName}
+                        </span>
+                        <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
+                          {address.street}, {address.city}, {address.state} {address.postalCode},{" "}
+                          {address.country}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                  Choose a saved address to fill the fields below. Edits here apply to this order only
+                  — they do not change your saved address.
+                </p>
+              </div>
+            ) : null}
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <FormField
+                label="Recipient full name"
+                htmlFor="shipping-full-name"
+                error={errors.shipping?.fullName?.message}
+              >
+                <Input
+                  id="shipping-full-name"
+                  autoComplete="shipping name"
+                  aria-invalid={Boolean(errors.shipping?.fullName)}
+                  aria-describedby={errors.shipping?.fullName ? "shipping-full-name-error" : undefined}
+                  {...register("shipping.fullName")}
+                />
+              </FormField>
+              <FormField
+                label="Recipient phone"
+                htmlFor="shipping-phone"
+                error={errors.shipping?.phone?.message}
+              >
+                <Input
+                  id="shipping-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="shipping tel"
+                  aria-invalid={Boolean(errors.shipping?.phone)}
+                  aria-describedby={errors.shipping?.phone ? "shipping-phone-error" : undefined}
+                  {...register("shipping.phone")}
+                />
+              </FormField>
+              <FormField
+                label="Street address"
+                htmlFor="shipping-street"
+                error={errors.shipping?.street?.message}
+                className="sm:col-span-2"
+              >
+                <Input
+                  id="shipping-street"
+                  autoComplete="shipping address-line1"
+                  placeholder="Street, number, suite or unit"
+                  aria-invalid={Boolean(errors.shipping?.street)}
+                  aria-describedby={errors.shipping?.street ? "shipping-street-error" : undefined}
+                  {...register("shipping.street")}
+                />
+              </FormField>
+              <FormField
+                label="City"
+                htmlFor="shipping-city"
+                error={errors.shipping?.city?.message}
+              >
+                <Input
+                  id="shipping-city"
+                  autoComplete="shipping address-level2"
+                  aria-invalid={Boolean(errors.shipping?.city)}
+                  aria-describedby={errors.shipping?.city ? "shipping-city-error" : undefined}
+                  {...register("shipping.city")}
+                />
+              </FormField>
+              <FormField
+                label="State / region"
+                htmlFor="shipping-state"
+                error={errors.shipping?.state?.message}
+              >
+                <Input
+                  id="shipping-state"
+                  autoComplete="shipping address-level1"
+                  aria-invalid={Boolean(errors.shipping?.state)}
+                  aria-describedby={errors.shipping?.state ? "shipping-state-error" : undefined}
+                  {...register("shipping.state")}
+                />
+              </FormField>
+              <FormField
+                label="Postal code"
+                htmlFor="shipping-postal-code"
+                error={errors.shipping?.postalCode?.message}
+              >
+                <Input
+                  id="shipping-postal-code"
+                  autoComplete="shipping postal-code"
+                  aria-invalid={Boolean(errors.shipping?.postalCode)}
+                  aria-describedby={
+                    errors.shipping?.postalCode ? "shipping-postal-code-error" : undefined
+                  }
+                  {...register("shipping.postalCode")}
+                />
+              </FormField>
+              <FormField
+                label="Country / region"
+                htmlFor="shipping-country"
+                error={errors.shipping?.country?.message}
+              >
+                <Select
+                  id="shipping-country"
+                  autoComplete="shipping country-name"
+                  aria-invalid={Boolean(errors.shipping?.country)}
+                  aria-describedby={errors.shipping?.country ? "shipping-country-error" : undefined}
+                  {...register("shipping.country")}
+                >
+                  {COUNTRIES.map((country) => (
+                    <option key={country} value={country}>
+                      {country}
+                    </option>
+                  ))}
+                </Select>
+              </FormField>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="shipping-method-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          >
+            <h2
+              id="shipping-method-heading"
+              className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.02em] text-navy-950"
+            >
+              <span className="flex size-7 items-center justify-center rounded-full bg-navy-950 text-xs font-extrabold text-amber-400">
+                3
+              </span>
+              Shipping method
+            </h2>
+            <div
+              role="radiogroup"
+              aria-labelledby="shipping-method-heading"
+              className="mt-4 grid gap-3 sm:grid-cols-2"
+            >
+              {SHIPPING_METHOD_IDS.map((method) => {
+                const option = SHIPPING_OPTIONS[method];
+                const selected = shippingMethod === method;
+                const priceCents = shippingPrices[method];
+                return (
+                  <label
+                    key={method}
+                    className={cn(
+                      "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition",
+                      selected
+                        ? "border-navy-900 bg-navy-50/60 ring-1 ring-navy-900"
+                        : "border-slate-200 bg-white hover:border-navy-300",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      value={method}
+                      className="mt-0.5 size-4 shrink-0 accent-navy-900"
+                      {...register("shippingMethod")}
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-bold text-navy-950">{option.label}</span>
+                        <span className="text-sm font-extrabold text-navy-950">
+                          {priceCents === 0 ? "Free" : formatCurrency(priceCents)}
+                        </span>
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-slate-600">
+                        {option.description} Delivery estimate: {option.estimate.toLowerCase()}.
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
+              <Truck size={14} className="mt-px shrink-0 text-slate-400" aria-hidden="true" />
+              <span>
+                Shipping estimates are illustrative. Standard shipping is free when discounted
+                merchandise is $250.00 or more, or when FREESHIP is applied.
+              </span>
+            </p>
+          </section>
+
+          <section
+            aria-labelledby="notes-heading"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          >
+            <h2
+              id="notes-heading"
+              className="flex items-center gap-2.5 font-display text-lg font-bold tracking-[-0.02em] text-navy-950"
+            >
+              <span className="flex size-7 items-center justify-center rounded-full bg-navy-950 text-xs font-extrabold text-amber-400">
+                4
+              </span>
+              Order notes
+            </h2>
+            <FormField
+              label="Delivery or order notes"
+              htmlFor="customer-note"
+              optional
+              className="mt-4"
+              error={errors.customerNote?.message}
+              hint="Up to 500 characters. Stored with this demo order in your browser."
+            >
+              <Textarea
+                id="customer-note"
+                rows={3}
+                maxLength={500}
+                placeholder="Site contact, gate code, PO number, preferred delivery window…"
+                aria-invalid={Boolean(errors.customerNote)}
+                aria-describedby={
+                  errors.customerNote ? "customer-note-error" : "customer-note-hint"
+                }
+                {...register("customerNote")}
+              />
+            </FormField>
+          </section>
+
+          <section
+            aria-labelledby="payment-heading"
+            className="overflow-hidden rounded-2xl bg-navy-950 p-5 text-white sm:p-6"
+          >
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-400">
+                <CreditCard size={19} aria-hidden="true" />
+              </span>
+              <div>
+                <h2
+                  id="payment-heading"
+                  className="font-display text-lg font-bold tracking-[-0.02em] text-white"
+                >
+                  Payment — demo only
+                </h2>
+                <p className="mt-2 text-[13px] leading-relaxed text-slate-300">
+                  There is no payment step. This portfolio demo never asks for card details, never
+                  contacts a payment processor and never charges anything. Placing the order only
+                  writes a record to this browser&apos;s local demo storage.
+                </p>
+                <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                  <Lock size={13} aria-hidden="true" />
+                  No card fields, no real transaction
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside className="lg:sticky lg:top-[122px]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-navy-950">
+                Order summary
+              </h2>
+              <Link
+                href="/cart"
+                className="rounded-sm text-xs font-semibold text-navy-800 underline decoration-slate-300 underline-offset-4 hover:decoration-navy-800"
+              >
+                Edit cart
+              </Link>
+            </div>
+
+            <ul className="mt-4 space-y-3.5">
+              {pricing.lines.map((line) => (
+                <li key={line.productId} className="flex items-start gap-3">
+                  <div className="relative size-14 shrink-0">
+                    <div className="relative size-14 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+                      <Image
+                        src={line.image}
+                        alt=""
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-navy-900 text-[10px] font-bold text-white">
+                      {line.quantity}
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold leading-snug text-navy-950">{line.name}</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      Qty {line.quantity} · {formatCurrency(line.unitPriceCents)} each
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-xs font-bold text-navy-950">
+                    {formatCurrency(line.lineTotalCents)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <dl className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-slate-600">Merchandise ({pluralize(pricing.itemCount, "item")})</dt>
+                <dd className="font-semibold text-navy-950">
+                  {formatCurrency(pricing.merchandiseSubtotalCents)}
+                </dd>
+              </div>
+              {pricing.discountCents > 0 ? (
+                <div className="flex items-baseline justify-between gap-3 text-emerald-700">
+                  <dt>Discount ({pricing.discountCode})</dt>
+                  <dd className="font-semibold">−{formatCurrency(pricing.discountCents)}</dd>
+                </div>
+              ) : null}
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-slate-600">Shipping ({pricing.shippingLabel})</dt>
+                <dd className="font-semibold text-navy-950">
+                  {pricing.shippingCents === 0 ? "Free" : formatCurrency(pricing.shippingCents)}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-slate-600">Estimated tax (8.25%)</dt>
+                <dd className="font-semibold text-navy-950">{formatCurrency(pricing.taxCents)}</dd>
+              </div>
+            </dl>
+
+            {pricing.discountNotAppliedReason ? (
+              <p className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900">
+                <CircleAlert size={14} className="mt-px shrink-0" aria-hidden="true" />
+                <span>{pricing.discountNotAppliedReason}</span>
+              </p>
+            ) : null}
+
+            <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-slate-200 pt-4">
+              <span className="font-display text-base font-bold text-navy-950">Total</span>
+              <span className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+                {formatCurrency(pricing.totalCents)}
+              </span>
+            </div>
+
+            <Button type="submit" size="lg" disabled={isSubmitting} className="mt-5 w-full">
+              Place demo order · {formatCurrency(pricing.totalCents)}
+            </Button>
+            <p className="mt-2 text-center text-[11px] text-slate-500">
+              No payment details required. Demo order only.
+            </p>
+
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-600">
+              <ShieldCheck size={15} className="mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <span>
+                Stock, prices, promo eligibility and totals are rechecked when you place the order.
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-50: #f3f6fa;
+  --color-navy-100: #e6edf5;
+  --color-navy-200: #c8d7e7;
+  --color-navy-300: #9cb6d1;
+  --color-navy-400: #6a8fb3;
+  --color-navy-500: #3f6b93;
+  --color-navy-600: #255078;
+  --color-navy-700: #183d5f;
+  --color-navy-800: #102e4a;
+  --color-navy-900: #0b2038;
+  --color-navy-950: #071525;
+
+  --color-canvas: #f4f6f9;
+
+  /* Contrast-safe overrides for small muted/amber text on light surfaces. */
+  --color-slate-500: #5d6e86;
+  --color-amber-600: #bb4d00;
+
+  --shadow-card: 0 1px 2px rgba(7, 21, 37, 0.04), 0 12px 32px -16px rgba(7, 21, 37, 0.18);
+  --shadow-float: 0 24px 60px -24px rgba(7, 21, 37, 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-navy-950);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: #fbbf24;
+    color: #071525;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section-pad {
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-pad {
+      padding-block: 5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-pad {
+      padding-block: 6rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: 0.5rem;
+    background-color: #fbbf24;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #071525;
+    box-shadow: var(--shadow-float);
+    transition: transform 150ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-navy-900);
+  }
+
+  .field-input {
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-navy-950);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .field-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .field-input:hover:not(:disabled) {
+    border-color: #94a3b8;
+  }
+
+  .field-input:disabled {
+    cursor: not-allowed;
+    background-color: #f1f5f9;
+    color: #64748b;
+  }
+
+  .field-input[aria-invalid="true"] {
+    border-color: #dc2626;
+  }
+
+  .field-input-error {
+    border-color: #dc2626;
+  }
+
+  .field-hint {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: #64748b;
+  }
+
+  .field-error {
+    margin-top: 0.375rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #b91c1c;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  .blueprint-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(7, 21, 37, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(7, 21, 37, 0.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  .diagonal-lines {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(245, 158, 11, 0.16) 0,
+      rgba(245, 158, 11, 0.16) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+}
+
+dialog.modal-panel {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+dialog.modal-panel::backdrop {
+  background-color: rgba(7, 21, 37, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+dialog.modal-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  background: #ffffff;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(90vw, 24rem);
+  max-width: none;
+  overflow: hidden;
+}
+
+dialog.modal-drawer::backdrop {
+  background-color: rgba(7, 21, 37, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+dialog[open] .modal-enter {
+  animation: modal-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+dialog[open] .drawer-enter {
+  animation: drawer-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toast-enter {
+  animation: toast-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fade-up {
+  animation: fade-up 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
