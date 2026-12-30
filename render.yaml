@@ -2,6 +2,10 @@ services:
   - type: web
     name: voltedge-storefront
     runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: commit
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start -- -H 0.0.0.0 -p $PORT
     healthCheckPath: /

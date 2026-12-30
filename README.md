@@ -312,17 +312,21 @@ The Blueprint defines one Node web service:
 | Start command | `npm run start -- -H 0.0.0.0 -p $PORT` |
 | Health check path | `/` |
 | Environment variable | `NEXT_PUBLIC_SITE_URL` (`sync: false`, entered in the Render dashboard) |
-| Plan / region | Not hardcoded; choose during Blueprint setup in Render |
+| Plan / region | `free` / `frankfurt` (Frankfurt, Germany; region cannot be changed after creation) |
+| Branch / auto-deploy | `main` / deploy on every commit (`autoDeployTrigger: commit`) |
+
+The Free plan is sufficient for a demo: it spins down after 15 minutes without traffic, and the next request takes about a minute to wake the service. Render Free also has monthly instance-hour, bandwidth, and build-minute limits; see Render's documentation for current terms.
 
 ### Blueprint steps
 
 1. Push the repository to GitHub and sign in to the Render Dashboard.
-2. Create a new **Blueprint** and select this repository; Render will read `render.yaml`.
-3. Enter `NEXT_PUBLIC_SITE_URL` as the final HTTPS origin of the service. If you do not yet know the assigned `onrender.com` hostname, you can deploy once with a placeholder, copy the actual URL, update the variable, and trigger a manual redeploy.
-4. Wait for the health check at `/` to pass, then smoke-test `/`, `/shop`, `/product/[slug]`, checkout, sign-in, `/admin/sign-in`, `/sitemap.xml`, `/robots.txt`, and `/image-credits`.
-5. Because `NEXT_PUBLIC_SITE_URL` is build-time, **any change to it requires a rebuild/redeploy** so canonical, Open Graph, sitemap, and robots URLs match the live origin.
+2. Create a new **Blueprint** and select this repository. Name the Blueprint, link the `main` branch, and keep the Blueprint Path at `render.yaml`.
+3. Review the planned resource: one Node web service on the Free plan in Frankfurt, built and started with the commands above, with auto-deploy enabled for `main`.
+4. When prompted for `NEXT_PUBLIC_SITE_URL`, enter the final HTTPS origin of the service. If you do not yet know the assigned `onrender.com` hostname, you can deploy once with a placeholder, copy the actual URL, update the variable in the service's Environment settings, and trigger a manual redeploy (a rebuild, not just a restart).
+5. Wait for the health check at `/` to pass, then smoke-test `/`, `/shop`, `/product/[slug]`, checkout, sign-in, `/admin/sign-in`, `/sitemap.xml`, `/robots.txt`, and `/image-credits`.
+6. Because `NEXT_PUBLIC_SITE_URL` is build-time, **any change to it requires a rebuild/redeploy** so canonical, Open Graph, sitemap, and robots URLs match the live origin.
 
-For a manual Render Web Service instead of a Blueprint, use the same Node version, build, and start commands, set the health check path to `/`, and add `NEXT_PUBLIC_SITE_URL` before the first production build.
+For a manual Render Web Service instead of a Blueprint, use the same Node version, build, and start commands, choose the Free plan in Frankfurt, set the health check path to `/`, enable auto-deploy for `main`, and add `NEXT_PUBLIC_SITE_URL` before the first production build.
 
 No persistent disk, database, or secrets are needed: all demo state is per-visitor `localStorage`, so each visitor starts from seed data. Do not use this architecture to store real customer or order information.
 
