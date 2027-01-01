@@ -39,15 +39,15 @@ const MAX_VISIBLE = 3;
 let toastSequence = 0;
 
 const variantStyles: Record<ToastVariant, string> = {
-  success: "border-emerald-400/45 bg-navy-950 text-white",
-  error: "border-red-400/50 bg-red-950 text-white",
-  info: "border-amber-500/60 bg-navy-950 text-white",
+  success: "border-white/10 bg-ink text-white",
+  error: "border-red-300/30 bg-red-950 text-white",
+  info: "border-white/10 bg-ink text-white",
 };
 
 const variantIcons: Record<ToastVariant, ReactNode> = {
-  success: <CircleCheck size={19} className="mt-0.5 shrink-0 text-emerald-400" aria-hidden="true" />,
+  success: <CircleCheck size={19} className="mt-0.5 shrink-0 text-aqua" aria-hidden="true" />,
   error: <CircleAlert size={19} className="mt-0.5 shrink-0 text-red-300" aria-hidden="true" />,
-  info: <Info size={19} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" />,
+  info: <Info size={19} className="mt-0.5 shrink-0 text-aqua" aria-hidden="true" />,
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -107,7 +107,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={item.id}
             role="status"
             className={cn(
-              "toast-enter pointer-events-auto flex w-full items-start gap-3 rounded-md border border-l-[3px] px-4 py-3.5 shadow-[var(--shadow-float)]",
+              "toast-enter pointer-events-auto flex w-full items-start gap-3 rounded-2xl border px-4 py-3.5 shadow-[var(--shadow-float)]",
               variantStyles[item.variant],
             )}
           >
@@ -122,7 +122,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(item.id)}
               aria-label="Dismiss notification"
-              className="-mr-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[3px] text-white/70 transition hover:bg-white/10 hover:text-white"
+              className="-mr-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               <X size={15} aria-hidden="true" />
             </button>

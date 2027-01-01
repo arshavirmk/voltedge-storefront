@@ -65,13 +65,13 @@ function AdminOrdersContent() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-slate-300 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
-            <span className="h-px w-5 bg-amber-600" aria-hidden="true" />
+          <p className="eyebrow flex items-center gap-2 text-volt-deep">
+            <span className="h-px w-5 bg-volt" aria-hidden="true" />
             Fulfilment / Register
           </p>
-          <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950 sm:text-[1.75rem]">
+          <h2 className="type-condensed mt-2 text-3xl leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
             Orders
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
@@ -84,12 +84,12 @@ function AdminOrdersContent() {
         </ButtonLink>
       </div>
 
-      <div className="mt-5 border border-slate-300 bg-white">
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-canvas/70 px-4 py-2.5">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+      <div className="mt-5 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)]">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-mist/60 px-4 py-3">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             Filter / Order queue
           </p>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-volt-deep">
             {activeCount} active · {counts.Cancelled} cancelled
           </p>
         </div>
@@ -120,17 +120,17 @@ function AdminOrdersContent() {
                   aria-pressed={selected}
                   onClick={() => setStatusFilter(status)}
                   className={cn(
-                    "inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600",
+                    "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt",
                     selected
-                      ? "border-navy-950 bg-navy-950 text-white"
-                      : "border-slate-300 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-950",
+                      ? "border-volt bg-volt text-white"
+                      : "border-line bg-white text-slate-600 hover:border-volt/40 hover:text-ink",
                   )}
                 >
                   {status === "All" ? "All" : ORDER_STATUS_META[status].label}
                   <span
                     className={cn(
-                      "px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none tabular-nums",
-                      selected ? "bg-amber-500 text-black" : "bg-canvas text-slate-500",
+                      "rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none tabular-nums",
+                      selected ? "bg-white text-volt-deep" : "bg-mist text-slate-500",
                     )}
                   >
                     {counts[status]}
@@ -141,7 +141,7 @@ function AdminOrdersContent() {
           </div>
         </div>
         {hasFilters ? (
-          <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-canvas/40 px-4 py-2.5">
+          <div className="flex items-center justify-between gap-3 border-t border-line bg-mist/40 px-4 py-2.5">
             <p className="text-xs text-slate-500">
               Showing {filtered.length} of {pluralize(orders.length, "order")}.
             </p>
@@ -152,12 +152,12 @@ function AdminOrdersContent() {
         ) : null}
       </div>
 
-      <div className="mt-5 border border-slate-300 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-canvas/70 px-4 py-2.5">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+      <div className="mt-5 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-mist/60 px-4 py-3">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             Order rows / {filtered.length} shown
           </p>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             Newest first
           </p>
         </div>
@@ -165,35 +165,35 @@ function AdminOrdersContent() {
           <table className="w-full min-w-[880px] border-collapse text-left text-sm">
             <caption className="sr-only">Local demo orders, newest first</caption>
             <thead>
-              <tr className="border-b border-slate-300 bg-white text-[10px] uppercase tracking-[0.12em] text-slate-500">
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+              <tr className="border-b border-line bg-white text-[10px] uppercase tracking-[0.1em] text-slate-500">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Order
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Placed
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Customer
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Items
                 </th>
-                <th scope="col" className="px-4 py-3 text-right font-mono font-bold">
+                <th scope="col" className="px-4 py-3 text-right font-mono font-semibold">
                   Total
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Status
                 </th>
-                <th scope="col" className="px-4 py-3 text-right font-mono font-bold">
+                <th scope="col" className="px-4 py-3 text-right font-mono font-semibold">
                   Action
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-line">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-14 text-center">
-                    <p className="text-sm font-bold text-navy-950">
+                    <p className="text-sm font-semibold text-ink">
                       {orders.length === 0 ? "No orders yet" : "No orders match those filters"}
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
@@ -220,11 +220,11 @@ function AdminOrdersContent() {
                 </tr>
               ) : (
                 filtered.map((order) => (
-                  <tr key={order.id} className="align-middle transition-colors hover:bg-canvas/60">
+                  <tr key={order.id} className="align-middle transition-colors hover:bg-mist/50">
                     <td className="whitespace-nowrap px-4 py-3.5">
                       <Link
                         href={`/admin/orders/${order.orderNumber}`}
-                        className="rounded-sm font-mono text-[13px] font-bold text-navy-950 underline-offset-4 hover:underline"
+                        className="rounded-full font-mono text-[13px] font-semibold text-ink underline-offset-4 hover:text-volt-deep hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
                       >
                         {order.orderNumber}
                       </Link>
@@ -233,7 +233,7 @@ function AdminOrdersContent() {
                       {formatDateTime(order.placedAt)}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="block max-w-[210px] truncate text-[13px] font-semibold text-navy-950">
+                      <span className="block max-w-[210px] truncate text-[13px] font-semibold text-ink">
                         {order.customer.name}
                       </span>
                       <span className="mt-0.5 block max-w-[210px] truncate text-xs text-slate-500">
@@ -243,7 +243,7 @@ function AdminOrdersContent() {
                     <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-600">
                       {pluralize(order.itemCount, "item")}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-right font-mono text-[13px] font-bold tabular-nums text-navy-950">
+                    <td className="whitespace-nowrap px-4 py-3.5 text-right font-mono text-[13px] font-semibold tabular-nums text-ink">
                       {formatCurrency(order.totalCents)}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5">
@@ -269,7 +269,7 @@ function AdminOrdersContent() {
         </div>
       </div>
 
-      <p className="mt-4 border-l-2 border-slate-300 pl-3 text-xs leading-relaxed text-slate-500">
+      <p className="mt-4 border-l-2 border-line pl-3 text-xs leading-relaxed text-slate-500">
         Status changes are saved to this browser&rsquo;s local demo orders and update the
         customer-facing timeline immediately. They never adjust product stock.
       </p>

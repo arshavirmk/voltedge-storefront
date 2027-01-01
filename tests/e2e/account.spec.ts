@@ -88,6 +88,30 @@ test.describe("Customer accounts", () => {
     await expect(page.getByText("No demo orders yet")).toBeVisible();
   });
 
+  test("mobile account summary shows the complete total spent value", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await signInCustomer(page);
+
+    const totalSpent = page
+      .getByText("Total spent", { exact: true })
+      .locator("xpath=../../p[1]");
+    await expect(totalSpent).toHaveText("$638.37");
+
+    const metrics = await totalSpent.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return {
+        lineCount: range.getClientRects().length,
+        textWidth: range.getBoundingClientRect().width,
+        boxWidth: element.getBoundingClientRect().width,
+      };
+    });
+    expect(metrics.lineCount, "Total spent should stay on one line").toBe(1);
+    expect(metrics.textWidth, "Total spent should not be clipped or ellipsized").toBeLessThanOrEqual(
+      metrics.boxWidth + 1,
+    );
+  });
+
   test("demo user session is independent from the admin session", async ({ page }) => {
     await signInCustomer(page);
     const state = await readPersistedState(page);

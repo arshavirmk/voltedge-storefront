@@ -282,6 +282,54 @@ test.describe("Accessibility: public pages (axe, WCAG 2.2 A/AA)", () => {
     });
   }
 
+  test("mobile product Quick add buttons include their visible text in the accessible name", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("heading", { level: 1 }).waitFor();
+
+    const totalHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= totalHeight; y += 600) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(80);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(250);
+
+    const quickAdd = page.getByRole("button", { name: /^Quick add / });
+    await expect(quickAdd.first()).toBeVisible();
+    const buttons = await quickAdd.evaluateAll((elements) =>
+      elements.map((element) => ({
+        label: element.getAttribute("aria-label") ?? "",
+        text: ((element instanceof HTMLElement ? element.innerText : element.textContent) || "")
+          .replace(/\s+/g, " ")
+          .trim(),
+      })),
+    );
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const button of buttons) {
+      expect(button.text).toContain("Quick add");
+      expect(button.label).toContain(button.text);
+    }
+
+    await expectNoA11yViolations(page);
+  });
+
+  test("mobile shipping table is keyboard-scrollable and has no automated violations", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/shipping-returns");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Shipping & returns");
+
+    const tableRegion = page.getByRole("region", { name: "Available demo shipping methods" });
+    await expect(tableRegion).toBeVisible();
+    await tableRegion.focus();
+    await expect(tableRegion).toBeFocused();
+    await expectNoA11yViolations(page);
+  });
+
   test("cart and checkout with an item have no automated violations", async ({ page }) => {
     await addPrimaryProductToCart(page);
     await page.goto("/cart");

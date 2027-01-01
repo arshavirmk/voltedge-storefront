@@ -101,7 +101,7 @@ function AddressBookContent({ user }: { user: DemoUser }) {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+          <h2 className="type-condensed text-3xl leading-tight tracking-[-0.035em] text-ink">
             Saved addresses
           </h2>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
@@ -116,11 +116,11 @@ function AddressBookContent({ user }: { user: DemoUser }) {
       </div>
 
       {addresses.length === 0 ? (
-        <div className="mt-5 border border-slate-300 bg-white p-8 text-center sm:p-10">
-          <span className="mx-auto flex size-14 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
+        <div className="mt-5 rounded-[28px] border border-dashed border-line bg-white p-8 text-center sm:p-10">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-[20px] bg-ink text-aqua">
             <MapPin size={25} aria-hidden="true" />
           </span>
-          <h3 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+          <h3 className="type-condensed mt-5 text-2xl tracking-[-0.03em] text-ink">
             No saved addresses yet
           </h3>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
@@ -138,13 +138,15 @@ function AddressBookContent({ user }: { user: DemoUser }) {
             <article
               key={address.id}
               className={cn(
-                "flex flex-col border bg-white p-5",
-                address.isDefault ? "border-navy-950 ring-1 ring-inset ring-navy-950" : "border-slate-300",
+                "flex flex-col rounded-[24px] border bg-white p-5 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)]",
+                address.isDefault
+                  ? "border-volt ring-1 ring-inset ring-volt/30"
+                  : "border-line",
               )}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="text-sm font-extrabold tracking-[-0.01em] text-navy-950">
+                  <h3 className="font-display text-base font-semibold tracking-[-0.01em] text-ink">
                     {address.label}
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-500">{address.fullName}</p>
@@ -162,7 +164,7 @@ function AddressBookContent({ user }: { user: DemoUser }) {
               </address>
 
               {deletingId === address.id ? (
-                <div className="mt-4 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 p-3.5">
+                <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-3.5">
                   <p className="text-xs font-semibold leading-relaxed text-red-800">
                     Remove {address.label}? Orders already placed keep their delivery details.
                   </p>
@@ -186,7 +188,7 @@ function AddressBookContent({ user }: { user: DemoUser }) {
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3.5">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3.5">
                   <Button
                     type="button"
                     variant="outline"
@@ -324,7 +326,7 @@ function AddressFormModal({
         {submitError ? (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
+            className="mb-4 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
           >
             <CircleAlert size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
             <span>{submitError}</span>
@@ -456,11 +458,11 @@ function AddressFormModal({
           <input
             type="checkbox"
             disabled={isCurrentDefault}
-            className="mt-0.5 size-4 shrink-0 rounded-[2px] border-slate-300 accent-navy-950 disabled:opacity-60"
+            className="mt-0.5 size-4 shrink-0 rounded-[4px] border-slate-300 accent-volt disabled:opacity-60"
             {...register("isDefault")}
           />
           <span>
-            <span className="font-semibold text-navy-950">Set as default address</span>
+            <span className="font-semibold text-ink">Set as default address</span>
             <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
               {isCurrentDefault
                 ? "This is already your default address. Set another address as default to change it."
@@ -469,7 +471,7 @@ function AddressFormModal({
           </span>
         </label>
 
-        <div className="mt-5 flex flex-col-reverse gap-2.5 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
+        <div className="mt-5 flex flex-col-reverse gap-2.5 border-t border-line pt-4 sm:flex-row sm:justify-end">
           <Button type="button" variant="outline" onClick={onClose}>
             Cancel
           </Button>

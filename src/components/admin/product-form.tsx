@@ -134,15 +134,18 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
 
   if (isEdit && !existing) {
     return (
-      <div className="relative mx-auto max-w-xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
-        <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
-        <span className="flex size-14 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
+      <div className="relative mx-auto max-w-xl overflow-hidden rounded-[28px] border border-line bg-white p-7 shadow-[0_28px_65px_-45px_rgba(14,34,56,0.45)] sm:p-10">
+        <div
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.14),transparent_68%)]"
+          aria-hidden="true"
+        />
+        <span className="relative flex size-14 items-center justify-center rounded-[20px] bg-ink text-aqua">
           <Package size={25} aria-hidden="true" />
         </span>
-        <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
+        <p className="eyebrow relative mt-6 text-volt-deep">
           Catalog register / Missing
         </p>
-        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950">
+        <h2 className="type-condensed relative mt-2 text-3xl leading-tight tracking-[-0.035em] text-ink">
           Product not found
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -226,10 +229,10 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
 
   return (
     <>
-      <div className="mb-5 flex flex-col gap-2 border-b border-slate-300 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-2 border-b border-line pb-4 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/admin/products"
-          className="inline-flex items-center gap-1.5 self-start rounded-sm text-xs font-bold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:decoration-navy-950"
+          className="inline-flex items-center gap-1.5 self-start rounded-full text-xs font-semibold text-volt-deep underline decoration-volt decoration-2 underline-offset-4 hover:text-ink hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
         >
           <ArrowLeft size={15} aria-hidden="true" />
           Back to products
@@ -256,19 +259,19 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
           {submitError ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] font-medium leading-relaxed text-red-900"
+              className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium leading-relaxed text-red-900"
             >
               <CircleAlert size={17} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
               <span>{submitError}</span>
             </div>
           ) : null}
 
-          <section className="border border-slate-300 bg-white">
-            <div className="border-b border-slate-300 bg-canvas/60 px-5 py-4 sm:px-6">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <section className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.32)]">
+            <div className="border-b border-line bg-mist/60 px-5 py-4 sm:px-6">
+              <p className="eyebrow text-volt-deep">
                 01 / Listing
               </p>
-              <h2 className="mt-1 font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
+              <h2 className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
                 Product basics
               </h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -383,12 +386,12 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <section className="border border-slate-300 bg-white">
-            <div className="border-b border-slate-300 bg-canvas/60 px-5 py-4 sm:px-6">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <section className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.32)]">
+            <div className="border-b border-line bg-mist/60 px-5 py-4 sm:px-6">
+              <p className="eyebrow text-volt-deep">
                 02 / Technical
               </p>
-              <h2 className="mt-1 font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
+              <h2 className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
                 Features &amp; specifications
               </h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -454,14 +457,14 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
         </div>
 
         <aside className="space-y-5 xl:sticky xl:top-[122px]">
-          <section className="border border-slate-300 border-t-[3px] border-t-amber-500 bg-white p-5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <section className="rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.32)]">
+            <p className="eyebrow text-volt-deep">
               Visual / Library
             </p>
-            <h2 className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+            <h2 className="mt-1 font-display text-base font-semibold tracking-[-0.02em] text-ink">
               Product image
             </h2>
-            <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden border border-slate-300 bg-canvas">
+            <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line bg-mist">
               {imageValue ? (
                 <Image
                   src={imageValue}
@@ -498,11 +501,11 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <section className="border border-slate-300 bg-white p-5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <section className="rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.32)]">
+            <p className="eyebrow text-volt-deep">
               03 / Commercial
             </p>
-            <h2 className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+            <h2 className="mt-1 font-display text-base font-semibold tracking-[-0.02em] text-ink">
               Pricing &amp; stock
             </h2>
             <div className="mt-4 space-y-4">
@@ -564,17 +567,17 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <section className="border border-slate-300 bg-white p-5">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <section className="rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.32)]">
+            <p className="eyebrow text-volt-deep">
               04 / Merchandising
             </p>
-            <h2 className="mt-1 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+            <h2 className="mt-1 font-display text-base font-semibold tracking-[-0.02em] text-ink">
               Merchandising
             </h2>
             <div className="mt-4 space-y-2.5">
               <label
                 htmlFor="product-is-new"
-                className="flex cursor-pointer items-start gap-2.5 border border-slate-200 bg-canvas/50 px-3 py-2.5 transition-colors hover:border-navy-300"
+                className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-line bg-mist/60 px-3.5 py-3 transition-colors hover:border-volt/40"
               >
                 <input
                   id="product-is-new"
@@ -591,7 +594,7 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
               </label>
               <label
                 htmlFor="product-is-best-seller"
-                className="flex cursor-pointer items-start gap-2.5 border border-slate-200 bg-canvas/50 px-3 py-2.5 transition-colors hover:border-navy-300"
+                className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-line bg-mist/60 px-3.5 py-3 transition-colors hover:border-volt/40"
               >
                 <input
                   id="product-is-best-seller"
@@ -608,7 +611,7 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
               </label>
               <label
                 htmlFor="product-is-featured"
-                className="flex cursor-pointer items-start gap-2.5 border border-slate-200 bg-canvas/50 px-3 py-2.5 transition-colors hover:border-navy-300"
+                className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-line bg-mist/60 px-3.5 py-3 transition-colors hover:border-volt/40"
               >
                 <input
                   id="product-is-featured"
@@ -626,8 +629,8 @@ function AdminProductFormContent({ productId }: { productId?: string }) {
             </div>
           </section>
 
-          <div className="border border-slate-300 border-t-[3px] border-t-amber-500 bg-white p-5">
-            <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <div className="rounded-[24px] border border-line border-t-4 border-t-volt bg-white p-5 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.32)]">
+            <p className="eyebrow mb-3 text-volt-deep">
               Save / Local browser only
             </p>
             <Button type="submit" variant="secondary" size="lg" className="w-full">
@@ -711,7 +714,7 @@ function ImageLibraryModal({
         </p>
 
         {images.length === 0 ? (
-          <p className="mt-8 border border-dashed border-slate-300 bg-canvas px-4 py-8 text-center text-sm text-slate-600">
+          <p className="mt-8 rounded-2xl border border-dashed border-line bg-mist/70 px-4 py-8 text-center text-sm text-slate-600">
             No library images match &ldquo;{query.trim()}&rdquo;. Try a different search term.
           </p>
         ) : (
@@ -725,13 +728,13 @@ function ImageLibraryModal({
                     aria-pressed={selected}
                     onClick={() => onSelect(image.src)}
                     className={cn(
-                      "group block w-full cursor-pointer overflow-hidden border bg-white text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500",
+                      "group block w-full cursor-pointer overflow-hidden rounded-2xl border bg-white text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt",
                       selected
-                        ? "border-navy-950 ring-2 ring-navy-950 ring-offset-2"
-                        : "border-slate-300 hover:border-navy-900",
+                        ? "border-volt ring-2 ring-volt ring-offset-2"
+                        : "border-line hover:border-volt/50",
                     )}
                   >
-                    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-canvas">
+                    <span className="relative block aspect-[4/3] w-full overflow-hidden bg-mist">
                       <Image
                         src={image.src}
                         alt=""
@@ -740,7 +743,7 @@ function ImageLibraryModal({
                         className="object-cover transition duration-300 group-hover:scale-[1.03]"
                       />
                       {selected ? (
-                        <span className="absolute right-2 top-2 flex size-6 items-center justify-center bg-navy-950 text-amber-400 shadow-sm">
+                        <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-ink text-aqua shadow-sm">
                           <Check size={13} aria-hidden="true" />
                         </span>
                       ) : null}

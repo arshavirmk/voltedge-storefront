@@ -32,19 +32,22 @@ function OrdersContent({ user }: { user: DemoUser }) {
 
   if (accountOrders.length === 0) {
     return (
-      <div className="relative mx-auto max-w-2xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
-        <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
-        <span className="flex size-14 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
+      <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[28px] border border-line bg-white p-7 shadow-[0_28px_65px_-45px_rgba(14,34,56,0.45)] sm:p-10">
+        <div
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.14),transparent_68%)]"
+          aria-hidden="true"
+        />
+        <span className="relative flex size-14 items-center justify-center rounded-[20px] bg-ink text-aqua">
           <Package size={26} aria-hidden="true" />
         </span>
-        <h2 className="mt-6 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950">
+        <h2 className="type-condensed relative mt-6 text-3xl leading-tight tracking-[-0.035em] text-ink">
           No demo orders yet
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        <p className="relative mt-3 text-sm leading-relaxed text-slate-600">
           Orders placed with the demo checkout — or with this account&apos;s email as a guest — appear
           here. Complete a demo checkout to see one.
         </p>
-        <ButtonLink href="/shop" className="mt-6">
+        <ButtonLink href="/shop" className="relative mt-6">
           Browse the shop
           <ArrowRight size={16} aria-hidden="true" />
         </ButtonLink>
@@ -56,19 +59,17 @@ function OrdersContent({ user }: { user: DemoUser }) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-500">
-            Order register
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
+          <p className="eyebrow text-slate-500">Order register</p>
+          <h2 className="type-condensed mt-1 text-3xl leading-tight tracking-[-0.035em] text-ink">
             {pluralize(accountOrders.length, "order")}
           </h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1.5 text-xs text-slate-500">
             Newest first. Includes seeded sample orders and orders placed in this browser.
           </p>
         </div>
         <Link
           href="/shop"
-          className="rounded-sm text-xs font-bold text-amber-700 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-navy-950 hover:decoration-navy-950"
+          className="rounded-full text-xs font-semibold text-volt-deep underline decoration-volt decoration-2 underline-offset-4 hover:text-ink hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
         >
           Continue shopping
         </Link>
@@ -77,7 +78,7 @@ function OrdersContent({ user }: { user: DemoUser }) {
       <div
         role="group"
         aria-label="Filter orders by status"
-        className="mt-5 flex flex-wrap gap-2 border-y border-slate-300 py-3"
+        className="mt-5 flex flex-wrap gap-2 border-y border-line py-3.5"
       >
         {filterOptions.map((option) => {
           const count =
@@ -92,17 +93,17 @@ function OrdersContent({ user }: { user: DemoUser }) {
               aria-pressed={isActive}
               onClick={() => setFilter(option)}
               className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600",
+                "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt",
                 isActive
-                  ? "border-navy-950 bg-navy-950 text-white"
-                  : "border-slate-300 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-950",
+                  ? "border-volt bg-volt text-white"
+                  : "border-line bg-white text-slate-600 hover:border-volt/40 hover:text-ink",
               )}
             >
               {option === "all" ? "All" : option}
               <span
                 className={cn(
-                  "px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none",
-                  isActive ? "bg-amber-500 text-black" : "bg-canvas text-slate-500",
+                  "rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none",
+                  isActive ? "bg-white text-volt-deep" : "bg-mist text-slate-500",
                 )}
               >
                 {count}
@@ -113,18 +114,12 @@ function OrdersContent({ user }: { user: DemoUser }) {
       </div>
 
       {visibleOrders.length === 0 ? (
-        <div className="mt-5 border border-dashed border-slate-400 bg-canvas p-8 text-center">
-          <p className="text-sm font-bold text-navy-950">No orders with this status</p>
+        <div className="mt-5 rounded-[24px] border border-dashed border-line bg-white/70 p-8 text-center">
+          <p className="text-sm font-semibold text-ink">No orders with this status</p>
           <p className="mt-1 text-[13px] text-slate-600">
             Try a different filter to see the rest of your demo orders.
           </p>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="mt-4 rounded-[3px]"
-            onClick={() => setFilter("all")}
-          >
+          <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setFilter("all")}>
             Show all orders
           </Button>
         </div>
@@ -145,12 +140,12 @@ function OrderCard({ order }: { order: Order }) {
   const extraItems = order.items.length - visibleItems.length;
 
   return (
-    <article className="overflow-hidden border border-slate-300 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-canvas/70 px-4 py-3.5 sm:px-5">
+    <article className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_22px_48px_-42px_rgba(14,34,56,0.38)] transition-colors hover:border-volt/30">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-mist/70 px-4 py-3.5 sm:px-5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Link
             href={`/account/orders/${order.orderNumber}`}
-            className="rounded-sm font-mono text-sm font-extrabold tracking-wide text-navy-950 underline-offset-4 hover:underline"
+            className="rounded-full font-mono text-sm font-semibold tracking-wide text-ink underline-offset-4 hover:text-volt-deep hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
           >
             {order.orderNumber}
           </Link>
@@ -166,19 +161,19 @@ function OrderCard({ order }: { order: Order }) {
             {visibleItems.map((item) => (
               <div
                 key={item.productId}
-                className="relative size-12 overflow-hidden border border-white bg-slate-100 ring-1 ring-slate-300"
+                className="relative size-12 overflow-hidden rounded-[14px] border-2 border-white bg-mist shadow-sm"
               >
                 <Image src={item.image} alt="" fill sizes="48px" className="object-cover" />
               </div>
             ))}
             {extraItems > 0 ? (
-              <span className="relative flex size-12 items-center justify-center border border-white bg-navy-950 font-mono text-[11px] font-bold text-amber-400 ring-1 ring-slate-300">
+              <span className="relative flex size-12 items-center justify-center rounded-[14px] border-2 border-white bg-ink font-mono text-[11px] font-semibold text-aqua shadow-sm">
                 +{extraItems}
               </span>
             ) : null}
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-navy-950">{pluralize(order.itemCount, "item")}</p>
+            <p className="text-sm font-semibold text-ink">{pluralize(order.itemCount, "item")}</p>
             <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
               {order.items.map((item) => item.name).join(", ")}
             </p>
@@ -187,10 +182,10 @@ function OrderCard({ order }: { order: Order }) {
 
         <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
           <div className="text-left sm:text-right">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
               Order total
             </p>
-            <p className="mt-0.5 font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
+            <p className="mt-0.5 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
               {formatCurrency(order.totalCents)}
             </p>
           </div>
@@ -198,7 +193,6 @@ function OrderCard({ order }: { order: Order }) {
             href={`/account/orders/${order.orderNumber}`}
             variant="outline"
             size="sm"
-            className="rounded-[3px]"
           >
             View order
             <ArrowRight size={14} aria-hidden="true" />

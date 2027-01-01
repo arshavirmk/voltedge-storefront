@@ -34,7 +34,7 @@ export function Rating({ value, count, size = 13, className, showCount = true }:
           />
         ))}
       </span>
-      <span className="font-bold text-navy-900" aria-hidden="true">
+      <span className="font-semibold text-ink" aria-hidden="true">
         {formatRating(value)}
       </span>
       {showCount ? (

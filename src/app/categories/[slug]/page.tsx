@@ -67,9 +67,13 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     <>
       <JsonLd data={structuredData} />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-canvas">
+      <section className="relative overflow-hidden border-b border-line bg-mist">
         <div
           className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-75"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 -top-20 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.12),transparent_66%)]"
           aria-hidden="true"
         />
         <div className="container-page relative py-5 sm:py-7 lg:py-9">
@@ -83,60 +87,59 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
           <div className="mt-5 grid gap-9 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-12">
             <div className="min-w-0">
-              <p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-amber-700">
-                <span className="h-px w-7 shrink-0 bg-amber-600" aria-hidden="true" />
-                Category / C{categoryNumber} / {categoryProducts.length}{" "}
+              <p className="eyebrow text-volt-deep">
+                <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-volt px-1.5 font-mono text-[10px] font-semibold text-white">
+                  C{categoryNumber}
+                </span>
+                Category / {categoryProducts.length}{" "}
                 {categoryProducts.length === 1 ? "product" : "products"}
+                <span className="h-px w-7 bg-slate-300" aria-hidden="true" />
               </p>
-              <h1 className="type-condensed mt-3 text-[clamp(3rem,6.6vw,6rem)] leading-[0.94] text-navy-950">
+              <h1 className="type-condensed mt-4 text-[clamp(2.8rem,6vw,5.4rem)] leading-[0.92] tracking-[-0.045em] text-ink">
                 {category.name}
               </h1>
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-700">
+              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-slate-600">
                 {category.description}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold text-slate-700">
-                <span className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3 py-2">
-                  <Truck size={14} className="text-amber-700" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 shadow-[0_1px_0_rgba(23,43,70,0.03)]">
+                  <Truck size={14} className="text-volt-deep" aria-hidden="true" />
                   Free standard shipping over $250
                 </span>
-                <span className="inline-flex items-center gap-2 border border-slate-300 bg-white px-3 py-2">
-                  <ShieldCheck size={14} className="text-amber-700" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 shadow-[0_1px_0_rgba(23,43,70,0.03)]">
+                  <ShieldCheck size={14} className="text-volt-deep" aria-hidden="true" />
                   Spec-first listings
                 </span>
               </div>
 
-              <dl className="mt-7 grid max-w-md grid-cols-2 border-t border-navy-950/20 pt-4">
-                <div className="border-r border-navy-950/15 pr-4">
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.13em] text-slate-500">
+              <dl className="mt-7 grid max-w-md grid-cols-2 border-t border-ink/15 pt-4">
+                <div className="border-r border-ink/10 pr-4">
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                     Products indexed
                   </dt>
-                  <dd className="type-condensed mt-1.5 text-[2.2rem] leading-none text-navy-950">
+                  <dd className="type-condensed mt-1.5 text-[2.2rem] leading-none text-ink">
                     {categoryProducts.length}
                   </dd>
                 </div>
                 <div className="pl-4">
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.13em] text-slate-500">
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                     Starting at
                   </dt>
-                  <dd className="type-condensed mt-1.5 text-[2.2rem] leading-none text-navy-950">
+                  <dd className="type-condensed mt-1.5 text-[2.2rem] leading-none text-ink">
                     {startingPrice !== null ? formatCurrency(startingPrice) : "—"}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+              <p className="mt-5 font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-slate-500">
                 Category photo / representative equipment
               </p>
             </div>
 
-            <div className="relative min-w-0 pb-4 pr-4" data-reveal-media>
-              <div className="relative border border-navy-950 bg-white p-2 shadow-[12px_12px_0_0_#d5d0c2]">
-                <span
-                  className="busbar-draw absolute left-0 top-0 z-10 h-full w-[5px] bg-amber-500"
-                  aria-hidden="true"
-                />
-                <div className="relative aspect-[4/3] overflow-hidden bg-navy-900">
+            <div className="relative min-w-0" data-reveal-media>
+              <div className="relative overflow-hidden rounded-[28px] border border-white/80 bg-white p-2.5 shadow-[0_30px_70px_-38px_rgba(14,34,56,0.5)]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-ink">
                   <Image
                     src={category.image}
                     alt={category.imageAlt}
@@ -145,19 +148,23 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                     sizes="(min-width: 1024px) 44vw, 100vw"
                     className="object-cover"
                   />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-2 bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.1em] text-navy-950">
-                    <span className="size-1.5 bg-amber-600" aria-hidden="true" />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 font-mono text-[9px] font-semibold uppercase leading-none tracking-[0.1em] text-ink shadow-sm backdrop-blur">
+                    <span className="size-1.5 rounded-full bg-volt" aria-hidden="true" />
                     Circuit / C{categoryNumber}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-t border-navy-950 bg-navy-950 px-4 py-3 text-white">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-400">
+                <div className="flex items-center justify-between gap-3 px-3 py-3.5 text-ink">
+                  <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                     {category.shortName}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-display text-sm font-bold">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 font-display text-xs font-semibold">
                     {categoryProducts.length}{" "}
                     {categoryProducts.length === 1 ? "product" : "products"}
-                    <ArrowUpRight size={14} className="text-amber-400" aria-hidden="true" />
+                    <ArrowUpRight size={13} className="text-volt-deep" aria-hidden="true" />
                   </span>
                 </div>
               </div>
@@ -166,7 +173,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         </div>
       </section>
 
-      <section className="bg-canvas pb-20 pt-8 sm:pb-24 sm:pt-10">
+      <section className="bg-canvas pb-20 pt-9 sm:pb-24 sm:pt-12">
         <div className="container-page">
           <Suspense fallback={<CatalogSkeleton />}>
             <CatalogBrowser basePath={`/categories/${slug}`} fixedCategory={slug} />

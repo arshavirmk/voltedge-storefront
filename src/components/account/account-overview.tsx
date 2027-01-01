@@ -79,14 +79,14 @@ function OverviewContent({ user }: { user: DemoUser }) {
 
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white sm:p-6">
-        <div className="blueprint-grid absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-ink bg-[radial-gradient(circle_at_100%_0%,rgba(36,107,253,0.4),transparent_52%)] p-5 text-white sm:p-6">
+        <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-400">
+            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-aqua">
               Account overview
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 className="type-condensed mt-2 text-3xl leading-tight tracking-[-0.035em] text-white sm:text-4xl">
               Welcome back, {firstName}.
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
@@ -94,26 +94,29 @@ function OverviewContent({ user }: { user: DemoUser }) {
               browser.
             </p>
           </div>
-          <span className="inline-flex items-center border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-emerald-200">
+          <span className="inline-flex items-center gap-2 rounded-full border border-aqua/30 bg-aqua/10 px-3 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-aqua">
             Local demo account
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-px border border-slate-300 bg-slate-300 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="bg-white p-4 sm:p-5">
+            <div
+              key={stat.label}
+              className="rounded-[22px] border border-line bg-white p-4 sm:p-5"
+            >
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                   {stat.label}
                 </p>
-                <span className={cnTone()}>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-mist text-volt-deep">
                   <Icon size={15} aria-hidden="true" />
                 </span>
               </div>
-              <p className="type-condensed mt-3 truncate text-[2.4rem] leading-none text-navy-950">
+              <p className="type-condensed mt-3 break-words text-[clamp(1.6rem,8vw,2.4rem)] leading-none text-ink">
                 {stat.value}
               </p>
               <p className="mt-1.5 text-[11px] text-slate-500">{stat.hint}</p>
@@ -125,18 +128,18 @@ function OverviewContent({ user }: { user: DemoUser }) {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <section
           aria-labelledby="recent-orders-heading"
-          className="overflow-hidden border border-slate-300 bg-white"
+          className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.4)]"
         >
-          <div className="flex items-center justify-between gap-3 border-b-2 border-navy-950 px-4 py-3.5 sm:px-5">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-5">
             <h2
               id="recent-orders-heading"
-              className="font-display text-[17px] font-extrabold uppercase tracking-[-0.01em] text-navy-950"
+              className="font-display text-[17px] font-semibold tracking-[-0.015em] text-ink"
             >
               Recent orders
             </h2>
             <Link
               href="/account/orders"
-              className="rounded-sm text-xs font-bold text-amber-700 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-navy-950 hover:decoration-navy-950"
+              className="rounded-full text-xs font-semibold text-volt-deep underline decoration-volt decoration-2 underline-offset-4 hover:text-ink hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
             >
               View all orders
             </Link>
@@ -144,10 +147,10 @@ function OverviewContent({ user }: { user: DemoUser }) {
 
           {recentOrders.length === 0 ? (
             <div className="px-5 py-10 text-center sm:px-6">
-              <span className="mx-auto flex size-12 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
+              <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-mist text-volt-deep">
                 <Package size={22} aria-hidden="true" />
               </span>
-              <p className="mt-4 text-sm font-bold text-navy-950">No demo orders yet</p>
+              <p className="mt-4 text-sm font-semibold text-ink">No demo orders yet</p>
               <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-slate-600">
                 Add something to your cart and complete the demo checkout — it will show up here.
               </p>
@@ -157,17 +160,17 @@ function OverviewContent({ user }: { user: DemoUser }) {
               </ButtonLink>
             </div>
           ) : (
-            <ul className="divide-y divide-slate-200">
+            <ul className="divide-y divide-line">
               {recentOrders.map((order) => {
                 const meta = ORDER_STATUS_META[order.status];
                 return (
                   <li key={order.id}>
                     <Link
                       href={`/account/orders/${order.orderNumber}`}
-                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 transition hover:bg-canvas focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber-600 sm:px-5"
+                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 transition hover:bg-mist/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-volt sm:px-5"
                     >
                       <div className="min-w-0">
-                        <p className="font-mono text-sm font-bold tracking-wide text-navy-950">
+                        <p className="font-mono text-sm font-semibold tracking-wide text-ink">
                           {order.orderNumber}
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
@@ -177,10 +180,10 @@ function OverviewContent({ user }: { user: DemoUser }) {
                       </div>
                       <div className="flex items-center gap-3">
                         <Badge tone={meta.tone}>{meta.label}</Badge>
-                        <span className="font-mono text-sm font-bold text-navy-950">
+                        <span className="font-mono text-sm font-semibold text-ink">
                           {formatCurrency(order.totalCents)}
                         </span>
-                        <ArrowRight size={15} className="text-slate-400" aria-hidden="true" />
+                        <ArrowRight size={15} className="text-slate-500" aria-hidden="true" />
                       </div>
                     </Link>
                   </li>
@@ -193,18 +196,18 @@ function OverviewContent({ user }: { user: DemoUser }) {
         <div className="space-y-5">
           <section
             aria-labelledby="default-address-heading"
-            className="border border-slate-300 border-t-2 border-t-navy-950 bg-white p-4 sm:p-5"
+            className="rounded-[24px] border border-line bg-white p-4 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)] sm:p-5"
           >
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="default-address-heading"
-                className="font-display text-[15px] font-extrabold uppercase tracking-[-0.005em] text-navy-950"
+                className="font-display text-[15px] font-semibold tracking-[-0.015em] text-ink"
               >
                 Default address
               </h2>
               <Link
                 href="/account/addresses"
-                className="rounded-sm text-xs font-bold text-amber-700 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-navy-950 hover:decoration-navy-950"
+                className="rounded-full text-xs font-semibold text-volt-deep underline decoration-volt decoration-2 underline-offset-4 hover:text-ink hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
               >
                 Manage
               </Link>
@@ -213,7 +216,7 @@ function OverviewContent({ user }: { user: DemoUser }) {
             {defaultAddress ? (
               <div className="mt-3.5">
                 <Badge tone="neutral">{defaultAddress.label}</Badge>
-                <p className="mt-3 text-sm font-bold text-navy-950">{defaultAddress.fullName}</p>
+                <p className="mt-3 text-sm font-semibold text-ink">{defaultAddress.fullName}</p>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">
                   {defaultAddress.street}
                   <br />
@@ -237,46 +240,46 @@ function OverviewContent({ user }: { user: DemoUser }) {
 
           <section
             aria-labelledby="profile-summary-heading"
-            className="border border-slate-300 border-t-2 border-t-navy-950 bg-white p-4 sm:p-5"
+            className="rounded-[24px] border border-line bg-white p-4 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)] sm:p-5"
           >
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="profile-summary-heading"
-                className="font-display text-[15px] font-extrabold uppercase tracking-[-0.005em] text-navy-950"
+                className="font-display text-[15px] font-semibold tracking-[-0.015em] text-ink"
               >
                 Profile
               </h2>
               <Link
                 href="/account/profile"
-                className="rounded-sm text-xs font-bold text-amber-700 underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-navy-950 hover:decoration-navy-950"
+                className="rounded-full text-xs font-semibold text-volt-deep underline decoration-volt decoration-2 underline-offset-4 hover:text-ink hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
               >
                 Edit
               </Link>
             </div>
-            <dl className="mt-4 space-y-3 border-t border-slate-200 pt-3.5 text-sm">
+            <dl className="mt-4 space-y-3 border-t border-line pt-3.5 text-sm">
               <div>
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                   Name
                 </dt>
-                <dd className="mt-0.5 font-semibold text-navy-950">{user.name}</dd>
+                <dd className="mt-0.5 font-semibold text-ink">{user.name}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                   Email
                 </dt>
-                <dd className="mt-0.5 break-all font-semibold text-navy-950">{user.email}</dd>
+                <dd className="mt-0.5 break-all font-semibold text-ink">{user.email}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                   Phone
                 </dt>
-                <dd className="mt-0.5 font-semibold text-navy-950">{user.phone || "Not provided"}</dd>
+                <dd className="mt-0.5 font-semibold text-ink">{user.phone || "Not provided"}</dd>
               </div>
             </dl>
           </section>
 
-          <div className="flex items-start gap-2.5 border border-slate-300 border-l-[3px] border-l-amber-500 bg-canvas px-4 py-3.5 text-xs leading-relaxed text-slate-600">
-            <Info size={15} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-3.5 text-xs leading-relaxed text-slate-600">
+            <Info size={15} className="mt-0.5 shrink-0 text-volt-deep" aria-hidden="true" />
             <span>
               Demo data only. Orders, addresses and profile settings live in this browser&apos;s local
               storage. Resetting the demo from the footer restores the original catalog and sample
@@ -287,8 +290,4 @@ function OverviewContent({ user }: { user: DemoUser }) {
       </div>
     </div>
   );
-}
-
-function cnTone(): string {
-  return "flex size-8 shrink-0 items-center justify-center border border-slate-300 bg-canvas text-amber-700";
 }

@@ -61,7 +61,7 @@ export default function BrandsPage() {
 
       <section className="bg-canvas pb-20 sm:pb-24">
         <div className="container-page">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-navy-950 pb-3 pt-8 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-600 sm:pt-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 pt-8 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:pt-10">
             <span>Line card index / 01–{String(BRANDS.length).padStart(2, "0")}</span>
             <span>
               {totalProducts} products / {CATEGORIES.length} categories
@@ -76,7 +76,7 @@ export default function BrandsPage() {
                 <article
                   key={brand.slug}
                   id={brand.slug}
-                  className="grid scroll-mt-28 gap-7 border-b border-slate-300 py-10 last:border-b-0 lg:grid-cols-12 lg:items-start lg:gap-10 lg:py-14"
+                  className="grid scroll-mt-28 gap-7 border-b border-line py-10 last:border-b-0 lg:grid-cols-12 lg:items-start lg:gap-10 lg:py-14"
                   data-reveal
                 >
                   <div
@@ -85,8 +85,8 @@ export default function BrandsPage() {
                       reversed && "lg:order-2",
                     )}
                   >
-                    <div className="relative border border-navy-950 bg-white p-2 shadow-[8px_8px_0_0_#d5d0c2]">
-                      <div className="relative aspect-[16/10] overflow-hidden bg-navy-900">
+                    <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-white p-2.5 shadow-[0_28px_60px_-38px_rgba(14,34,56,0.5)]">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[17px] bg-ink">
                         <Image
                           src={heroImage}
                           alt={`${brand.name} range highlight`}
@@ -95,12 +95,12 @@ export default function BrandsPage() {
                           sizes="(min-width: 1024px) 34vw, 100vw"
                           className="object-cover"
                         />
-                        <span className="absolute left-3 top-3 inline-flex items-center gap-2 bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.1em] text-navy-950">
-                          <span className="size-1.5 bg-amber-600" aria-hidden="true" />
+                        <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 font-mono text-[9px] font-semibold uppercase leading-none tracking-[0.1em] text-ink shadow-sm backdrop-blur">
+                          <span className="size-1.5 rounded-full bg-volt" aria-hidden="true" />
                           {brand.focus}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-3 border-t border-navy-950/15 px-2 pb-0.5 pt-2 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                      <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                         <span>{brand.name} / range photo</span>
                         <span>{String(index + 1).padStart(2, "0")}</span>
                       </div>
@@ -115,10 +115,10 @@ export default function BrandsPage() {
                   >
                     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
                       <div className="min-w-0">
-                        <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-volt-deep">
                           {String(index + 1).padStart(2, "0")} / {brand.focus}
                         </p>
-                        <h2 className="type-condensed mt-2 text-[clamp(2.4rem,4.2vw,3.8rem)] leading-[0.92] text-navy-950">
+                        <h2 className="type-condensed mt-2 text-[clamp(2.4rem,4.2vw,3.8rem)] leading-[0.92] tracking-[-0.04em] text-ink">
                           {brand.name}
                         </h2>
                       </div>
@@ -127,24 +127,24 @@ export default function BrandsPage() {
                       </span>
                     </div>
 
-                    <p className="mt-3 text-sm font-bold text-navy-800">{brand.tagline}</p>
+                    <p className="mt-3 text-sm font-semibold text-ink">{brand.tagline}</p>
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
                       {brand.description}
                     </p>
 
-                    <div className="mt-6 border-t border-slate-300 pt-4">
-                      <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                    <div className="mt-6 rounded-[20px] border border-line bg-white p-4 shadow-[0_18px_44px_-40px_rgba(14,34,56,0.5)]">
+                      <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.11em] text-slate-500">
                         Range highlights
                       </p>
-                      <ul className="mt-2 divide-y divide-slate-200">
+                      <ul className="mt-2 divide-y divide-line">
                         {highlights.map((product) => (
                           <li
                             key={product.id}
-                            className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-2.5"
+                            className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3"
                           >
                             <Link
                               href={`/product/${product.slug}`}
-                              className="rounded-sm text-[13px] font-semibold leading-snug text-navy-900 underline-offset-4 hover:text-amber-700 hover:underline"
+                              className="rounded-sm text-[13px] font-semibold leading-snug text-ink underline-offset-4 hover:text-volt-deep hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
                             >
                               {product.name}
                             </Link>
@@ -156,10 +156,10 @@ export default function BrandsPage() {
                       </ul>
                     </div>
 
-                    <div className="mt-5 flex flex-col gap-3 border-t border-slate-300 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
-                        {count} {count === 1 ? "product" : "products"} · From{" "}
-                        <span className="font-bold text-navy-950">
+                    <div className="mt-5 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                        {count} {count === 1 ? "product" : "products"} / From{" "}
+                        <span className="font-semibold text-ink">
                           {formatCurrency(fromPriceCents)}
                         </span>
                       </p>
@@ -179,18 +179,22 @@ export default function BrandsPage() {
             },
           )}
 
-          <div className="relative mt-8 overflow-hidden border-t-[4px] border-amber-500 bg-navy-950 p-8 text-white sm:p-10">
+          <div className="relative mt-10 overflow-hidden rounded-[28px] bg-ink p-8 text-white sm:p-10">
             <div
               className="blueprint-grid pointer-events-none absolute inset-0 opacity-60"
               aria-hidden="true"
             />
+            <div
+              className="pointer-events-none absolute -right-20 -top-24 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.55),transparent_66%)]"
+              aria-hidden="true"
+            />
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">
-                <p className="flex items-center gap-3 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-400">
-                  <span className="h-px w-7 bg-amber-500" aria-hidden="true" />
+                <p className="flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-aqua">
+                  <span className="h-px w-7 bg-aqua" aria-hidden="true" />
                   Full line card
                 </p>
-                <h2 className="type-condensed mt-3 text-[clamp(2.2rem,4.1vw,3.6rem)] uppercase leading-[0.9] text-white">
+                <h2 className="type-condensed mt-3 text-[clamp(2.2rem,4.1vw,3.6rem)] leading-[0.94] tracking-[-0.035em] text-white">
                   Need the full {totalProducts}-product line card?
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-slate-300">

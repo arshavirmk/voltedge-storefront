@@ -9,8 +9,8 @@ import { CATEGORIES } from "@/data/categories";
 function FooterColumn({ index, title, children }: { index: string; title: string; children: ReactNode }) {
   return (
     <div>
-      <p className="flex items-baseline gap-2 border-b border-white/15 pb-2.5 font-display text-[15px] font-bold text-white">
-        <span className="text-[10px] font-bold tracking-[0.08em] text-amber-400">{index}</span>
+      <p className="flex items-baseline gap-2 border-b border-white/12 pb-2.5 font-display text-[15px] font-semibold text-white">
+        <span className="font-mono text-[9.5px] font-medium tracking-[0.08em] text-aqua">{index}</span>
         {title}
       </p>
       <ul className="mt-3.5 space-y-2.5 text-[13px]">{children}</ul>
@@ -23,9 +23,9 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
     <li>
       <Link
         href={href}
-        className="group inline-flex rounded-sm text-slate-300 transition-colors hover:text-amber-400"
+        className="group inline-flex rounded-sm text-slate-300 transition-colors hover:text-aqua"
       >
-        <span className="border-b border-transparent pb-px transition-colors group-hover:border-amber-400/70">
+        <span className="border-b border-transparent pb-px transition-colors group-hover:border-aqua/70">
           {children}
         </span>
       </Link>
@@ -37,23 +37,30 @@ const CONTACT = [
   { icon: Mail, text: "support@voltedge.example", suffix: "(fictional · not monitored)" },
   { icon: Phone, text: "+1 (206) 555-0142", suffix: "(demo number)" },
   { icon: Clock, text: "Mon–Fri, 7:00am–6:00pm PT" },
-  { icon: MapPin, text: "Seattle, WA · Shipping across the US & Canada (demo)" },
+  { icon: MapPin, text: "Seattle, WA · US & Canada shipping (demo)" },
 ];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-navy-950 text-slate-300">
-      <div className="h-[3px] bg-amber-500" aria-hidden="true" />
+    <footer className="relative overflow-hidden bg-ink text-slate-300">
+      <div className="h-1 bg-gradient-to-r from-volt via-aqua to-lime" aria-hidden="true" />
       <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -right-32 top-10 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(82,217,232,0.14),transparent_68%)]"
+        aria-hidden="true"
+      />
 
       <div className="relative">
         <div className="border-b border-white/10">
-          <div className="container-page grid gap-8 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:py-16">
+          <div className="container-page grid gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:py-16">
             <div>
-              <p className="eyebrow text-amber-400">VoltEdge line card · Est. for the trades</p>
-              <p className="type-condensed mt-4 max-w-[14ch] text-[clamp(2.75rem,6vw,5.25rem)] text-white">
+              <p className="eyebrow text-aqua">
+                <span className="size-1.5 rounded-full bg-lime" aria-hidden="true" />
+                VoltEdge line card · Built for the trades
+              </p>
+              <p className="type-condensed mt-4 max-w-[13ch] text-[clamp(2.9rem,6vw,5.4rem)] text-white">
                 Power the next install.
               </p>
             </div>
@@ -88,7 +95,7 @@ export function SiteFooter() {
               <ul className="mt-6 space-y-2.5 text-[13px]">
                 {CONTACT.map(({ icon: Icon, text, suffix }) => (
                   <li key={text} className="flex items-start gap-2.5">
-                    <Icon size={15} className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+                    <Icon size={15} className="mt-0.5 shrink-0 text-aqua" aria-hidden="true" />
                     <span>
                       {text} {suffix ? <span className="text-xs text-slate-400">{suffix}</span> : null}
                     </span>
@@ -98,7 +105,7 @@ export function SiteFooter() {
             </div>
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-              <FooterColumn index="A" title="Shop">
+              <FooterColumn index="01" title="Shop">
                 <FooterLink href="/shop">All products</FooterLink>
                 <FooterLink href="/shop?availability=on_sale">Offers & sale</FooterLink>
                 <FooterLink href="/shop?sort=newest">New arrivals</FooterLink>
@@ -106,7 +113,7 @@ export function SiteFooter() {
                 <FooterLink href="/brands">Our brands</FooterLink>
               </FooterColumn>
 
-              <FooterColumn index="B" title="Categories">
+              <FooterColumn index="02" title="Categories">
                 {CATEGORIES.map((category) => (
                   <FooterLink key={category.slug} href={`/categories/${category.slug}`}>
                     {category.shortName}
@@ -114,14 +121,14 @@ export function SiteFooter() {
                 ))}
               </FooterColumn>
 
-              <FooterColumn index="C" title="Support">
+              <FooterColumn index="03" title="Support">
                 <FooterLink href="/about">About VoltEdge</FooterLink>
                 <FooterLink href="/faq">Help & FAQ</FooterLink>
                 <FooterLink href="/shipping-returns">Shipping & returns</FooterLink>
                 <FooterLink href="/image-credits">Image credits</FooterLink>
               </FooterColumn>
 
-              <FooterColumn index="D" title="Demo">
+              <FooterColumn index="04" title="Demo">
                 <FooterLink href="/sign-in">Sign in</FooterLink>
                 <FooterLink href="/register">Create account</FooterLink>
                 <FooterLink href="/account">My account</FooterLink>
@@ -154,7 +161,7 @@ export function SiteFooter() {
         </div>
 
         <div className="pointer-events-none relative overflow-hidden" aria-hidden="true">
-          <p className="type-condensed -mb-[0.17em] select-none whitespace-nowrap pt-4 text-center text-[clamp(5.5rem,19.5vw,18rem)] leading-[0.78] tracking-[-0.02em] text-white/[0.055]">
+          <p className="type-condensed -mb-[0.17em] select-none whitespace-nowrap pt-4 text-center text-[clamp(5.5rem,19.5vw,18rem)] font-semibold leading-[0.78] tracking-[-0.06em] text-white/[0.05]">
             VOLTEDGE
           </p>
         </div>

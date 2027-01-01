@@ -1,5 +1,8 @@
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
@@ -16,13 +19,13 @@ export const metadata: Metadata = ROOT_METADATA;
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#161916",
+  themeColor: "#f4f7f9",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className="flex min-h-screen flex-col bg-white text-navy-950 antialiased">
+      <body className="flex min-h-screen flex-col bg-mist font-sans text-ink antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

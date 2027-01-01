@@ -77,14 +77,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         titleTransform="normal"
       />
 
-      <section aria-label="Catalog benefits" className="border-b border-slate-300 bg-white">
+      <section aria-label="Catalog benefits" className="bg-white">
         <ul className="container-page grid sm:grid-cols-3">
           {TRUST_POINTS.map((point) => (
             <li
               key={point.label}
-              className="flex items-center gap-3.5 border-b border-slate-200 py-4 last:border-b-0 sm:border-b-0 sm:border-l sm:border-slate-200 sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+              className="flex items-center gap-3.5 border-b border-line py-4 last:border-b-0 sm:border-b-0 sm:border-l sm:border-line sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center border border-slate-300 bg-canvas text-navy-950">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-mist text-volt-deep">
                 <point.icon size={17} aria-hidden="true" />
               </span>
               <span className="text-[13px] font-semibold leading-snug text-slate-700">

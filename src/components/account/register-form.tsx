@@ -17,7 +17,7 @@ import { useDemoStore } from "@/store/use-demo-store";
 function RegisterSkeleton() {
   return (
     <div
-      className="h-[660px] animate-pulse border border-slate-300 bg-slate-100 lg:h-[640px]"
+      className="h-[660px] animate-pulse rounded-[28px] border border-line bg-slate-100 lg:h-[640px]"
       aria-hidden="true"
     />
   );
@@ -56,22 +56,23 @@ export function RegisterForm() {
 
   if (user) {
     return (
-      <div className="relative mx-auto max-w-2xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
-        <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
-        <span className="flex size-14 items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700">
+      <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[28px] border border-line bg-white p-7 shadow-[0_28px_65px_-45px_rgba(14,34,56,0.45)] sm:p-10">
+        <div
+          className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.14),transparent_68%)]"
+          aria-hidden="true"
+        />
+        <span className="relative flex size-14 items-center justify-center rounded-[20px] bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
           <CircleCheck size={26} aria-hidden="true" />
         </span>
-        <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
-          Session / Active
-        </p>
-        <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950">
-          You’re already signed in
+        <p className="eyebrow relative mt-6 text-volt-deep">Session / Active</p>
+        <h2 className="type-condensed relative mt-2 text-3xl leading-tight tracking-[-0.035em] text-ink">
+          You&rsquo;re already signed in
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Signed in as <span className="font-semibold text-navy-950">{user.name}</span> ({user.email}
+        <p className="relative mt-3 text-sm leading-relaxed text-slate-600">
+          Signed in as <span className="font-semibold text-ink">{user.name}</span> ({user.email}
           ). You can continue with this session, or sign out to create another local account.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="relative mt-6 flex flex-wrap items-center gap-3">
           <ButtonLink href={redirect}>
             {redirect === "/checkout" ? "Continue to checkout" : "Go to your account"}
             <ArrowRight size={16} aria-hidden="true" />
@@ -125,12 +126,10 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="grid overflow-hidden border border-slate-300 bg-white shadow-[8px_8px_0_0_#d5d0c2] lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)]">
+    <div className="grid overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_30px_75px_-48px_rgba(14,34,56,0.5)] lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)]">
       <div className="p-6 sm:p-8 lg:p-10">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-amber-700">
-          Create an account
-        </p>
-        <h2 className="mt-2.5 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950 sm:text-4xl">
+        <p className="eyebrow text-volt-deep">Create an account</p>
+        <h2 className="type-condensed mt-2.5 text-3xl leading-[1.02] tracking-[-0.04em] text-ink sm:text-4xl">
           Set up a local demo account
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -142,7 +141,7 @@ export function RegisterForm() {
           {submitError ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
+              className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
             >
               <CircleAlert size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
               <span>{submitError}</span>
@@ -228,34 +227,34 @@ export function RegisterForm() {
             </FormField>
           </div>
 
-          <Button type="submit" size="lg" className="w-full rounded-[3px]">
+          <Button type="submit" size="lg" className="w-full">
             Create local account
             <ArrowRight size={16} aria-hidden="true" />
           </Button>
         </form>
 
-        <p className="mt-5 border-t border-slate-200 pt-5 text-sm text-slate-600">
+        <p className="mt-5 border-t border-line pt-5 text-sm text-slate-600">
           Already have a local account?{" "}
           <Link
             href={signInHref}
-            className="rounded-sm font-bold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:decoration-navy-950"
+            className="rounded-full font-semibold text-ink underline decoration-volt decoration-2 underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
           >
             Sign in instead
           </Link>
         </p>
       </div>
 
-      <div className="relative overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-6 text-white sm:p-8 lg:border-l-[3px] lg:border-t-0 lg:p-10">
-        <div className="blueprint-grid absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="relative overflow-hidden border-t border-white/10 bg-ink bg-[radial-gradient(circle_at_100%_0%,rgba(36,107,253,0.4),transparent_52%)] p-6 text-white sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
+        <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative">
-          <span className="inline-flex items-center gap-2 border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-300">
+          <span className="inline-flex items-center gap-2 rounded-full border border-aqua/30 bg-aqua/10 px-3 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-aqua">
             <ShieldCheck size={13} aria-hidden="true" />
             Local demo account
           </span>
-          <h3 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-white">
+          <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.025em] text-white">
             Keep your demo work in one place
           </h3>
-          <ul className="mt-5 border-t border-white/15">
+          <ul className="mt-5 border-t border-white/10">
             {[
               "Save delivery addresses for quicker demo checkout.",
               "Track demo orders and their statuses from one place.",
@@ -263,13 +262,13 @@ export function RegisterForm() {
             ].map((item, index) => (
               <li
                 key={item}
-                className="flex items-start gap-3 border-b border-white/15 py-3.5 text-sm leading-relaxed text-slate-300"
+                className="flex items-start gap-3 border-b border-white/10 py-3.5 text-sm leading-relaxed text-slate-300"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center bg-amber-500 text-navy-950">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-aqua text-ink">
                   <Check size={12} strokeWidth={3} aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="mr-2 font-mono text-[10px] font-bold text-amber-400">
+                  <span className="mr-2 font-mono text-[10px] font-semibold text-aqua">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {item}
@@ -278,8 +277,8 @@ export function RegisterForm() {
             ))}
           </ul>
 
-          <div className="mt-6 border border-white/15 bg-white/[0.05] p-4">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-400">
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.055] p-4">
+            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-aqua">
               How demo accounts work
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -289,11 +288,11 @@ export function RegisterForm() {
             </p>
           </div>
 
-          <p className="mt-4 border-t border-white/15 pt-4 text-xs leading-relaxed text-slate-400">
+          <p className="mt-4 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-400">
             Prefer to look around first?{" "}
             <Link
               href={signInHref}
-              className="rounded-sm font-bold text-amber-300 underline decoration-amber-400/50 underline-offset-4 hover:decoration-amber-300"
+              className="rounded-full font-semibold text-aqua underline decoration-aqua/40 underline-offset-4 hover:decoration-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
             >
               Use the published demo credentials
             </Link>

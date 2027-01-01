@@ -87,13 +87,13 @@ function StepHeader({
   aside?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-navy-950 px-4 py-3.5 sm:px-5">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-mist/60 px-5 py-4 sm:px-6">
       <h2
         id={id}
-        className="flex items-center gap-2.5 font-display text-[17px] font-extrabold uppercase tracking-[-0.01em] text-navy-950"
+        className="flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-[-0.015em] text-ink"
       >
         <span
-          className="flex size-7 shrink-0 items-center justify-center bg-navy-950 font-mono text-[11px] font-bold text-amber-400"
+          className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-volt font-mono text-[11px] font-semibold text-white"
           aria-hidden="true"
         >
           {step}
@@ -101,7 +101,7 @@ function StepHeader({
         {title}
       </h2>
       {aside ?? (
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+        <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
           {String(step).padStart(2, "0")} / 04
         </span>
       )}
@@ -113,29 +113,30 @@ function CheckoutSkeleton() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_370px]" aria-hidden="true">
       <div className="space-y-4">
-        <div className="h-14 animate-pulse bg-amber-100" />
-        <div className="h-64 animate-pulse bg-slate-200" />
-        <div className="h-96 animate-pulse bg-slate-200" />
-        <div className="h-40 animate-pulse bg-slate-100" />
+        <div className="h-16 animate-pulse rounded-2xl bg-amber-50" />
+        <div className="h-64 animate-pulse rounded-[24px] bg-slate-200" />
+        <div className="h-96 animate-pulse rounded-[24px] bg-slate-200" />
+        <div className="h-40 animate-pulse rounded-[24px] bg-slate-100" />
       </div>
-      <div className="h-[520px] animate-pulse bg-slate-200" />
+      <div className="h-[520px] animate-pulse rounded-[28px] bg-slate-200" />
     </div>
   );
 }
 
 function CheckoutEmpty() {
   return (
-    <div className="relative mx-auto max-w-2xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
-      <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
-      <div className="flex items-start gap-5">
-        <span className="hidden size-16 shrink-0 items-center justify-center border border-slate-300 bg-canvas text-navy-800 sm:flex">
+    <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[28px] border border-line bg-white p-7 shadow-[0_28px_65px_-45px_rgba(14,34,56,0.45)] sm:p-10">
+      <div
+        className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.14),transparent_68%)]"
+        aria-hidden="true"
+      />
+      <div className="relative flex items-start gap-5">
+        <span className="hidden size-16 shrink-0 items-center justify-center rounded-[22px] bg-mist text-volt-deep sm:flex">
           <ShoppingCart size={28} aria-hidden="true" />
         </span>
         <div>
-          <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
-            Checkout / empty cart
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950 sm:text-4xl">
+          <p className="eyebrow text-volt-deep">Checkout / empty cart</p>
+          <h2 className="type-condensed mt-2 text-3xl leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
             Your cart is empty
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -159,15 +160,12 @@ function CheckoutEmpty() {
 
 function OrderPlacedPanel({ orderNumber }: { orderNumber: string }) {
   return (
-    <div className="relative mx-auto max-w-2xl border border-slate-300 bg-white p-7 shadow-[8px_8px_0_0_#d5d0c2] sm:p-10">
-      <div className="absolute left-0 top-0 h-[3px] w-28 bg-amber-500" aria-hidden="true" />
-      <span className="flex size-14 items-center justify-center bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+    <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[28px] border border-line bg-white p-7 shadow-[0_28px_65px_-45px_rgba(14,34,56,0.45)] sm:p-10">
+      <span className="flex size-14 items-center justify-center rounded-[20px] bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
         <CircleCheck size={28} aria-hidden="true" />
       </span>
-      <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
-        Order desk / Complete
-      </p>
-      <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-navy-950">
+      <p className="eyebrow mt-6 text-volt-deep">Order desk / Complete</p>
+      <h2 className="type-condensed mt-2 text-3xl leading-tight tracking-[-0.035em] text-ink">
         Order {orderNumber} placed
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -175,7 +173,7 @@ function OrderPlacedPanel({ orderNumber }: { orderNumber: string }) {
       </p>
       <ButtonLink
         href={`/order-confirmation?order=${encodeURIComponent(orderNumber)}`}
-        variant="secondary"
+        variant="primary"
         className="mt-6"
       >
         View order confirmation
@@ -293,10 +291,10 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
     <form noValidate onSubmit={handleSubmit(onSubmit)}>
       <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start lg:gap-12">
         <div className="min-w-0 space-y-4">
-          <div className="flex items-start gap-3 border border-amber-300 border-l-[3px] border-l-amber-500 bg-amber-50 px-4 py-3.5 text-[13px] leading-relaxed text-amber-950">
-            <Info size={17} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+          <div className="flex items-start gap-3 rounded-[20px] border border-volt/15 bg-volt/[0.045] px-4 py-3.5 text-[13px] leading-relaxed text-slate-700">
+            <Info size={17} className="mt-0.5 shrink-0 text-volt-deep" aria-hidden="true" />
             <p>
-              <span className="font-bold">Demo checkout.</span> No payment details are requested, no
+              <span className="font-semibold text-ink">Demo checkout.</span> No payment details are requested, no
               payment is taken and nothing ships. Placing an order saves it to this browser&apos;s
               local demo data.
             </p>
@@ -305,7 +303,7 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
           {submitError ? (
             <div
               role="alert"
-              className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 p-4 text-sm text-red-900"
+              className="flex items-start gap-2.5 rounded-[20px] border border-red-200 bg-red-50 p-4 text-sm text-red-900"
             >
               <CircleAlert size={18} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
               <div>
@@ -321,7 +319,7 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
             </div>
           ) : null}
 
-          <section aria-labelledby="contact-heading" className="overflow-hidden border border-slate-300 bg-white">
+          <section aria-labelledby="contact-heading" className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_20px_50px_-45px_rgba(14,34,56,0.4)]">
             <StepHeader
               step={1}
               id="contact-heading"
@@ -330,19 +328,19 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
                 currentUser ? (
                   <span className="text-xs text-slate-500">
                     Signed in as{" "}
-                    <span className="font-semibold text-navy-950">{currentUser.email}</span>
+                    <span className="font-semibold text-ink">{currentUser.email}</span>
                   </span>
                 ) : (
                   <Link
                     href="/sign-in?redirect=%2Fcheckout"
-                    className="rounded-sm text-xs font-bold text-navy-900 underline decoration-amber-500 decoration-2 underline-offset-4 hover:decoration-navy-950"
+                    className="rounded-full text-xs font-semibold text-ink underline decoration-volt decoration-2 underline-offset-4 hover:decoration-ink"
                   >
                     Sign in for saved addresses
                   </Link>
                 )
               }
             />
-            <div className="p-4 sm:p-5">
+            <div className="p-5 sm:p-6">
               <p className="text-xs leading-relaxed text-slate-500">
                 In a real store, order updates would be emailed here. In this demo, order details are
                 only shown on the confirmation page and in this browser.
@@ -399,9 +397,9 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
             </div>
           </section>
 
-          <section aria-labelledby="delivery-heading" className="overflow-hidden border border-slate-300 bg-white">
+          <section aria-labelledby="delivery-heading" className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_20px_50px_-45px_rgba(14,34,56,0.4)]">
             <StepHeader step={2} id="delivery-heading" title="Delivery address" />
-            <div className="p-4 sm:p-5">
+            <div className="p-5 sm:p-6">
               {currentUser && currentUser.addresses.length > 0 ? (
                 <div>
                   <p className="text-xs font-semibold text-slate-600">Saved addresses</p>
@@ -415,26 +413,26 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
                           onClick={() => handleSelectAddress(address)}
                           aria-pressed={selected}
                           className={cn(
-                            "cursor-pointer border p-3.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600",
+                            "cursor-pointer rounded-2xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt",
                             selected
-                              ? "border-navy-950 bg-canvas ring-1 ring-inset ring-navy-950"
-                              : "border-slate-300 bg-white hover:border-navy-700",
+                              ? "border-volt bg-volt/[0.045] ring-1 ring-inset ring-volt/30"
+                              : "border-line bg-white hover:border-volt/40 hover:bg-mist/60",
                           )}
                         >
                           <span className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-navy-900">
+                            <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-volt-deep">
                               {address.label}
                             </span>
                             {address.isDefault ? (
-                              <Badge tone="neutral">Default</Badge>
+                              <Badge tone="info">Default</Badge>
                             ) : selected ? (
-                              <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-emerald-700">
+                              <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-700">
                                 <CircleCheck size={12} aria-hidden="true" />
                                 Selected
                               </span>
                             ) : null}
                           </span>
-                          <span className="mt-2 block text-xs font-bold leading-relaxed text-navy-950">
+                          <span className="mt-2 block text-xs font-semibold leading-relaxed text-ink">
                             {address.fullName}
                           </span>
                           <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
@@ -571,9 +569,9 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
             </div>
           </section>
 
-          <section aria-labelledby="shipping-method-heading" className="overflow-hidden border border-slate-300 bg-white">
+          <section aria-labelledby="shipping-method-heading" className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_20px_50px_-45px_rgba(14,34,56,0.4)]">
             <StepHeader step={3} id="shipping-method-heading" title="Shipping method" />
-            <div className="p-4 sm:p-5">
+            <div className="p-5 sm:p-6">
               <div
                 role="radiogroup"
                 aria-labelledby="shipping-method-heading"
@@ -587,22 +585,22 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
                     <label
                       key={method}
                       className={cn(
-                        "flex cursor-pointer items-start gap-3 border p-4 transition",
+                        "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition",
                         selected
-                          ? "border-navy-950 bg-canvas ring-1 ring-inset ring-navy-950"
-                          : "border-slate-300 bg-white hover:border-navy-700",
+                          ? "border-volt bg-volt/[0.045] ring-1 ring-inset ring-volt/30"
+                          : "border-line bg-white hover:border-volt/40 hover:bg-mist/60",
                       )}
                     >
                       <input
                         type="radio"
                         value={method}
-                        className="mt-0.5 size-4 shrink-0 accent-navy-950"
+                        className="mt-0.5 size-4 shrink-0 accent-volt"
                         {...register("shippingMethod")}
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-navy-950">{option.label}</span>
-                          <span className="font-mono text-sm font-bold text-navy-950">
+                          <span className="text-sm font-semibold text-ink">{option.label}</span>
+                          <span className="font-mono text-sm font-semibold text-ink">
                             {priceCents === 0 ? "Free" : formatCurrency(priceCents)}
                           </span>
                         </span>
@@ -615,7 +613,7 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
                 })}
               </div>
               <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
-                <Truck size={14} className="mt-px shrink-0 text-slate-400" aria-hidden="true" />
+                <Truck size={14} className="mt-px shrink-0 text-slate-500" aria-hidden="true" />
                 <span>
                   Shipping estimates are illustrative. Standard shipping is free when discounted
                   merchandise is $250.00 or more, or when FREESHIP is applied.
@@ -624,9 +622,9 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
             </div>
           </section>
 
-          <section aria-labelledby="notes-heading" className="overflow-hidden border border-slate-300 bg-white">
+          <section aria-labelledby="notes-heading" className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_20px_50px_-45px_rgba(14,34,56,0.4)]">
             <StepHeader step={4} id="notes-heading" title="Order notes" />
-            <div className="p-4 sm:p-5">
+            <div className="p-5 sm:p-6">
               <FormField
                 label="Delivery or order notes"
                 htmlFor="customer-note"
@@ -651,19 +649,19 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
 
           <section
             aria-labelledby="payment-heading"
-            className="overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white sm:p-6"
+            className="overflow-hidden rounded-[24px] bg-ink bg-[radial-gradient(circle_at_100%_0%,rgba(36,107,253,0.35),transparent_50%)] p-5 text-white sm:p-6"
           >
             <div className="flex items-start gap-4">
-              <span className="hidden size-11 shrink-0 items-center justify-center border border-white/15 bg-white/[0.06] text-amber-400 sm:flex">
+              <span className="hidden size-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] text-aqua sm:flex">
                 <CreditCard size={19} aria-hidden="true" />
               </span>
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-400">
+                <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.11em] text-aqua">
                   Final step / Demo only
                 </p>
                 <h2
                   id="payment-heading"
-                  className="mt-1.5 font-display text-xl font-extrabold tracking-[-0.02em] text-white"
+                  className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-white"
                 >
                   Payment — demo only
                 </h2>
@@ -672,7 +670,7 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
                   contacts a payment processor and never charges anything. Placing the order only
                   writes a record to this browser&apos;s local demo storage.
                 </p>
-                <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-aqua">
                   <Lock size={13} aria-hidden="true" />
                   No card fields, no real transaction
                 </p>
@@ -681,25 +679,25 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-[122px]">
-          <div className="relative border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white shadow-[8px_8px_0_0_#d5d0c2] sm:p-6">
+        <aside className="lg:sticky lg:top-[112px]">
+          <div className="relative overflow-hidden rounded-[28px] bg-ink bg-[radial-gradient(circle_at_100%_0%,rgba(36,107,253,0.45),transparent_48%)] p-5 text-white shadow-[0_30px_70px_-38px_rgba(14,34,56,0.75)] sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-display text-xl font-extrabold tracking-[-0.02em] text-white">
+              <h2 className="font-display text-xl font-semibold tracking-[-0.025em] text-white">
                 Order summary
               </h2>
               <Link
                 href="/cart"
-                className="rounded-sm text-xs font-bold text-amber-300 underline decoration-amber-400/60 underline-offset-4 transition hover:text-white hover:decoration-white"
+                className="rounded-full text-xs font-semibold text-aqua underline decoration-aqua/50 underline-offset-4 transition hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
               >
                 Edit cart
               </Link>
             </div>
 
-            <ul className="mt-5 space-y-4 border-t border-white/15 pt-4">
+            <ul className="mt-5 space-y-4 border-t border-white/10 pt-4">
               {pricing.lines.map((line) => (
                 <li key={line.productId} className="flex items-start gap-3">
                   <div className="relative size-14 shrink-0">
-                    <div className="relative size-14 overflow-hidden border border-white/15 bg-white/5">
+                    <div className="relative size-14 overflow-hidden rounded-xl bg-white/5">
                       <Image
                         src={line.image}
                         alt=""
@@ -708,12 +706,12 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
                         className="object-cover"
                       />
                     </div>
-                    <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center bg-amber-500 font-mono text-[10px] font-bold text-black">
+                    <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-aqua font-mono text-[10px] font-semibold text-ink">
                       {line.quantity}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold leading-snug text-white">{line.name}</p>
+                    <p className="text-xs font-semibold leading-snug text-white">{line.name}</p>
                     <p className="mt-0.5 text-[11px] text-slate-400">
                       Qty {line.quantity} · {formatCurrency(line.unitPriceCents)} each
                     </p>
@@ -725,7 +723,7 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
               ))}
             </ul>
 
-            <dl className="mt-4 space-y-2.5 border-t border-white/15 pt-4 text-sm">
+            <dl className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm">
               <div className="flex items-baseline justify-between gap-3">
                 <dt className="text-slate-300">Merchandise ({pluralize(pricing.itemCount, "item")})</dt>
                 <dd className="font-semibold text-white">
@@ -751,28 +749,28 @@ function CheckoutForm({ cart, products, currentUser, onOrderPlaced }: CheckoutFo
             </dl>
 
             {pricing.discountNotAppliedReason ? (
-              <p className="mt-3 flex items-start gap-2 border border-amber-400/40 bg-amber-400/10 px-3.5 py-2.5 text-xs leading-relaxed text-amber-100">
-                <CircleAlert size={14} className="mt-px shrink-0 text-amber-300" aria-hidden="true" />
+              <p className="mt-3 flex items-start gap-2 rounded-2xl border border-volt/35 bg-volt/15 px-3.5 py-2.5 text-xs leading-relaxed text-blue-50">
+                <CircleAlert size={14} className="mt-px shrink-0 text-aqua" aria-hidden="true" />
                 <span>{pricing.discountNotAppliedReason}</span>
               </p>
             ) : null}
 
-            <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/15 pt-4">
-              <span className="pb-1 font-display text-base font-bold text-white">Total</span>
+            <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
+              <span className="pb-1 font-display text-base font-semibold text-white">Total</span>
               <span className="type-condensed text-[2.6rem] leading-none text-white">
                 {formatCurrency(pricing.totalCents)}
               </span>
             </div>
 
-            <Button type="submit" size="lg" disabled={isSubmitting} className="mt-5 w-full rounded-[3px]">
+            <Button type="submit" size="lg" disabled={isSubmitting} className="mt-5 w-full">
               Place demo order · {formatCurrency(pricing.totalCents)}
             </Button>
             <p className="mt-2 text-center text-[11px] text-slate-400">
               No payment details required. Demo order only.
             </p>
 
-            <div className="mt-5 flex items-start gap-2.5 border-t border-white/15 pt-4 text-xs leading-relaxed text-slate-300">
-              <ShieldCheck size={15} className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+            <div className="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-300">
+              <ShieldCheck size={15} className="mt-0.5 shrink-0 text-aqua" aria-hidden="true" />
               <span>
                 Stock, prices, promo eligibility and totals are rechecked when you place the order.
               </span>

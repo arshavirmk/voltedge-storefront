@@ -45,13 +45,16 @@ function PolicySection({
     <section
       id={id}
       aria-label={title}
-      className="scroll-mt-28 border-b border-slate-300 p-5 last:border-b-0 sm:p-7"
+      className="scroll-mt-28 border-b border-line p-5 last:border-b-0 sm:p-7"
     >
       <div className="flex items-start gap-3">
-        <span className="index-tag mt-0.5 shrink-0" aria-hidden="true">
+        <span
+          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-mist font-mono text-[10px] font-semibold tracking-[0.04em] text-volt-deep"
+          aria-hidden="true"
+        >
           {index}
         </span>
-        <h2 className="font-display text-xl font-extrabold tracking-[-0.025em] text-navy-950 sm:text-2xl">
+        <h2 className="type-condensed text-[1.6rem] font-semibold leading-tight text-ink sm:text-[1.9rem]">
           {title}
         </h2>
       </div>
@@ -102,18 +105,18 @@ export default function ShippingReturnsPage() {
         titleTransform="normal"
       />
 
-      <section aria-label="Shipping and returns summary" className="border-b border-slate-300 bg-white">
+      <section aria-label="Shipping and returns summary" className="bg-white">
         <ul className="container-page grid sm:grid-cols-3">
           {summary.map((item) => (
             <li
               key={item.title}
-              className="flex gap-3.5 border-b border-slate-200 py-5 last:border-b-0 sm:border-b-0 sm:border-l sm:border-slate-200 sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
+              className="flex gap-3.5 border-b border-line py-5 last:border-b-0 sm:border-b-0 sm:border-l sm:border-line sm:px-6 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center border border-slate-300 bg-canvas text-navy-950">
-                <item.icon size={17} aria-hidden="true" />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-mist text-volt-deep">
+                <item.icon size={18} aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-[13px] font-extrabold leading-snug text-navy-950">
+                <span className="block text-[13px] font-semibold leading-snug text-ink">
                   {item.title}
                 </span>
                 <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
@@ -127,41 +130,46 @@ export default function ShippingReturnsPage() {
 
       <section className="bg-canvas pb-20 pt-8 sm:pb-24 sm:pt-10">
         <div className="container-page grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start xl:gap-8">
-          <div className="min-w-0 border border-slate-300 border-t-[3px] border-t-navy-950 bg-white">
+          <div className="min-w-0 overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_30px_80px_-52px_rgba(23,43,70,0.35)]">
             <PolicySection id="shipping" index="01" title="Shipping options">
               <p>
                 Two flat-rate demo methods are available at checkout. Prices and delivery windows are
                 hard-coded estimates for the portfolio demo and do not reflect live carrier rates.
               </p>
-              <div className="overflow-x-auto border border-slate-300">
+              <div
+                role="region"
+                aria-label="Available demo shipping methods"
+                tabIndex={0}
+                className="overflow-x-auto rounded-2xl border border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
+              >
                 <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                   <caption className="sr-only">Available demo shipping methods</caption>
                   <thead>
-                    <tr className="border-b border-slate-300 bg-canvas text-[10.5px] uppercase tracking-[0.1em] text-slate-500">
-                      <th scope="col" className="px-4 py-3 font-extrabold">
+                    <tr className="border-b border-line bg-mist text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">
+                      <th scope="col" className="px-4 py-3 font-semibold">
                         Method
                       </th>
-                      <th scope="col" className="px-4 py-3 font-extrabold">
+                      <th scope="col" className="px-4 py-3 font-semibold">
                         Estimated delivery
                       </th>
-                      <th scope="col" className="px-4 py-3 font-extrabold">
+                      <th scope="col" className="px-4 py-3 font-semibold">
                         Price
                       </th>
-                      <th scope="col" className="px-4 py-3 font-extrabold">
+                      <th scope="col" className="px-4 py-3 font-semibold">
                         Notes
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200">
+                  <tbody className="divide-y divide-line">
                     {SHIPPING_METHOD_IDS.map((methodId) => {
                       const option = SHIPPING_OPTIONS[methodId];
                       return (
                         <tr key={methodId} className="align-top">
-                          <th scope="row" className="px-4 py-3.5 font-bold text-navy-950">
+                          <th scope="row" className="px-4 py-3.5 font-semibold text-ink">
                             {option.label}
                           </th>
                           <td className="px-4 py-3.5 text-slate-600">{option.estimate}</td>
-                          <td className="whitespace-nowrap px-4 py-3.5 font-bold tabular-nums text-navy-950">
+                          <td className="whitespace-nowrap px-4 py-3.5 font-semibold tabular-nums text-ink">
                             {formatCurrency(option.priceCents)}
                           </td>
                           <td className="px-4 py-3.5 text-xs leading-relaxed text-slate-600">
@@ -176,18 +184,18 @@ export default function ShippingReturnsPage() {
                 </table>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="border-l-2 border-amber-500 bg-canvas px-4 py-3.5">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-500">
+                <div className="rounded-2xl bg-mist px-4 py-4">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-volt-deep">
                     Free standard shipping
                   </p>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
                     Unlocks automatically when the merchandise subtotal{" "}
-                    <span className="font-semibold text-navy-950">after discounts</span> reaches{" "}
+                    <span className="font-semibold text-ink">after discounts</span> reaches{" "}
                     {threshold}. The cart shows how much more is needed.
                   </p>
                 </div>
-                <div className="border-l-2 border-amber-500 bg-canvas px-4 py-3.5">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-slate-500">
+                <div className="rounded-2xl bg-mist px-4 py-4">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-volt-deep">
                     Business days only
                   </p>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
@@ -201,7 +209,7 @@ export default function ShippingReturnsPage() {
             <PolicySection id="discounts" index="02" title="Promo codes & discounts">
               <p>
                 Three demo codes exist and{" "}
-                <span className="font-semibold text-navy-950">only one can be applied per order</span>.
+                <span className="font-semibold text-ink">only one can be applied per order</span>.
                 Discounts reduce merchandise before tax, and the {threshold} free-shipping threshold is
                 checked after the discount is applied.
               </p>
@@ -209,9 +217,9 @@ export default function ShippingReturnsPage() {
                 {DISCOUNT_CODES.map((code) => {
                   const discount = DISCOUNTS[code];
                   return (
-                    <li key={code} className="border border-slate-300 bg-canvas p-4">
+                    <li key={code} className="rounded-2xl border border-line bg-mist/60 p-4">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex bg-navy-950 px-2 py-1 font-mono text-xs font-bold tracking-wide text-amber-400">
+                        <span className="inline-flex rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-aqua">
                           {code}
                         </span>
                         <Badge tone="accent">{discount.shortLabel}</Badge>
@@ -219,7 +227,7 @@ export default function ShippingReturnsPage() {
                       <p className="mt-3 text-[13px] leading-relaxed text-slate-600">
                         {discount.description}
                       </p>
-                      <p className="mt-2.5 text-[11px] font-semibold text-slate-500">
+                      <p className="mt-2.5 text-[11px] font-medium text-slate-500">
                         {discount.minMerchandiseCents > 0
                           ? `Requires ${formatCurrency(discount.minMerchandiseCents)}+ merchandise`
                           : "No minimum spend"}
@@ -237,9 +245,9 @@ export default function ShippingReturnsPage() {
             <PolicySection id="tax" index="03" title="Taxes & duties">
               <p>
                 The demo applies a flat{" "}
-                <span className="font-semibold text-navy-950">{taxRate} tax estimate</span> to
-                discounted merchandise only. Shipping charges are not taxed. This mirrors a simplified
-                sales-tax calculation and is not a real tax engine.
+                <span className="font-semibold text-ink">{taxRate} tax estimate</span> to discounted
+                merchandise only. Shipping charges are not taxed. This mirrors a simplified sales-tax
+                calculation and is not a real tax engine.
               </p>
               <p>
                 Duties, import VAT and customs brokerage are not calculated for cross-border addresses.
@@ -262,10 +270,9 @@ export default function ShippingReturnsPage() {
               </ul>
               <p>
                 Placing a demo order saves it to this browser immediately, decrements demo stock and
-                moves the order into <span className="font-semibold text-navy-950">Processing</span>.
-                From there, its status is advanced manually in the admin demo. No confirmation email
-                is sent — the on-screen confirmation and your account order history are the only
-                records.
+                moves the order into <span className="font-semibold text-ink">Processing</span>. From
+                there, its status is advanced manually in the admin demo. No confirmation email is
+                sent — the on-screen confirmation and your account order history are the only records.
               </p>
             </PolicySection>
 
@@ -276,22 +283,18 @@ export default function ShippingReturnsPage() {
                 registration.
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="border border-slate-300 border-t-2 border-t-navy-950 bg-canvas p-4">
-                  <h3 className="text-sm font-extrabold text-navy-950">
-                    What would be eligible
-                  </h3>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-slate-600">
+                <div className="rounded-2xl border border-line bg-mist/60 p-4">
+                  <h3 className="text-sm font-semibold text-ink">What would be eligible</h3>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-slate-600 marker:text-volt">
                     <li>Unused, unopened items in their original packaging</li>
                     <li>Requests made within 30 days of the delivery date</li>
                     <li>With the order number and proof of purchase</li>
                     <li>Custom or special-order items would be non-returnable</li>
                   </ul>
                 </div>
-                <div className="border border-slate-300 border-t-2 border-t-navy-950 bg-canvas p-4">
-                  <h3 className="text-sm font-extrabold text-navy-950">
-                    Refunds &amp; warranty
-                  </h3>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-slate-600">
+                <div className="rounded-2xl border border-line bg-mist/60 p-4">
+                  <h3 className="text-sm font-semibold text-ink">Refunds &amp; warranty</h3>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-slate-600 marker:text-volt">
                     <li>Refunds would go to the original payment method in 5–10 business days</li>
                     <li>Original shipping would be refunded only for our error or a defective item</li>
                     <li>Return shipping would be the customer&rsquo;s responsibility unless agreed</li>
@@ -299,9 +302,9 @@ export default function ShippingReturnsPage() {
                   </ul>
                 </div>
               </div>
-              <div className="border-l-2 border-amber-500 bg-canvas px-4 py-3.5">
+              <div className="rounded-2xl border border-volt/20 bg-volt/[0.06] px-4 py-3.5">
                 <p className="text-[13px] leading-relaxed text-slate-600">
-                  <span className="font-semibold text-navy-950">How to start a return:</span> email{" "}
+                  <span className="font-semibold text-ink">How to start a return:</span> email{" "}
                   <span className="font-semibold">support@voltedge.example</span> with your order
                   number and reason for return. In this demo, emails to that address are not monitored
                   and no return can be processed.
@@ -312,8 +315,8 @@ export default function ShippingReturnsPage() {
             <PolicySection id="cancellations" index="06" title="Order changes & cancellations">
               <p>
                 In the demo, an order can be cancelled from the admin dashboard while its status is{" "}
-                <span className="font-semibold text-navy-950">Processing</span> or{" "}
-                <span className="font-semibold text-navy-950">Packed</span>. Once an order is Shipped or
+                <span className="font-semibold text-ink">Processing</span> or{" "}
+                <span className="font-semibold text-ink">Packed</span>. Once an order is Shipped or
                 Delivered, the status buttons for earlier stages are disabled. For this fictional
                 store, changes or cancellations after dispatch would be handled through the returns
                 process above.
@@ -328,34 +331,38 @@ export default function ShippingReturnsPage() {
           <aside className="space-y-5 lg:sticky lg:top-28">
             <section
               aria-label="Shipping and returns at a glance"
-              className="border border-slate-300 border-t-[3px] border-t-navy-950 bg-white p-5"
+              className="rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_60px_-48px_rgba(23,43,70,0.4)]"
             >
-              <h2 className="font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
+              <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-ink">
                 At a glance
               </h2>
-              <dl className="mt-4 divide-y divide-slate-200 text-sm">
+              <dl className="mt-4 divide-y divide-line text-sm">
                 <div className="flex items-baseline justify-between gap-3 pb-3">
                   <dt className="text-slate-600">Standard Ground</dt>
                   <dd className="text-right">
-                    <span className="block font-display text-lg font-extrabold leading-none tabular-nums text-navy-950">
+                    <span className="block font-display text-lg font-semibold leading-none tabular-nums text-ink">
                       {standard}
                     </span>
-                    <span className="mt-1 block text-[11px] text-slate-500">Free from {threshold}</span>
+                    <span className="mt-1 block text-[11px] text-slate-500">
+                      Free from {threshold}
+                    </span>
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-3">
                   <dt className="text-slate-600">Express</dt>
                   <dd className="text-right">
-                    <span className="block font-display text-lg font-extrabold leading-none tabular-nums text-navy-950">
+                    <span className="block font-display text-lg font-semibold leading-none tabular-nums text-ink">
                       {express}
                     </span>
-                    <span className="mt-1 block text-[11px] text-slate-500">1–2 business days</span>
+                    <span className="mt-1 block text-[11px] text-slate-500">
+                      1–2 business days
+                    </span>
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 py-3">
                   <dt className="text-slate-600">Sales tax</dt>
                   <dd className="text-right">
-                    <span className="block font-display text-lg font-extrabold leading-none tabular-nums text-navy-950">
+                    <span className="block font-display text-lg font-semibold leading-none tabular-nums text-ink">
                       {taxRate}
                     </span>
                     <span className="mt-1 block text-[11px] text-slate-500">
@@ -366,29 +373,36 @@ export default function ShippingReturnsPage() {
                 <div className="flex items-baseline justify-between gap-3 pt-3">
                   <dt className="text-slate-600">Returns window</dt>
                   <dd className="text-right">
-                    <span className="block font-display text-lg font-extrabold leading-none text-navy-950">
+                    <span className="block font-display text-lg font-semibold leading-none text-ink">
                       30 days
                     </span>
-                    <span className="mt-1 block text-[11px] text-slate-500">Unused &amp; unopened</span>
+                    <span className="mt-1 block text-[11px] text-slate-500">
+                      Unused &amp; unopened
+                    </span>
                   </dd>
                 </div>
               </dl>
-              <ButtonLink href="/faq#shipping-delivery" variant="outline" size="sm" className="mt-4 w-full">
+              <ButtonLink
+                href="/faq#shipping-delivery"
+                variant="outline"
+                size="sm"
+                className="mt-4 w-full"
+              >
                 Shipping FAQ
                 <ArrowRight size={14} aria-hidden="true" />
               </ButtonLink>
             </section>
 
-            <section className="relative overflow-hidden border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white">
+            <section className="relative overflow-hidden rounded-[24px] bg-ink p-5 text-white">
               <div
                 className="blueprint-grid pointer-events-none absolute inset-0 opacity-50"
                 aria-hidden="true"
               />
               <div className="relative">
-                <span className="flex size-9 items-center justify-center bg-amber-500 text-navy-950">
-                  <Info size={18} aria-hidden="true" />
+                <span className="flex size-10 items-center justify-center rounded-2xl bg-aqua text-ink">
+                  <Info size={19} aria-hidden="true" />
                 </span>
-                <h2 className="mt-3 font-display text-base font-extrabold tracking-[-0.02em] text-white">
+                <h2 className="mt-3 font-display text-base font-semibold tracking-[-0.02em] text-white">
                   This is a demo policy
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
@@ -396,15 +410,20 @@ export default function ShippingReturnsPage() {
                   refunds can be issued. Estimates are illustrative and do not reflect real carrier
                   rates or tax rules.
                 </p>
-                <ButtonLink href="/about#demo" variant="outline-light" size="sm" className="mt-4 w-full">
+                <ButtonLink
+                  href="/about#demo"
+                  variant="outline-light"
+                  size="sm"
+                  className="mt-4 w-full"
+                >
                   How the demo works
                 </ButtonLink>
               </div>
             </section>
 
-            <section aria-label="Contact support" className="border border-slate-300 bg-white p-5">
-              <h2 className="flex items-center gap-2 font-display text-base font-extrabold tracking-[-0.02em] text-navy-950">
-                <Mail size={16} className="text-amber-700" aria-hidden="true" />
+            <section aria-label="Contact support" className="rounded-[24px] border border-line bg-white p-5">
+              <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-[-0.02em] text-ink">
+                <Mail size={16} className="text-volt-deep" aria-hidden="true" />
                 Questions?
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">

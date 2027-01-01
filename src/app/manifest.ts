@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "A fictional electrical supply storefront demo: browse products, build a cart, place local demo orders and manage a catalog.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fbfaf5",
-    theme_color: "#161916",
+    background_color: "#f4f7f9",
+    theme_color: "#172b46",
     lang: "en-US",
     dir: "ltr",
     icons: [

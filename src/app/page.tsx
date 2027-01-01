@@ -12,6 +12,8 @@ import {
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { ConfiguratorWorkbench } from "@/components/configurator/configurator-section";
 import { ProductCard } from "@/components/product/product-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
@@ -41,17 +43,17 @@ const TRUST_POINTS = [
   {
     icon: ShieldCheck,
     title: "Spec-first listings",
-    description: "Ratings, standards and package contents stated upfront, not buried.",
+    description: "Ratings, standards and package contents stated upfront.",
   },
   {
     icon: Truck,
     title: "Free shipping over $250",
-    description: "Standard ground is free once discounted merchandise reaches $250.",
+    description: "Standard ground is free once discounted merchandise hits $250.",
   },
   {
     icon: RotateCcw,
     title: "30-day demo returns",
-    description: "Unused items, straightforward process. Full illustrative policy online.",
+    description: "Unused items, straightforward process. Illustrative policy only.",
   },
   {
     icon: Headset,
@@ -66,42 +68,51 @@ const OFFER_CODES = [
   { code: "FREESHIP", title: "Free shipping", note: "Standard ground delivery" },
 ];
 
-function SectionMarker({
+const CATEGORY_CARD_ORDER = [
+  "circuit-protection",
+  "power-distribution",
+  "electrical-tools",
+  "industrial-electrical-equipment",
+  "cables-wires",
+  "lighting-led",
+  "switches-sockets",
+];
+
+const CATEGORY_CARD_CLASS: Record<string, string> = {
+  "circuit-protection":
+    "sm:col-span-2 lg:col-span-6 lg:row-span-2 min-h-[360px] sm:min-h-[420px] lg:min-h-0",
+  "power-distribution": "sm:col-span-1 lg:col-span-3 min-h-[240px]",
+  "electrical-tools": "sm:col-span-1 lg:col-span-3 min-h-[240px]",
+  "industrial-electrical-equipment": "sm:col-span-1 lg:col-span-3 min-h-[240px]",
+  "cables-wires": "sm:col-span-1 lg:col-span-3 min-h-[240px]",
+  "lighting-led": "sm:col-span-2 lg:col-span-6 min-h-[240px] lg:min-h-0",
+  "switches-sockets": "sm:col-span-2 lg:col-span-6 min-h-[240px] lg:min-h-0",
+};
+
+function Eyebrow({
   index,
-  label,
-  tone = "paper",
+  children,
+  tone = "light",
 }: {
   index: string;
-  label: string;
-  tone?: "paper" | "dark" | "signal";
+  children: ReactNode;
+  tone?: "light" | "dark";
 }) {
   return (
-    <p
-      className={cn(
-        "flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em]",
-        tone === "dark" && "text-slate-300",
-        tone === "paper" && "text-slate-600",
-        tone === "signal" && "text-black",
-      )}
-    >
+    <p className={cn("eyebrow", tone === "light" ? "text-volt-deep" : "text-aqua")}>
       <span
         className={cn(
-          tone === "dark" ? "text-amber-400" : "text-amber-700",
-          tone === "signal" && "text-black",
+          "inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1.5 font-mono text-[10px] font-semibold leading-none",
+          tone === "light" ? "bg-volt text-white" : "bg-aqua text-ink",
         )}
       >
         {index}
       </span>
+      <span>{children}</span>
       <span
-        className={cn(
-          "h-px w-7",
-          tone === "dark" && "bg-white/25",
-          tone === "paper" && "bg-slate-300",
-          tone === "signal" && "bg-black/40",
-        )}
         aria-hidden="true"
+        className={cn("h-px w-7", tone === "light" ? "bg-slate-300" : "bg-white/25")}
       />
-      {label}
     </p>
   );
 }
@@ -111,6 +122,9 @@ export default function HomePage() {
   const newArrivals = getNewArrivals(SEED_PRODUCTS, 4);
   const categoryCounts = getCategoryCounts(SEED_PRODUCTS);
   const brandCounts = getBrandCounts(SEED_PRODUCTS);
+  const orderedCategories = [...CATEGORIES].sort(
+    (a, b) => CATEGORY_CARD_ORDER.indexOf(a.slug) - CATEGORY_CARD_ORDER.indexOf(b.slug),
+  );
   const homeFaqs = FAQ_HOME_QUESTIONS.map((question) =>
     FAQ_ITEMS.find((item) => item.question === question),
   ).filter((item): item is FaqItem => Boolean(item));
@@ -119,44 +133,54 @@ export default function HomePage() {
     <>
       <JsonLd data={homeJsonLd()} />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-canvas text-navy-950">
-        <div className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
-        <div className="container-page relative py-8 sm:py-10 lg:py-14">
-          <div className="grid items-start gap-10 lg:grid-cols-[1.16fr_0.84fr] lg:gap-10 xl:gap-14">
-            <div className="min-w-0">
-              <div className="hero-fade flex flex-wrap items-center justify-between gap-2 border-b border-navy-950/15 pb-4 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-600">
-                <span className="flex items-center gap-2.5">
-                  <span className="size-2 bg-amber-600" aria-hidden="true" />
-                  Trade &amp; industrial supply
-                </span>
-                <span className="text-slate-500">Line card / 2026</span>
+      <section className="relative overflow-hidden border-b border-line bg-mist">
+        <div
+          className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-80"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 top-0 size-[520px] rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.14),transparent_66%)]"
+          aria-hidden="true"
+        />
+        <div className="container-page relative py-9 sm:py-12 lg:py-16">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
+              <div className="hero-fade flex flex-wrap items-center justify-between gap-3 border-b border-ink/12 pb-4 text-slate-600">
+                <p className="eyebrow text-volt-deep">
+                  <span className="relative flex size-2" aria-hidden="true">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-volt opacity-50" />
+                    <span className="relative inline-flex size-2 rounded-full bg-volt" />
+                  </span>
+                  Electrical supply / spec-first
+                </p>
+                <p className="tech-label text-slate-500">Line card · 2026</p>
               </div>
 
-              <h1 className="type-condensed mt-7 text-[clamp(3.9rem,9.2vw,8.6rem)] uppercase leading-[0.84] tracking-[-0.025em] text-navy-950 sm:mt-8">
+              <h1 className="type-condensed mt-7 text-[clamp(3.7rem,8vw,7.8rem)] leading-[0.85] tracking-[-0.055em] text-ink sm:mt-8">
                 <span className="hero-line">
                   <span>The current</span>
                 </span>
                 <span className="hero-line">
-                  <span className="delay-2 text-amber-600">standard.</span>
+                  <span className="text-volt">standard.</span>
                 </span>
               </h1>
 
-              <p className="hero-fade delay-3 mt-7 max-w-xl text-[15px] leading-relaxed text-slate-700 sm:text-base">
+              <p className="hero-fade delay-2 mt-7 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
                 From branch-circuit breakers to hybrid inverters, VoltEdge stocks the components
-                contractors and maintenance teams rely on — with the specs upfront, honest photography
-                and no guesswork.
+                contractors and maintenance teams rely on — with specs upfront, honest imagery and no
+                guesswork.
               </p>
 
-              <div className="hero-fade delay-4 mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
+              <div className="hero-fade delay-3 mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
                 <ButtonLink href="/shop" size="lg">
                   Shop the catalog
                   <ArrowRight size={17} aria-hidden="true" />
                 </ButtonLink>
                 <Link
-                  href="#categories"
-                  className="group inline-flex items-center gap-2 border-b-2 border-navy-950/25 pb-1 text-sm font-bold text-navy-950 transition-colors hover:border-amber-600 hover:text-amber-700"
+                  href="#configurator"
+                  className="group inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-5 py-3 text-sm font-semibold text-ink backdrop-blur transition-colors hover:border-volt hover:text-volt-deep"
                 >
-                  Explore categories
+                  Try the 3D workbench
                   <ArrowRight
                     size={15}
                     className="rotate-90 transition-transform group-hover:translate-y-0.5"
@@ -165,7 +189,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <dl className="hero-fade delay-5 mt-10 grid max-w-xl grid-cols-3 border-t border-navy-950/20 pt-5">
+              <dl className="hero-fade delay-4 mt-10 grid max-w-xl grid-cols-3 border-t border-ink/15 pt-5">
                 {[
                   { label: "Curated products", value: String(SEED_PRODUCTS.length) },
                   { label: "Categories", value: String(CATEGORIES.length) },
@@ -173,12 +197,12 @@ export default function HomePage() {
                 ].map((stat, index) => (
                   <div
                     key={stat.label}
-                    className={cn("pr-3", index > 0 && "border-l border-navy-950/15 pl-4 sm:pl-6")}
+                    className={cn("pr-3", index > 0 && "border-l border-ink/10 pl-4 sm:pl-6")}
                   >
-                    <dd className="type-condensed text-[2.4rem] leading-none text-navy-950 sm:text-[2.9rem]">
+                    <dd className="type-condensed text-[2.3rem] leading-none text-ink sm:text-[2.8rem]">
                       {stat.value}
                     </dd>
-                    <dt className="mt-2 text-[10px] font-extrabold uppercase leading-snug tracking-[0.12em] text-slate-600 sm:text-[11px]">
+                    <dt className="mt-2 text-[10px] font-semibold uppercase leading-snug tracking-[0.1em] text-slate-500 sm:text-[11px]">
                       {stat.label}
                     </dt>
                   </div>
@@ -186,77 +210,92 @@ export default function HomePage() {
               </dl>
             </div>
 
-            <div className="hero-fade delay-2 relative min-w-0 pb-3 pr-3 lg:sticky lg:top-32">
-              <div className="relative border border-navy-950 bg-white p-2 shadow-[12px_12px_0_0_#d5d0c2] sm:p-2.5">
-                <div className="busbar-draw delay-3 absolute left-0 top-0 z-10 h-full w-[5px] bg-amber-500" aria-hidden="true" />
-                <div className="relative aspect-[4/5] overflow-hidden bg-navy-900">
-                  <Image
-                    src="/images/editorial/hero.jpg"
-                    alt="Electrician testing a DIN-rail circuit breaker inside a distribution panel"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="hero-media object-cover"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent"
-                    aria-hidden="true"
-                  />
+            <div className="hero-fade delay-2 relative min-w-0 lg:col-span-5">
+              <div className="relative mx-auto h-full min-h-[420px] max-w-[560px] overflow-hidden rounded-[28px] border border-white/70 bg-ink shadow-[0_36px_80px_-38px_rgba(14,34,56,0.65)] lg:max-h-[620px]">
+                <Image
+                  src="/images/editorial/hero.jpg"
+                  alt="Electrician testing a DIN-rail circuit breaker inside a distribution panel"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="hero-media object-cover"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#0a1b30]/82 via-[#0a1b30]/8 to-transparent"
+                  aria-hidden="true"
+                />
 
-                  <div className="absolute left-3 top-3 inline-flex items-center gap-2 bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.1em] text-navy-950 sm:left-4 sm:top-4">
-                    <span className="size-1.5 bg-amber-600" aria-hidden="true" />
-                    Field-ready components
-                  </div>
+                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-2 font-mono text-[9.5px] font-semibold uppercase leading-none tracking-[0.1em] text-ink shadow-sm backdrop-blur">
+                  <span className="size-1.5 rounded-full bg-volt" aria-hidden="true" />
+                  Field-ready components
+                </div>
 
-                  <div className="absolute inset-x-3 bottom-3 border-t-[3px] border-amber-500 bg-navy-950 p-4 text-white sm:inset-x-4 sm:bottom-4 sm:p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-400">
-                          Featured this week
-                        </p>
-                        <p className="mt-2 font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-white sm:text-[17px]">
-                          VX-820 Digital Multimeter, 600V CAT III
-                        </p>
-                        <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                          4,000-count true-RMS · NCV detection ·{" "}
-                          <span className="font-bold text-white">$79.00</span>
-                        </p>
-                      </div>
-                      <Link
-                        href="/product/vx-820-digital-multimeter"
-                        aria-label="View VX-820 Digital Multimeter"
-                        className="inline-flex size-10 shrink-0 items-center justify-center bg-amber-500 text-navy-950 transition-colors hover:bg-white"
-                      >
-                        <ArrowUpRight size={18} aria-hidden="true" />
-                      </Link>
+                <div className="absolute right-4 top-4 hidden items-center gap-2 rounded-2xl border border-white/20 bg-ink/55 px-3 py-2.5 text-white backdrop-blur-md sm:flex">
+                  <span className="flex size-8 items-center justify-center rounded-xl bg-aqua/20 text-aqua">
+                    <Zap size={16} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block font-mono text-[8.5px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                      System view
+                    </span>
+                    <span className="block text-xs font-semibold">Service → final circuit</span>
+                  </span>
+                </div>
+
+                <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-white/95 p-4 text-ink shadow-lg backdrop-blur sm:inset-x-5 sm:bottom-5 sm:p-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-volt-deep">
+                        Featured this week
+                      </p>
+                      <p className="mt-1.5 font-display text-[17px] font-semibold leading-snug tracking-[-0.025em] text-ink sm:text-[19px]">
+                        VX-820 Digital Multimeter, 600V CAT III
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        4,000-count true-RMS · NCV detection ·{" "}
+                        <span className="font-semibold text-ink">$79.00</span>
+                      </p>
                     </div>
+                    <Link
+                      href="/product/vx-820-digital-multimeter"
+                      aria-label="View VX-820 Digital Multimeter"
+                      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-volt text-white transition-colors hover:bg-ink"
+                    >
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
               </div>
-              <p className="mt-4 flex items-center justify-between gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
-                <span>Panel photo / field use</span>
-                <span>{SEED_PRODUCTS.length} SKUs live</span>
-              </p>
+              <div className="mx-auto mt-4 flex max-w-[560px] items-center justify-between gap-3 px-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-slate-500">
+                <span>Panel photography / field use</span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-aqua" aria-hidden="true" />
+                  {SEED_PRODUCTS.length} SKUs live
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section aria-label="Why shop with VoltEdge" className="border-b border-slate-200 bg-white">
-        <ul className="container-page grid grid-cols-1 gap-x-8 gap-y-5 py-7 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Why shop with VoltEdge" className="border-b border-line bg-white">
+        <ul className="container-page grid grid-cols-1 gap-x-8 gap-y-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:py-7">
           {TRUST_POINTS.map((point, index) => (
             <li
               key={point.title}
               className={cn(
                 "flex items-start gap-3.5",
-                index > 0 && "lg:border-l lg:border-slate-200 lg:pl-6",
+                index > 0 && "lg:border-l lg:border-line lg:pl-6",
               )}
             >
-              <span className="flex size-9 shrink-0 items-center justify-center border border-slate-300 bg-white text-navy-950">
+              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-mist text-volt-deep">
                 <point.icon size={17} aria-hidden="true" />
+                <span className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-ink font-mono text-[7px] font-semibold text-white">
+                  {index + 1}
+                </span>
               </span>
               <span>
-                <span className="block text-sm font-bold text-navy-950">{point.title}</span>
+                <span className="block text-sm font-semibold tracking-[-0.01em] text-ink">{point.title}</span>
                 <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
                   {point.description}
                 </span>
@@ -266,124 +305,180 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section id="categories" className="section-pad relative scroll-mt-28 overflow-hidden bg-navy-950 text-white">
-        <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="container-page relative">
-          <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14 xl:gap-20">
+      <section
+        id="configurator"
+        className="relative scroll-mt-28 overflow-hidden bg-ink text-white"
+      >
+        <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -left-24 top-20 size-[460px] rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.3),transparent_67%)]"
+          aria-hidden="true"
+        />
+        <div className="container-page relative py-16 lg:py-24">
+          <div className="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
             <div data-reveal>
-              <SectionMarker index="01" label="Circuit directory" tone="dark" />
-              <h2 className="type-condensed mt-5 text-[clamp(2.8rem,5.2vw,4.7rem)] uppercase leading-[0.88] text-white">
+              <Eyebrow index="01" tone="dark">
+                Interactive workbench
+              </Eyebrow>
+              <h2 className="type-condensed mt-5 text-[clamp(2.8rem,5.4vw,5rem)] leading-[0.9] text-white">
+                Build the board
+                <br />
+                <span className="text-aqua">before it hits the wall.</span>
+              </h2>
+            </div>
+            <div data-reveal className="reveal-delay-1 lg:pb-1">
+              <p className="max-w-lg text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                A hands-on look at a 12-way demonstration board. Orbit the 3D workbench, add components
+                from the tray, pick an exact bay, switch the schematic view or change the enclosure
+                finish.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.09em] text-slate-300">
+                <li className="flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-lime" aria-hidden="true" />
+                  Drag to rotate
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-aqua" aria-hidden="true" />
+                  Click to place
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-volt" aria-hidden="true" />
+                  Keyboard friendly
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-9 lg:mt-12" data-reveal>
+            <ConfiguratorWorkbench />
+          </div>
+        </div>
+      </section>
+
+      <section id="categories" className="section-pad relative scroll-mt-28 overflow-hidden bg-mist">
+        <div className="container-page">
+          <div className="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
+            <div data-reveal>
+              <Eyebrow index="02">System directory</Eyebrow>
+              <h2 className="type-condensed mt-5 text-[clamp(2.8rem,5.3vw,4.9rem)] leading-[0.9] text-ink">
                 Start at the source.
                 <br />
                 Work through the system.
               </h2>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-300">
+            </div>
+            <div data-reveal className="reveal-delay-1 lg:pb-1">
+              <p className="max-w-lg text-sm leading-relaxed text-slate-600">
                 Seven focused collections covering the full path from the service entrance to the final
-                fixture. Each row is a circuit; each part has a job.
+                fixture. Every listing carries the ratings, dimensions and package details you need to
+                plan the next install.
               </p>
-
-              <dl className="mt-8 grid max-w-sm grid-cols-2 border-y border-white/15 text-sm">
-                <div className="border-r border-white/15 py-4 pr-4">
-                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-slate-400">
-                    Live circuits
-                  </dt>
-                  <dd className="type-condensed mt-1.5 text-3xl text-white">{CATEGORIES.length}</dd>
-                </div>
-                <div className="py-4 pl-4">
-                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-slate-400">
-                    Products indexed
-                  </dt>
-                  <dd className="type-condensed mt-1.5 text-3xl text-white">{SEED_PRODUCTS.length}</dd>
-                </div>
-              </dl>
-
-              <Link href="/shop" className="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-white">
-                <span className="border-b-2 border-amber-400 pb-1 transition-colors group-hover:border-white">
-                  View the full catalog
-                </span>
-                <ArrowRight
-                  size={16}
-                  className="text-amber-400 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+              <Link href="/shop" className="text-link group mt-5">
+                Browse all {SEED_PRODUCTS.length} products
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
+          </div>
 
-            <div data-reveal className="reveal-delay-1">
-              <div className="flex items-center justify-between border-b border-white/25 pb-3 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                <span>Ref / Category</span>
-                <span className="hidden sm:inline">Products · Starting at</span>
-                <span className="sm:hidden">Price</span>
-              </div>
-              <ul>
-                {CATEGORIES.map((category, index) => {
-                  const count = categoryCounts[category.slug];
-                  const startingPrice = getCategoryStartingPrice(SEED_PRODUCTS, category.slug);
-                  return (
-                    <li key={category.slug}>
-                      <Link
-                        href={`/categories/${category.slug}`}
-                        className="group relative grid grid-cols-[2rem_4.25rem_minmax(0,1fr)_1.5rem] items-center gap-3 border-b border-white/10 py-3.5 pl-3 pr-1 transition-colors duration-200 hover:bg-white/[0.05] focus-visible:bg-white/[0.07] sm:grid-cols-[2.5rem_5.5rem_minmax(0,1fr)_9rem_2rem] sm:gap-5 sm:py-4 sm:pl-4"
-                      >
-                        <span className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 bg-amber-500 transition-transform duration-300 group-hover:scale-y-100" aria-hidden="true" />
-                        <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-amber-400">
-                          C{index + 1}
-                        </span>
-                        <span className="relative aspect-[5/4] overflow-hidden bg-navy-900">
-                          <Image
-                            src={category.image}
-                            alt=""
-                            fill
-                            sizes="(min-width: 640px) 90px, 70px"
-                            className="object-cover opacity-80 grayscale-[35%] transition duration-500 ease-out group-hover:scale-[1.06] group-hover:opacity-100 group-hover:grayscale-0"
-                          />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-display text-[17px] font-bold leading-tight tracking-[-0.02em] text-white transition-colors group-hover:text-amber-400 sm:text-[21px] lg:text-[23px]">
-                            {category.shortName}
-                          </span>
-                          <span className="mt-1 hidden text-[12.5px] leading-snug text-slate-400 sm:line-clamp-1 lg:block">
-                            {category.tagline}
-                          </span>
-                          <span className="mt-1.5 block text-[11.5px] font-semibold text-slate-400 sm:hidden">
-                            {count} {count === 1 ? "product" : "products"}
-                            {startingPrice !== null ? ` · from ${formatCurrency(startingPrice)}` : ""}
-                          </span>
-                        </span>
-                        <span className="hidden text-right sm:block">
-                          <span className="block text-[12.5px] font-bold text-white">
-                            {count} {count === 1 ? "product" : "products"}
-                          </span>
-                          <span className="mt-0.5 block font-mono text-[10.5px] text-slate-400">
-                            {startingPrice !== null ? `from ${formatCurrency(startingPrice)}` : "—"}
-                          </span>
-                        </span>
-                        <span className="hidden size-8 items-center justify-center border border-white/15 text-slate-300 transition-colors group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-navy-950 sm:flex">
-                          <ArrowUpRight size={15} aria-hidden="true" />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[232px] lg:grid-cols-12">
+            {orderedCategories.map((category, index) => {
+              const count = categoryCounts[category.slug] ?? 0;
+              const startingPrice = getCategoryStartingPrice(SEED_PRODUCTS, category.slug);
+              const isFeature = category.slug === "circuit-protection";
+              const isWide = category.slug === "lighting-led" || category.slug === "switches-sockets";
+              return (
+                <Link
+                  key={category.slug}
+                  href={`/categories/${category.slug}`}
+                  data-reveal
+                  className={cn(
+                    "group relative flex flex-col justify-end overflow-hidden rounded-[24px] border border-white/10 bg-ink p-5 text-white shadow-[0_18px_40px_-28px_rgba(14,34,56,0.55)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(14,34,56,0.65)] sm:p-6",
+                    CATEGORY_CARD_CLASS[category.slug] ?? "lg:col-span-3 min-h-[240px]",
+                  )}
+                >
+                  <Image
+                    src={category.image}
+                    alt=""
+                    fill
+                    sizes={
+                      isFeature || isWide
+                        ? "(min-width: 1024px) 50vw, 100vw"
+                        : "(min-width: 1024px) 25vw, 50vw"
+                    }
+                    className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#07172b] via-[#07172b]/48 to-[#07172b]/5"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="absolute inset-0 bg-volt/0 transition-colors duration-500 group-hover:bg-volt/10"
+                    aria-hidden="true"
+                  />
+
+                  <div className="absolute inset-x-5 top-5 flex items-start justify-between gap-3 sm:inset-x-6 sm:top-6">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-ink/65 px-2.5 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md">
+                      <span className="text-aqua">C{String(index + 1).padStart(2, "0")}</span>
+                      {count} {count === 1 ? "product" : "products"}
+                    </span>
+                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-volt group-hover:text-white">
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  <div className="relative">
+                    {isFeature ? (
+                      <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 font-mono text-[8.5px] font-semibold uppercase tracking-[0.08em] text-ink">
+                        Core system
+                      </span>
+                    ) : null}
+                    <h3
+                      className={cn(
+                        "font-display font-semibold leading-[0.96] tracking-[-0.045em] text-white",
+                        isFeature
+                          ? "max-w-[12ch] text-[2.25rem] sm:text-[3.1rem] lg:text-[3.4rem]"
+                          : isWide
+                            ? "text-[1.75rem] sm:text-[2rem]"
+                            : "text-[1.5rem] sm:text-[1.65rem]",
+                      )}
+                    >
+                      {isFeature ? category.name : category.shortName}
+                    </h3>
+                    <p
+                      className={cn(
+                        "mt-2 text-[12.5px] leading-relaxed text-slate-200",
+                        isFeature ? "max-w-md" : "line-clamp-2 max-w-md",
+                      )}
+                    >
+                      {category.tagline}
+                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/15 pt-3 font-mono text-[9.5px] font-medium uppercase tracking-[0.08em] text-slate-300">
+                      <span>
+                        {startingPrice !== null ? `From ${formatCurrency(startingPrice)}` : "View range"}
+                      </span>
+                      <span className="size-1 rounded-full bg-aqua" aria-hidden="true" />
+                      <span>Explore category</span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <section className="section-pad bg-white">
         <div className="container-page">
-          <div className="grid gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
+          <div className="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
             <div data-reveal>
-              <SectionMarker index="02" label="Crew picks" />
-              <h2 className="type-condensed mt-4 text-[clamp(2.8rem,5.4vw,4.9rem)] uppercase leading-[0.88] text-navy-950">
+              <Eyebrow index="03">Crew picks</Eyebrow>
+              <h2 className="type-condensed mt-5 text-[clamp(2.8rem,5.4vw,4.9rem)] leading-[0.9] text-ink">
                 Built to be
                 <br />
                 reached for.
               </h2>
             </div>
             <div data-reveal className="reveal-delay-1 lg:pb-1">
-              <p className="max-w-xl text-sm leading-relaxed text-slate-600">
+              <p className="max-w-lg text-sm leading-relaxed text-slate-600">
                 From panel protection to test gear, these are the workhorse components our fictional
                 crews spec most. Every price, spec and demo review is listed upfront.
               </p>
@@ -408,83 +503,184 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-amber-500 text-black">
-        <div className="diagonal-lines pointer-events-none absolute inset-y-0 right-0 hidden w-[22%] opacity-35 lg:block" aria-hidden="true" />
-        <div className="container-page relative py-14 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-            <div data-reveal>
-              <SectionMarker index="03" label="Trade offers" tone="signal" />
-              <h2 className="type-condensed mt-4 text-[clamp(3.1rem,6vw,5.6rem)] uppercase leading-[0.84] text-black">
-                Three ways
-                <br />
-                to save.
-              </h2>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-black">
-                Combine catalog sale prices with one demo promo code at cart or checkout. One code per
-                order — pick the one that works hardest for your basket.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <ButtonLink href="/shop?availability=on_sale" variant="secondary" size="lg">
-                  Shop sale items
-                  <ArrowRight size={17} aria-hidden="true" />
-                </ButtonLink>
-                <Link
-                  href="/faq"
-                  className="group inline-flex items-center gap-2 border-b-2 border-black/40 pb-1 text-sm font-bold text-black transition-colors hover:border-black"
-                >
-                  How pricing works
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-              </div>
+      <section className="relative overflow-hidden border-y border-line bg-[#eaf1f7]">
+        <div
+          className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+        <div className="container-page relative grid items-center gap-12 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
+          <div className="relative mx-auto w-full min-w-0 max-w-[560px] pb-10 pr-2 sm:pr-6 lg:col-span-6 lg:max-w-none xl:col-span-6" data-reveal-media>
+            <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden rounded-[28px] border border-white bg-slate-200 shadow-[0_28px_60px_-36px_rgba(14,34,56,0.5)]">
+              <Image
+                src="/images/editorial/about-engineer.jpg"
+                alt="Electrical engineer inspecting wiring inside an industrial control cabinet"
+                fill
+                sizes="(min-width: 1024px) 38vw, 82vw"
+                className="object-cover"
+              />
             </div>
+            <div className="absolute bottom-0 left-0 aspect-[4/5] w-[44%] max-w-[230px] overflow-hidden rounded-[22px] border-[6px] border-white bg-slate-200 shadow-float sm:border-[8px]">
+              <Image
+                src="/images/editorial/about-field.jpg"
+                alt="Electrician checking a distribution board with a clamp meter"
+                fill
+                sizes="(min-width: 1024px) 20vw, 44vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute right-0 top-6 w-[44%] max-w-[210px] rounded-2xl bg-volt p-4 text-white shadow-blue sm:p-5">
+              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-white">
+                A–01 / Spec desk
+              </span>
+              <p className="mt-2 font-display text-[clamp(1.15rem,2vw,1.55rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+                Made to be specified.
+              </p>
+            </div>
+            <div className="absolute bottom-[5.5rem] left-[38%] hidden items-center gap-2 rounded-full border border-line bg-white px-3 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-ink shadow-card sm:flex">
+              <span className="size-1.5 rounded-full bg-aqua" aria-hidden="true" />
+              Real components. Real photos.
+            </div>
+          </div>
 
-            <div data-reveal className="reveal-delay-2">
-              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-black">
-                Demo promo codes · one per order
-              </p>
-              <ul className="mt-3 border-t-2 border-black">
-                {OFFER_CODES.map((offer) => (
-                  <li
-                    key={offer.code}
-                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-black/35 py-4 sm:gap-5 sm:py-5"
-                  >
-                    <span className="inline-flex min-w-[7.25rem] items-center justify-center border border-dashed border-black/80 bg-white/20 px-3 py-2 font-mono text-[12px] font-bold tracking-[0.08em] sm:min-w-[8.25rem] sm:text-[13px]">
-                      {offer.code}
-                    </span>
-                    <span>
-                      <span className="block font-display text-[22px] font-extrabold leading-none tracking-[-0.025em] sm:text-[28px]">
-                        {offer.title}
-                      </span>
-                      <span className="mt-1.5 block text-[12.5px] font-semibold leading-snug text-black sm:text-[13px]">
-                        {offer.note}
-                      </span>
-                    </span>
-                    <ArrowUpRight size={20} className="text-black" aria-hidden="true" />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 max-w-lg text-[11.5px] font-medium leading-relaxed text-black">
-                Demo promo codes. Discounts apply to merchandise before tax; free standard shipping
-                unlocks after discounts at $250.
-              </p>
+          <div className="min-w-0 lg:col-span-6" data-reveal>
+            <Eyebrow index="04">Inside the build</Eyebrow>
+            <h2 className="type-condensed mt-5 text-[clamp(2.8rem,4.8vw,4.5rem)] leading-[0.9] text-ink">
+              Built like a product,
+              <br />
+              not a template.
+            </h2>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              VoltEdge is a portfolio demonstration of a complete electrical-supply storefront: clear
+              product data, dependable pricing logic and a checkout that explains itself. Everything
+              works end to end — entirely in your browser.
+            </p>
+
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {DEMO_PRINCIPLES.map((principle, index) => (
+                <li
+                  key={principle.title}
+                  className="rounded-2xl border border-line bg-white/80 p-4 backdrop-blur-sm"
+                >
+                  <span className="index-tag">{String(index + 1).padStart(2, "0")}</span>
+                  <p className="mt-3 font-display text-[15px] font-semibold leading-snug tracking-[-0.02em] text-ink">
+                    {principle.title}
+                  </p>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
+                    {principle.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <ButtonLink href="/about" variant="primary">
+                How the demo works
+                <ArrowRight size={16} aria-hidden="true" />
+              </ButtonLink>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                <Check size={14} className="text-volt-deep" aria-hidden="true" />
+                No sign-up required to browse
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-pad bg-canvas">
-        <div className="container-page">
-          <div className="grid gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-14">
-            <div data-reveal>
-              <SectionMarker index="04" label="Specialist brands" />
-              <h2 className="type-condensed mt-4 text-[clamp(2.8rem,5.3vw,4.8rem)] uppercase leading-[0.88] text-navy-950">
+      <section className="relative overflow-hidden bg-volt-deep text-white">
+        <div
+          className="diagonal-lines pointer-events-none absolute inset-y-0 right-0 hidden w-[24%] opacity-20 lg:block"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-28 bottom-0 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(82,217,232,0.24),transparent_68%)]"
+          aria-hidden="true"
+        />
+        <div className="container-page relative grid gap-10 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="eyebrow text-blue-100">
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-lime px-1.5 font-mono text-[10px] font-semibold text-ink">
+                05
+              </span>
+              Trade offers
+              <span className="h-px w-7 bg-white/25" aria-hidden="true" />
+            </p>
+            <h2 className="type-condensed mt-5 text-[clamp(3.1rem,6vw,5.6rem)] leading-[0.86] text-white">
+              Three ways
+              <br />
+              to save.
+            </h2>
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-blue-50">
+              Combine catalog sale prices with one demo promo code at cart or checkout. One code per
+              order — pick the one that works hardest for your basket.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ButtonLink href="/shop?availability=on_sale" variant="light" size="lg">
+                Shop sale items
+                <ArrowRight size={17} aria-hidden="true" />
+              </ButtonLink>
+              <Link
+                href="/faq"
+                className="group inline-flex items-center gap-2 rounded-sm border-b border-white/40 pb-1 text-sm font-semibold text-white transition-colors hover:border-white"
+              >
+                How pricing works
+                <ArrowRight
+                  size={15}
+                  className="transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7" data-reveal>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-blue-100">
+              Demo promo codes · one per order
+            </p>
+            <ul className="mt-3 border-t border-white/30">
+              {OFFER_CODES.map((offer, index) => (
+                <li
+                  key={offer.code}
+                  className="group grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-white/20 py-4 sm:gap-5 sm:py-5"
+                >
+                  <span className="font-mono text-[10px] font-semibold text-blue-100">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="inline-flex min-w-[6.8rem] items-center justify-center rounded-xl border border-dashed border-white/45 bg-white/10 px-3 py-2 font-mono text-[11.5px] font-semibold tracking-[0.07em] text-white transition-colors group-hover:border-lime group-hover:bg-lime group-hover:text-ink sm:min-w-[8.1rem] sm:text-[12.5px]">
+                    {offer.code}
+                  </span>
+                  <span>
+                    <span className="block font-display text-[22px] font-semibold leading-none tracking-[-0.03em] text-white sm:text-[28px]">
+                      {offer.title}
+                    </span>
+                    <span className="mt-1.5 block text-[12px] font-medium leading-snug text-blue-100 sm:text-[13px]">
+                      {offer.note}
+                    </span>
+                  </span>
+                  <span className="inline-flex size-8 items-center justify-center rounded-full border border-white/25 text-white transition-colors group-hover:border-white group-hover:bg-white group-hover:text-volt-deep">
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-xl text-[11.5px] leading-relaxed text-blue-100">
+              Demo promo codes. Discounts apply to merchandise before tax; free standard shipping
+              unlocks after discounts at $250.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-white">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-4" data-reveal>
+            <div className="lg:sticky lg:top-32">
+              <Eyebrow index="06">Specialist brands</Eyebrow>
+              <h2 className="type-condensed mt-5 text-[clamp(2.8rem,4.7vw,4.4rem)] leading-[0.9] text-ink">
                 Eight brands.
                 <br />
                 One trusted bench.
               </h2>
-            </div>
-            <div data-reveal className="reveal-delay-1 lg:pb-1">
-              <p className="max-w-xl text-sm leading-relaxed text-slate-600">
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-600">
                 Each VoltEdge house brand owns one slice of the electrical system, so every product is
                 backed by focused engineering and clear documentation.
               </p>
@@ -495,133 +691,55 @@ export default function HomePage() {
             </div>
           </div>
 
-          <ul className="mt-10 border-t border-slate-300">
-            {BRANDS.map((brand, index) => {
-              const count = brandCounts[brand.slug] ?? 0;
-              return (
-                <li key={brand.slug}>
-                  <Link
-                    href={`/shop?brand=${brand.slug}`}
-                    className="group grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-l-[3px] border-slate-300 border-l-transparent px-2 py-4 transition-colors duration-200 hover:border-l-amber-500 hover:bg-navy-950 hover:text-white focus-visible:bg-navy-950 focus-visible:text-white sm:grid-cols-[2.5rem_minmax(0,1.25fr)_minmax(0,1fr)_5.5rem_2rem] sm:gap-5 sm:px-4 lg:py-5"
-                  >
-                    <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-amber-700 transition-colors group-hover:text-amber-400">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-display text-[19px] font-extrabold leading-none tracking-[-0.025em] text-navy-950 transition-colors group-hover:text-white sm:text-[24px] lg:text-[28px]">
-                        {brand.name}
-                      </span>
-                      <span className="mt-1.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 transition-colors group-hover:text-slate-300 md:hidden">
-                        {brand.focus}
-                      </span>
-                    </span>
-                    <span className="hidden text-[12.5px] leading-relaxed text-slate-600 transition-colors group-hover:text-slate-200 md:block">
-                      {brand.focus}
-                    </span>
-                    <span className="hidden text-right font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 transition-colors group-hover:text-slate-300 sm:block">
-                      {count} {count === 1 ? "product" : "products"}
-                    </span>
-                    <span className="inline-flex size-8 items-center justify-center border border-slate-300 text-slate-600 transition-colors group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-navy-950 sm:size-9">
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section-pad bg-white">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="relative min-w-0 lg:col-span-6 xl:col-span-7" data-reveal-media>
-            <div className="relative w-full max-w-[560px] pb-12 sm:pb-14 lg:max-w-none">
-              <div className="relative aspect-[4/5] w-[76%] overflow-hidden border border-slate-300 bg-slate-100">
-                <Image
-                  src="/images/editorial/about-engineer.jpg"
-                  alt="Electrical engineer inspecting wiring inside an industrial control cabinet"
-                  fill
-                  sizes="(min-width: 1024px) 36vw, 76vw"
-                  className="object-cover"
-                />
-                <span className="absolute bottom-0 left-0 bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-navy-950">
-                  Spec desk / 01
-                </span>
-              </div>
-              <div className="absolute bottom-0 right-0 aspect-[4/5] w-[46%] max-w-[250px] overflow-hidden border-[8px] border-white bg-slate-100 shadow-float sm:border-[10px]">
-                <Image
-                  src="/images/editorial/about-field.jpg"
-                  alt="Electrician checking a distribution board with a clamp meter"
-                  fill
-                  sizes="(min-width: 1024px) 22vw, 46vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute right-0 top-5 w-[38%] max-w-[200px] border-t-[3px] border-black bg-amber-500 p-4 text-black shadow-card sm:p-5">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">A–01</span>
-                <p className="type-condensed mt-2 text-[clamp(1.25rem,2vw,1.8rem)] leading-[0.95]">
-                  Made to be specified.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-6 xl:col-span-5" data-reveal>
-            <SectionMarker index="05" label="Inside the demo" />
-            <h2 className="type-condensed mt-4 text-[clamp(2.8rem,4.8vw,4.5rem)] uppercase leading-[0.88] text-navy-950">
-              Built like a product, not a template.
-            </h2>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600">
-              VoltEdge is a portfolio demonstration of a complete electrical-supply storefront: clear
-              product data, dependable pricing logic and a checkout that explains itself. Everything
-              works end to end — entirely in your browser.
-            </p>
-
-            <ul className="mt-7 border-t border-slate-200">
-              {DEMO_PRINCIPLES.map((principle, index) => (
-                <li key={principle.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-slate-200 py-4">
-                  <span className="pt-0.5 font-mono text-[10.5px] font-bold text-amber-700">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block font-display text-[15px] font-bold tracking-[-0.01em] text-navy-950">
-                      {principle.title}
-                    </span>
-                    <span className="mt-1 block text-[13px] leading-relaxed text-slate-600">
-                      {principle.description}
-                    </span>
-                  </span>
-                </li>
-              ))}
+          <div className="min-w-0 lg:col-span-8" data-reveal>
+            <ul className="grid gap-px overflow-hidden rounded-[26px] border border-line bg-line sm:grid-cols-2">
+              {BRANDS.map((brand, index) => {
+                const count = brandCounts[brand.slug] ?? 0;
+                return (
+                  <li key={brand.slug} className="bg-white">
+                    <Link
+                      href={`/shop?brand=${brand.slug}`}
+                      className="group flex h-full flex-col justify-between gap-6 p-5 transition-colors hover:bg-mist sm:p-6"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.08em] text-volt-deep">
+                          B/{String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="inline-flex size-8 items-center justify-center rounded-full border border-line text-slate-600 transition-colors group-hover:border-volt group-hover:bg-volt group-hover:text-white">
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-display text-[22px] font-semibold leading-none tracking-[-0.035em] text-ink transition-colors group-hover:text-volt-deep sm:text-[25px]">
+                          {brand.name}
+                        </p>
+                        <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">{brand.focus}</p>
+                      </div>
+                      <p className="border-t border-line pt-3 font-mono text-[9.5px] font-medium uppercase tracking-[0.08em] text-slate-500">
+                        {count} {count === 1 ? "product" : "products"} in the line card
+                      </p>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <ButtonLink href="/about" variant="secondary">
-                How the demo works
-                <ArrowRight size={16} aria-hidden="true" />
-              </ButtonLink>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                <Check size={14} className="text-emerald-700" aria-hidden="true" />
-                No sign-up required to browse
-              </span>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="section-pad bg-canvas">
+      <section className="section-pad bg-mist">
         <div className="container-page">
-          <div className="grid gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
+          <div className="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
             <div data-reveal>
-              <SectionMarker index="06" label="Just landed" />
-              <h2 className="type-condensed mt-4 text-[clamp(2.8rem,5.4vw,4.9rem)] uppercase leading-[0.88] text-navy-950">
+              <Eyebrow index="07">Just landed</Eyebrow>
+              <h2 className="type-condensed mt-5 text-[clamp(2.8rem,5.4vw,4.9rem)] leading-[0.9] text-ink">
                 Fresh off
                 <br />
                 the spec sheet.
               </h2>
             </div>
             <div data-reveal className="reveal-delay-1 lg:pb-1">
-              <p className="max-w-xl text-sm leading-relaxed text-slate-600">
+              <p className="max-w-lg text-sm leading-relaxed text-slate-600">
                 The newest additions to the VoltEdge line card — from high-output lamps to smart
                 controls and hybrid power.
               </p>
@@ -647,10 +765,10 @@ export default function HomePage() {
       </section>
 
       <section className="section-pad bg-white">
-        <div className="container-page grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div data-reveal>
-            <SectionMarker index="07" label="Good to know" />
-            <h2 className="type-condensed mt-4 text-[clamp(2.8rem,5vw,4.6rem)] uppercase leading-[0.88] text-navy-950">
+        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7" data-reveal>
+            <Eyebrow index="08">Good to know</Eyebrow>
+            <h2 className="type-condensed mt-5 text-[clamp(2.8rem,5vw,4.6rem)] leading-[0.9] text-ink">
               Questions,
               <br />
               answered plainly.
@@ -659,16 +777,22 @@ export default function HomePage() {
               Shipping, promo codes, compatibility and how the demo stores your data — no fine print.
             </p>
 
-            <div className="mt-7 border-t border-slate-300">
+            <div className="mt-7 border-t border-line">
               {homeFaqs.map((faq) => (
-                <details key={faq.question} className="group border-b border-slate-200 py-1">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3.5 font-display text-[15px] font-bold leading-snug tracking-[-0.01em] text-navy-950 [&::-webkit-details-marker]:hidden">
+                <details key={faq.question} className="group border-b border-line py-1">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3.5 font-display text-[15px] font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors hover:text-volt-deep [&::-webkit-details-marker]:hidden">
                     {faq.question}
-                    <span className="flex size-7 shrink-0 items-center justify-center border border-slate-300 text-slate-600 transition-colors group-open:border-amber-500 group-open:bg-amber-500 group-open:text-navy-950">
-                      <Plus size={15} className="transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-mist text-slate-600 transition-colors group-open:border-volt group-open:bg-volt group-open:text-white">
+                      <Plus
+                        size={15}
+                        className="transition-transform duration-200 group-open:rotate-45"
+                        aria-hidden="true"
+                      />
                     </span>
                   </summary>
-                  <p className="max-w-2xl pb-3 pr-10 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+                  <p className="max-w-2xl pb-4 pr-10 text-sm leading-relaxed text-slate-600">
+                    {faq.answer}
+                  </p>
                 </details>
               ))}
             </div>
@@ -681,40 +805,46 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div
-            className="relative self-start overflow-hidden border-t-[4px] border-amber-500 bg-navy-950 p-6 text-white sm:p-9 lg:p-10"
-            data-reveal
-          >
-            <div className="blueprint-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-            <div className="relative">
-              <div className="flex items-start justify-between gap-4">
-                <span className="inline-flex size-11 items-center justify-center bg-amber-500 text-navy-950">
-                  <Zap size={21} aria-hidden="true" />
-                </span>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">
-                  Dispatch / monthly
-                </span>
-              </div>
-              <p className="eyebrow mt-7 text-amber-400">The VoltEdge brief</p>
-              <h2 className="type-condensed mt-3 text-[clamp(2.3rem,4vw,3.5rem)] uppercase leading-[0.9] text-white">
-                Good specs.
-                <br />
-                Better projects.
-              </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-                One short dispatch a month: new arrivals, promo codes and practical spec notes for your
-                next install. Demo form — nothing is sent or stored.
-              </p>
-              <NewsletterForm className="mt-7" />
-              <div className="mt-6 flex flex-wrap gap-2">
-                {["Monthly", "No spam", "Unsubscribe anytime"].map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex border border-white/20 px-2.5 py-1 text-[10px] font-extrabold uppercase leading-none tracking-[0.09em] text-slate-200"
-                  >
-                    {tag}
+          <div className="lg:col-span-5" data-reveal>
+            <div className="relative self-start overflow-hidden rounded-[28px] bg-ink p-6 text-white shadow-float sm:p-9 lg:p-10">
+              <div
+                className="blueprint-grid pointer-events-none absolute inset-0 opacity-75"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-[radial-gradient(circle,rgba(82,217,232,0.25),transparent_68%)]"
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-lime text-ink">
+                    <Zap size={22} aria-hidden="true" />
                   </span>
-                ))}
+                  <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                    Dispatch / monthly
+                  </span>
+                </div>
+                <p className="eyebrow mt-7 text-aqua">The VoltEdge brief</p>
+                <h2 className="type-condensed mt-3 text-[clamp(2.3rem,4vw,3.5rem)] leading-[0.9] text-white">
+                  Good specs.
+                  <br />
+                  Better projects.
+                </h2>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
+                  One short dispatch a month: new arrivals, promo codes and practical spec notes for
+                  your next install. Demo form — nothing is sent or stored.
+                </p>
+                <NewsletterForm className="mt-7" />
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["Monthly", "No spam", "Unsubscribe anytime"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[9px] font-medium uppercase leading-none tracking-[0.08em] text-slate-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

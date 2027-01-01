@@ -56,11 +56,16 @@ export function ProductCard({
   };
 
   return (
-    <article className={cn("group relative flex h-full flex-col", className)}>
-      <div className="relative aspect-[4/5] overflow-hidden border border-slate-200 bg-slate-100 transition-colors duration-300 group-hover:border-navy-950">
+    <article
+      className={cn(
+        "group relative flex h-full flex-col rounded-[24px] border border-line bg-white p-2.5 shadow-[0_1px_2px_rgba(14,34,56,0.03)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-volt/35 hover:shadow-card",
+        className,
+      )}
+    >
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-mist">
         <Link
           href={`/product/${product.slug}`}
-          className="relative block size-full focus-visible:outline-offset-[-2px]"
+          className="relative block size-full rounded-[18px] focus-visible:outline-offset-2"
           aria-label={product.name}
         >
           <Image
@@ -88,7 +93,7 @@ export function ProductCard({
         </Link>
 
         {badges.length > 0 ? (
-          <div className="pointer-events-none absolute left-2.5 top-2.5 flex max-w-[calc(100%-1.25rem)] flex-wrap gap-1.5">
+          <div className="pointer-events-none absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-1.5">
             {badges.map((badge) => (
               <Badge key={badge.label} tone={badge.tone}>
                 {badge.label}
@@ -98,20 +103,22 @@ export function ProductCard({
         ) : null}
 
         {soldOut ? (
-          <span className="pointer-events-none absolute right-2.5 top-2.5 border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.09em] text-slate-600">
+          <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-line bg-white/95 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase leading-none tracking-[0.08em] text-slate-600 shadow-sm">
             Sold out
           </span>
         ) : (
-          <div className="absolute inset-x-0 bottom-0 translate-y-0 opacity-100 transition-[transform,opacity] duration-300 ease-out sm:translate-y-full sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
+          <div className="absolute inset-x-2.5 bottom-2.5 translate-y-0 opacity-100 transition-[transform,opacity] duration-300 ease-out sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
             <button
               type="button"
               onClick={handleAdd}
-              aria-label={`Add ${product.name} to cart`}
-              className="flex h-11 w-full cursor-pointer items-center gap-2 border-t border-white/15 bg-navy-950 px-3.5 text-left text-[13px] font-bold text-white transition-colors hover:bg-amber-500 hover:text-black active:bg-amber-600 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+              aria-label={`Quick add ${product.sku}: ${product.name} to cart`}
+              className="flex h-11 w-full cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-ink px-4 text-left text-[12.5px] font-semibold text-white shadow-lg transition-colors hover:bg-volt active:bg-volt-deep focus-visible:outline-offset-2 focus-visible:outline-volt"
             >
-              <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
-              Quick add
-              <span className="ml-auto font-mono text-[10px] font-semibold tracking-[0.06em] opacity-70">
+              <span className="inline-flex size-6 items-center justify-center rounded-full bg-white/12">
+                <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
+              </span>
+              Quick add{" "}
+              <span className="ml-auto font-mono text-[9px] font-medium tracking-[0.05em] text-slate-300">
                 {product.sku}
               </span>
             </button>
@@ -119,20 +126,20 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col pt-3.5">
+      <div className="flex flex-1 flex-col px-1.5 pb-2 pt-4">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="min-w-0 truncate text-[10.5px] font-extrabold uppercase leading-none tracking-[0.14em] text-slate-500">
+          <p className="min-w-0 truncate font-mono text-[9.5px] font-semibold uppercase leading-none tracking-[0.1em] text-volt-deep">
             {brandName}
           </p>
-          <span className="shrink-0 font-mono text-[10px] font-semibold tracking-[0.02em] text-slate-500">
+          <span className="shrink-0 font-mono text-[9px] font-medium tracking-[0.02em] text-slate-500">
             {product.sku}
           </span>
         </div>
 
-        <h3 className="mt-2 font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-navy-950">
+        <h3 className="mt-2 font-display text-[16px] font-semibold leading-snug tracking-[-0.025em] text-ink">
           <Link
             href={`/product/${product.slug}`}
-            className="line-clamp-2 rounded-sm transition-colors hover:text-amber-700"
+            className="line-clamp-2 rounded-sm transition-colors hover:text-volt-deep"
           >
             {product.name}
           </Link>
@@ -142,9 +149,9 @@ export function ProductCard({
           <Rating value={product.rating} count={product.reviewCount} />
         </div>
 
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-4">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 border-t border-line pt-3.5">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-display text-[19px] font-extrabold tracking-[-0.02em] text-navy-950">
+            <span className="font-display text-[19px] font-bold tracking-[-0.03em] text-ink">
               {formatCurrency(product.priceCents)}
             </span>
             {onSale && product.compareAtPriceCents !== null ? (
@@ -155,12 +162,14 @@ export function ProductCard({
             ) : null}
           </div>
           {lowStock ? (
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700">
-              <span className="size-1.5 bg-amber-600" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2 py-1 text-[10px] font-semibold text-volt-deep">
+              <span className="size-1.5 rounded-full bg-volt" aria-hidden="true" />
               Only {product.stock} left
             </span>
           ) : null}
-          {soldOut ? <span className="text-[11px] font-bold text-slate-500">Out of stock</span> : null}
+          {soldOut ? (
+            <span className="text-[10.5px] font-semibold text-slate-500">Out of stock</span>
+          ) : null}
         </div>
       </div>
     </article>

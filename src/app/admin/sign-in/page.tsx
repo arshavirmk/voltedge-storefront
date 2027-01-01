@@ -21,7 +21,7 @@ export default function AdminSignInPage() {
         description="Use the published admin credentials to manage demo products, inventory levels and order statuses. The admin session stays on this browser only."
         size="lg"
       />
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-canvas">
         <div className="container-page">
           <div className="mx-auto max-w-5xl">
             <Suspense fallback={<AdminAuthSkeleton />}>

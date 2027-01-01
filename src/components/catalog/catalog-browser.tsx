@@ -48,14 +48,14 @@ interface CatalogBrowserProps {
 }
 
 const filterLabelClass =
-  "font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-600";
+  "font-mono text-[9.5px] font-semibold uppercase tracking-[0.11em] text-slate-500";
 
 function filterRowClass(selected: boolean): string {
   return cn(
-    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[3px] border-l-2 px-2.5 py-2 text-left text-[13px] transition-colors",
+    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-volt",
     selected
-      ? "border-amber-500 bg-navy-950 font-bold text-white"
-      : "border-transparent text-slate-700 hover:border-slate-300 hover:bg-canvas hover:text-navy-950",
+      ? "bg-volt font-semibold text-white shadow-[0_8px_18px_-12px_rgba(36,107,253,0.9)]"
+      : "text-slate-700 hover:bg-mist hover:text-ink",
   );
 }
 
@@ -112,7 +112,7 @@ function PriceFilterForm({
     <form onSubmit={handleSubmit} noValidate>
       <div className="grid grid-cols-2 gap-2.5">
         <div>
-          <label htmlFor="filter-min-price" className="mb-1 block text-xs font-semibold text-slate-700">
+          <label htmlFor="filter-min-price" className="mb-1.5 block text-xs font-medium text-slate-600">
             Min ($)
           </label>
           <Input
@@ -130,7 +130,7 @@ function PriceFilterForm({
           />
         </div>
         <div>
-          <label htmlFor="filter-max-price" className="mb-1 block text-xs font-semibold text-slate-700">
+          <label htmlFor="filter-max-price" className="mb-1.5 block text-xs font-medium text-slate-600">
             Max ($)
           </label>
           <Input
@@ -307,20 +307,20 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
   const hasActiveFilters = chips.length > 0;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-9">
-      <aside aria-label="Catalog filters" className="lg:sticky lg:top-[122px] lg:self-start">
+    <div className="grid gap-8 lg:grid-cols-[268px_minmax(0,1fr)] lg:gap-9">
+      <aside aria-label="Catalog filters" className="lg:sticky lg:top-[112px] lg:self-start">
         <button
           type="button"
           onClick={() => setFiltersOpen((previous) => !previous)}
           aria-expanded={filtersOpen}
           aria-controls="catalog-filters"
-          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-navy-950 transition hover:border-navy-950 lg:hidden"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-sm font-semibold text-ink shadow-[0_10px_26px_-22px_rgba(14,34,56,0.45)] transition hover:border-volt/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt lg:hidden"
         >
           <span className="flex items-center gap-2">
-            <SlidersHorizontal size={16} aria-hidden="true" />
+            <SlidersHorizontal size={16} className="text-volt-deep" aria-hidden="true" />
             Filters &amp; refinements
             {activeFacetCount > 0 ? (
-              <span className="rounded-[2px] bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold leading-4 text-black">
+              <span className="rounded-full bg-volt px-2 py-0.5 text-[10px] font-semibold leading-4 text-white">
                 {activeFacetCount}
               </span>
             ) : null}
@@ -335,7 +335,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         <div
           id="catalog-filters"
           className={cn(
-            "mt-3 space-y-6 rounded-md border border-slate-300 bg-white p-5 lg:mt-0 lg:block lg:max-h-[calc(100vh-146px)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-none lg:border-0 lg:border-t-2 lg:border-navy-950 lg:bg-transparent lg:p-0 lg:pb-2 lg:pt-5 lg:pr-4",
+            "mt-3 max-h-[calc(100vh-146px)] space-y-6 overflow-y-auto overscroll-contain rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_55px_-45px_rgba(14,34,56,0.45)] lg:mt-0 lg:block",
             filtersOpen ? "block" : "hidden",
           )}
         >
@@ -344,7 +344,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
               <p id="filter-category-label" className={filterLabelClass}>
                 Category
               </p>
-              <div role="group" aria-labelledby="filter-category-label" className="mt-2 space-y-0.5">
+              <div role="group" aria-labelledby="filter-category-label" className="mt-2.5 space-y-1">
                 <button
                   type="button"
                   onClick={() => applyPatch({ category: undefined, page: 1 })}
@@ -354,8 +354,8 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                   <span className="truncate">All categories</span>
                   <span
                     className={cn(
-                      "text-[11px] font-semibold tabular-nums",
-                      !query.category ? "text-slate-300" : "text-slate-500",
+                      "text-[11px] font-medium tabular-nums",
+                      !query.category ? "text-white" : "text-slate-500",
                     )}
                   >
                     {products.length}
@@ -374,8 +374,8 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                       <span className="truncate">{category.shortName}</span>
                       <span
                         className={cn(
-                          "text-[11px] font-semibold tabular-nums",
-                          selected ? "text-slate-300" : "text-slate-500",
+                          "text-[11px] font-medium tabular-nums",
+                          selected ? "text-white" : "text-slate-500",
                         )}
                       >
                         {categoryCounts[category.slug] ?? 0}
@@ -417,7 +417,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
             <p id="filter-availability-label" className={filterLabelClass}>
               Availability
             </p>
-            <div role="group" aria-labelledby="filter-availability-label" className="mt-2 space-y-0.5">
+            <div role="group" aria-labelledby="filter-availability-label" className="mt-2.5 space-y-1">
               {AVAILABILITY_FILTERS.map((value: AvailabilityFilter) => {
                 const selected = (query.availability ?? "all") === value;
                 return (
@@ -443,7 +443,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
 
           <div>
             <p className={filterLabelClass}>Price</p>
-            <div className="mt-2">
+            <div className="mt-2.5">
               <PriceFilterForm
                 key={`${query.minPrice ?? ""}:${query.maxPrice ?? ""}`}
                 query={query}
@@ -456,7 +456,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
           </div>
 
           {hasActiveFilters ? (
-            <div className="border-t border-slate-300 pt-4">
+            <div className="border-t border-line pt-4">
               <Button type="button" variant="outline" size="sm" onClick={clearAll} className="w-full">
                 Clear all filters
               </Button>
@@ -470,7 +470,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
           <div className="relative min-w-0 flex-1">
             <Search
               size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
               aria-hidden="true"
             />
             <Input
@@ -482,33 +482,33 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
               placeholder="Search products, brands or SKUs…"
               autoComplete="off"
               spellCheck={false}
-              className="h-11 pl-9 pr-9"
+              className="h-12 rounded-2xl pl-10 pr-10"
             />
             {urlQ ? (
               <button
                 type="button"
                 onClick={() => applyPatch({ q: undefined, page: 1 })}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[2px] text-slate-500 transition hover:bg-navy-950 hover:text-white"
+                className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-slate-500 transition hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
               >
-                <X size={15} aria-hidden="true" />
+                <X size={14} aria-hidden="true" />
               </button>
             ) : null}
           </div>
-          <Button type="submit" variant="secondary" className="h-11 shrink-0 px-5">
+          <Button type="submit" variant="primary" className="h-12 shrink-0 px-6">
             Search
           </Button>
         </form>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-slate-300 py-3 sm:mt-5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-y border-line py-3.5 sm:mt-5">
           <p role="status" aria-live="polite" className="text-sm text-slate-600">
             {results.total === 0 ? (
               "No products found"
             ) : (
               <>
-                Showing <span className="font-bold text-navy-950">{startIndex}</span>–
-                <span className="font-bold text-navy-950">{endIndex}</span> of{" "}
-                <span className="font-bold text-navy-950">{results.total}</span>{" "}
+                Showing <span className="font-semibold text-ink">{startIndex}</span>–
+                <span className="font-semibold text-ink">{endIndex}</span> of{" "}
+                <span className="font-semibold text-ink">{results.total}</span>{" "}
                 {results.total === 1 ? "product" : "products"}
               </>
             )}
@@ -516,7 +516,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
           </p>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="catalog-sort" className="text-xs font-semibold text-slate-500">
+            <label htmlFor="catalog-sort" className="text-xs font-medium text-slate-500">
               Sort by
             </label>
             <Select
@@ -530,7 +530,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                   page: 1,
                 });
               }}
-              className="h-10 w-auto min-w-[172px] py-2 text-[13px] font-semibold"
+              className="h-10 w-auto min-w-[176px] rounded-xl py-2 text-[13px] font-medium"
             >
               {CATALOG_SORTS.map((sort) => (
                 <option key={sort} value={sort}>
@@ -542,13 +542,13 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         </div>
 
         {chips.length > 0 ? (
-          <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Active filters">
+          <div className="mt-3.5 flex flex-wrap items-center gap-2" role="group" aria-label="Active filters">
             {chips.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
                 onClick={chip.onRemove}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white py-1.5 pl-2.5 pr-2 text-xs font-semibold text-navy-900 transition hover:border-navy-900 hover:bg-canvas"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white py-1.5 pl-3 pr-2.5 text-xs font-medium text-ink transition hover:border-volt/40 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
               >
                 {chip.label}
                 <X size={12} className="text-slate-500" aria-hidden="true" />
@@ -558,7 +558,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
             <button
               type="button"
               onClick={clearAll}
-              className="cursor-pointer rounded-[3px] px-2 py-1.5 text-xs font-bold text-navy-800 underline decoration-amber-500 decoration-2 underline-offset-4 transition hover:text-amber-700"
+              className="cursor-pointer rounded-full px-2.5 py-1.5 text-xs font-semibold text-ink underline decoration-volt decoration-2 underline-offset-4 transition hover:text-volt-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
             >
               Clear all
             </button>
@@ -566,11 +566,11 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         ) : null}
 
         {results.items.length === 0 ? (
-          <div className="mt-5 flex flex-col items-center justify-center rounded-md border border-dashed border-slate-300 bg-canvas px-6 py-14 text-center">
-            <span className="flex size-14 items-center justify-center border border-slate-300 bg-white text-navy-700">
+          <div className="mt-5 flex flex-col items-center justify-center rounded-[26px] border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+            <span className="flex size-14 items-center justify-center rounded-2xl bg-mist text-volt-deep">
               <PackageSearch size={26} aria-hidden="true" />
             </span>
-            <h2 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-navy-950">
+            <h2 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
               {query.q ? `No matches for “${query.q}”` : "No products match these filters."}
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
@@ -595,12 +595,12 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
         )}
 
         {results.totalPages > 1 ? (
-          <nav aria-label="Catalog pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <nav aria-label="Catalog pagination" className="mt-12 flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => goToPage(results.page - 1)}
               disabled={results.page <= 1}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white px-3.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-300"
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink transition hover:border-volt/40 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-white"
             >
               <ChevronLeft size={16} aria-hidden="true" />
               Previous
@@ -615,10 +615,10 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
                   aria-current={current ? "page" : undefined}
                   aria-label={`Page ${pageNumber}`}
                   className={cn(
-                    "size-10 cursor-pointer rounded-[3px] border text-sm font-bold transition",
+                    "size-10 cursor-pointer rounded-full border text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt",
                     current
-                      ? "border-navy-950 bg-navy-950 text-white"
-                      : "border-slate-300 bg-white text-navy-900 hover:border-navy-900",
+                      ? "border-volt bg-volt text-white shadow-[0_8px_18px_-12px_rgba(36,107,253,0.9)]"
+                      : "border-line bg-white text-ink hover:border-volt/40 hover:bg-mist",
                   )}
                 >
                   {pageNumber}
@@ -629,7 +629,7 @@ export function CatalogBrowser({ basePath, fixedCategory }: CatalogBrowserProps)
               type="button"
               onClick={() => goToPage(results.page + 1)}
               disabled={results.page >= results.totalPages}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white px-3.5 text-sm font-semibold text-navy-900 transition hover:border-navy-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-300"
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink transition hover:border-volt/40 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-white"
             >
               Next
               <ChevronRight size={16} aria-hidden="true" />

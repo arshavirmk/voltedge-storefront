@@ -23,8 +23,8 @@ export function QuantityStepper({
   disabled = false,
 }: QuantityStepperProps) {
   const buttonClass = cn(
-    "inline-flex cursor-pointer items-center justify-center text-navy-900 transition-colors hover:bg-navy-950 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-navy-900",
-    compact ? "size-9" : "size-11",
+    "inline-flex cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-volt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-ink",
+    compact ? "size-8" : "size-10",
   );
   const safeMax = Math.max(min, max);
 
@@ -32,7 +32,7 @@ export function QuantityStepper({
     <div
       role="group"
       aria-label={`Quantity for ${productName}`}
-      className="inline-flex items-center overflow-hidden rounded-[3px] border border-slate-300 bg-white"
+      className="inline-flex items-center gap-0.5 overflow-hidden rounded-full border border-line bg-mist p-1"
     >
       <button
         type="button"
@@ -47,8 +47,8 @@ export function QuantityStepper({
         aria-live="polite"
         aria-label={`Quantity: ${value}`}
         className={cn(
-          "select-none text-center font-bold tabular-nums text-navy-950",
-          compact ? "min-w-8 text-sm" : "min-w-11 text-[15px]",
+          "select-none text-center font-semibold tabular-nums text-ink",
+          compact ? "min-w-7 text-sm" : "min-w-10 text-[15px]",
         )}
       >
         {value}

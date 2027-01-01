@@ -80,10 +80,10 @@ function ProfileContent({ user }: { user: DemoUser }) {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950">
-          Profile & security
+        <h2 className="type-condensed text-3xl leading-tight tracking-[-0.035em] text-ink">
+          Profile &amp; security
         </h2>
-        <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
+        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-600">
           Update the contact details attached to your local demo account. They prefill the demo
           checkout when you are signed in.
         </p>
@@ -92,16 +92,16 @@ function ProfileContent({ user }: { user: DemoUser }) {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <section
           aria-labelledby="profile-details-heading"
-          className="border border-slate-300 border-t-2 border-t-navy-950 bg-white p-4 sm:p-5"
+          className="rounded-[24px] border border-line bg-white p-4 shadow-[0_24px_50px_-42px_rgba(14,34,56,0.38)] sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3
               id="profile-details-heading"
-              className="font-display text-[16px] font-extrabold uppercase tracking-[-0.005em] text-navy-950"
+              className="font-display text-[16px] font-semibold tracking-[-0.015em] text-ink"
             >
               Profile details
             </h3>
-            <span className="text-[11px] text-slate-500">
+            <span className="rounded-full bg-mist px-2.5 py-1 font-mono text-[10px] text-slate-500">
               Member since {formatDate(user.createdAt)}
             </span>
           </div>
@@ -110,7 +110,7 @@ function ProfileContent({ user }: { user: DemoUser }) {
             {submitError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
+                className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-900"
               >
                 <CircleAlert size={16} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
                 <span>{submitError}</span>
@@ -169,12 +169,12 @@ function ProfileContent({ user }: { user: DemoUser }) {
         </section>
 
         <div className="space-y-5">
-          <section className="border border-slate-300 bg-white p-4 sm:p-5">
-            <span className="flex size-10 items-center justify-center border border-slate-300 bg-canvas text-navy-800">
+          <section className="rounded-[24px] border border-line bg-white p-4 sm:p-5">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-ink text-aqua">
               <Lock size={18} aria-hidden="true" />
             </span>
-            <h3 className="mt-3.5 font-display text-[16px] font-extrabold uppercase tracking-[-0.005em] text-navy-950">
-              Demo account & security
+            <h3 className="mt-3.5 font-display text-[16px] font-semibold tracking-[-0.015em] text-ink">
+              Demo account &amp; security
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
               This account exists only in this browser. Its password is kept as a local obfuscation
@@ -197,8 +197,8 @@ function ProfileContent({ user }: { user: DemoUser }) {
             </ul>
           </section>
 
-          <section className="border border-slate-300 bg-white p-4 sm:p-5">
-            <h3 className="font-display text-[16px] font-extrabold uppercase tracking-[-0.005em] text-navy-950">
+          <section className="rounded-[24px] border border-line bg-white p-4 sm:p-5">
+            <h3 className="font-display text-[16px] font-semibold tracking-[-0.015em] text-ink">
               Need a clean slate?
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-600">

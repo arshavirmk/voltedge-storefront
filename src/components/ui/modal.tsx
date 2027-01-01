@@ -88,18 +88,21 @@ export function Modal({
           "flex flex-col overflow-hidden bg-white",
           variant === "drawer"
             ? "drawer-enter h-full"
-            : "modal-enter max-h-[min(90dvh,880px)] border border-slate-300 shadow-[var(--shadow-float)]",
+            : "modal-enter max-h-[min(90dvh,880px)] rounded-[26px] border border-line shadow-[0_32px_80px_-32px_rgba(14,34,56,0.55)]",
         )}
       >
         {hideHeader ? null : (
           <div
             className={cn(
-              "flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6",
+              "flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6",
               headerClassName,
             )}
           >
             <div>
-              <h2 id={titleId} className="font-display text-lg font-bold tracking-[-0.02em] text-navy-950">
+              <h2
+                id={titleId}
+                className="font-display text-lg font-semibold tracking-[-0.02em] text-ink"
+              >
                 {title}
               </h2>
               {description ? <p className="mt-1 text-sm text-slate-600">{description}</p> : null}
@@ -108,7 +111,7 @@ export function Modal({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-transparent text-slate-600 transition hover:border-slate-300 hover:bg-canvas hover:text-navy-950"
+              className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-mist text-slate-600 transition hover:border-volt/40 hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
             >
               <X size={18} aria-hidden="true" />
             </button>

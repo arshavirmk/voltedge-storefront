@@ -72,7 +72,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         <div className="relative">
           <Search
             size={18}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
             aria-hidden="true"
           />
           <Input
@@ -88,7 +88,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             aria-label="Search products"
             aria-invalid={showMinLength}
             aria-describedby={showMinLength ? "site-search-min" : undefined}
-            className="h-12 rounded-[3px] border-slate-300 pl-11 pr-4 text-[15px]"
+            className="h-13 rounded-2xl border-line bg-mist/60 pl-11 pr-4 text-[15px]"
             autoComplete="off"
             spellCheck={false}
           />
@@ -101,16 +101,16 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
         {!isSearchable ? (
           <div className="mt-5">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
+            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               Popular searches
             </p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {SUGGESTIONS.map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
                   onClick={() => applySuggestion(suggestion)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-navy-800 transition hover:border-navy-950 hover:bg-navy-950 hover:text-white focus-visible:outline-navy-950"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-volt hover:bg-volt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
                 >
                   {suggestion}
                 </button>
@@ -118,7 +118,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             </div>
           </div>
         ) : visibleResults.length > 0 ? (
-          <ul className="mt-4 border-t border-slate-200" aria-label="Search results">
+          <ul className="mt-4 border-t border-line" aria-label="Search results">
             {visibleResults.map((product) => {
               const image = product.images[0];
               const onSale = product.compareAtPriceCents !== null && product.compareAtPriceCents > product.priceCents;
@@ -127,9 +127,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   <Link
                     href={`/product/${product.slug}`}
                     onClick={onClose}
-                    className="flex items-center gap-3.5 border-b border-slate-200 px-1 py-3 transition-colors hover:bg-canvas"
+                    className="flex items-center gap-3.5 rounded-2xl border-b border-line px-2 py-3 transition-colors last:border-b-0 hover:bg-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-volt"
                   >
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-[2px] border border-slate-200 bg-slate-100">
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl border border-line bg-mist">
                       <Image
                         src={image?.src ?? "/images/editorial/hero.jpg"}
                         alt=""
@@ -139,19 +139,23 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-700">
+                      <span className="block font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-volt-deep">
                         {BRAND_MAP[product.brand]?.name ?? product.brand}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm font-bold text-navy-950">
+                      <span className="mt-0.5 block truncate text-sm font-semibold text-ink">
                         {product.name}
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-500">
                         {product.sku}
-                        {product.stock <= 0 ? " · Out of stock" : product.stock <= 5 ? ` · Only ${product.stock} left` : ""}
+                        {product.stock <= 0
+                          ? " · Out of stock"
+                          : product.stock <= 5
+                            ? ` · Only ${product.stock} left`
+                            : ""}
                       </span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="font-display text-sm font-extrabold text-navy-950">
+                      <span className="font-display text-sm font-semibold text-ink">
                         {formatCurrency(product.priceCents)}
                       </span>
                       {onSale ? <Badge tone="sale">Sale</Badge> : null}
@@ -162,8 +166,11 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             })}
           </ul>
         ) : (
-          <div className="mt-5 rounded-md border border-dashed border-slate-300 bg-canvas px-4 py-6 text-center" role="status">
-            <p className="text-sm font-bold text-navy-950">No matches for “{trimmed}”</p>
+          <div
+            className="mt-5 rounded-2xl border border-dashed border-line bg-mist/70 px-4 py-6 text-center"
+            role="status"
+          >
+            <p className="text-sm font-semibold text-ink">No matches for “{trimmed}”</p>
             <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
               Try a shorter keyword, a brand name or a product SKU. You can also browse the full catalog with
               filters.
@@ -171,7 +178,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <p className="text-xs text-slate-500" aria-live="polite">
             {isSearchable
               ? matches.length > 6

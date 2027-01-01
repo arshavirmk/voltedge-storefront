@@ -84,13 +84,13 @@ function AdminProductsContent() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-slate-300 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
-            <span className="h-px w-5 bg-amber-600" aria-hidden="true" />
+          <p className="eyebrow flex items-center gap-2 text-volt-deep">
+            <span className="h-px w-5 bg-volt" aria-hidden="true" />
             Catalog / Register
           </p>
-          <h2 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950 sm:text-[1.75rem]">
+          <h2 className="type-condensed mt-2 text-3xl leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
             Products
           </h2>
           <p className="mt-1.5 text-sm text-slate-600">
@@ -104,12 +104,12 @@ function AdminProductsContent() {
         </ButtonLink>
       </div>
 
-      <div className="mt-5 border border-slate-300 bg-white">
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-canvas/70 px-4 py-2.5">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+      <div className="mt-5 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)]">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-mist/60 px-4 py-3">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             Filter / Catalog index
           </p>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             {products.length} SKUs
           </p>
         </div>
@@ -151,12 +151,12 @@ function AdminProductsContent() {
         </div>
       </div>
 
-      <div className="mt-5 border border-slate-300 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-canvas/70 px-4 py-2.5">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+      <div className="mt-5 overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_50px_-42px_rgba(14,34,56,0.35)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-mist/60 px-4 py-3">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
             Catalog rows / {filtered.length} shown
           </p>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-700">
+          <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-volt-deep">
             Local browser data
           </p>
         </div>
@@ -166,34 +166,32 @@ function AdminProductsContent() {
               Local demo catalog products with price, stock and actions
             </caption>
             <thead>
-              <tr className="border-b border-slate-300 bg-white text-[10px] uppercase tracking-[0.12em] text-slate-500">
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+              <tr className="border-b border-line bg-white text-[10px] uppercase tracking-[0.1em] text-slate-500">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Product
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Category / Brand
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Price
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Stock
                 </th>
-                <th scope="col" className="px-4 py-3 font-mono font-bold">
+                <th scope="col" className="px-4 py-3 font-mono font-semibold">
                   Flags
                 </th>
-                <th scope="col" className="px-4 py-3 text-right font-mono font-bold">
+                <th scope="col" className="px-4 py-3 text-right font-mono font-semibold">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-line">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-14 text-center">
-                    <p className="text-sm font-bold text-navy-950">
-                      No products match those filters
-                    </p>
+                    <p className="text-sm font-semibold text-ink">No products match those filters</p>
                     <p className="mt-1 text-xs text-slate-500">
                       Try a different search term or category.
                     </p>
@@ -212,10 +210,10 @@ function AdminProductsContent() {
                 </tr>
               ) : (
                 filtered.map((product) => (
-                  <tr key={product.id} className="align-middle transition-colors hover:bg-canvas/60">
+                  <tr key={product.id} className="align-middle transition-colors hover:bg-mist/50">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
-                        <span className="relative size-11 shrink-0 overflow-hidden border border-slate-200 bg-canvas">
+                        <span className="relative size-11 shrink-0 overflow-hidden rounded-xl border border-line bg-mist">
                           {product.images[0] ? (
                             <Image
                               src={product.images[0].src}
@@ -227,7 +225,7 @@ function AdminProductsContent() {
                           ) : null}
                         </span>
                         <span className="min-w-0">
-                          <span className="block max-w-[230px] truncate text-[13px] font-bold text-navy-950">
+                          <span className="block max-w-[230px] truncate text-[13px] font-semibold text-ink">
                             {product.name}
                           </span>
                           <span className="mt-0.5 block font-mono text-[11px] text-slate-500">
@@ -237,7 +235,7 @@ function AdminProductsContent() {
                       </div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="block text-[13px] font-semibold text-navy-900">
+                      <span className="block text-[13px] font-semibold text-ink">
                         {CATEGORY_MAP[product.category].name}
                       </span>
                       <span className="mt-0.5 block text-xs text-slate-500">
@@ -245,7 +243,7 @@ function AdminProductsContent() {
                       </span>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5">
-                      <span className="block font-mono text-[13px] font-bold tabular-nums text-navy-950">
+                      <span className="block font-mono text-[13px] font-semibold tabular-nums text-ink">
                         {formatCurrency(product.priceCents)}
                       </span>
                       {product.compareAtPriceCents ? (
@@ -295,7 +293,7 @@ function AdminProductsContent() {
         </div>
       </div>
 
-      <p className="mt-4 border-l-2 border-slate-300 pl-3 text-xs leading-relaxed text-slate-500">
+      <p className="mt-4 border-l-2 border-line pl-3 text-xs leading-relaxed text-slate-500">
         Deleting a product removes it from this browser&rsquo;s storefront catalog and cleans it out of
         local carts. Existing orders keep their saved item snapshots. Use Reset demo to restore the
         seeded catalog.
@@ -309,7 +307,7 @@ function AdminProductsContent() {
       >
         {pendingDelete ? (
           <div className="p-5 sm:p-6">
-            <div className="flex gap-3 border border-red-200 border-l-[3px] border-l-red-600 bg-red-50 p-3.5">
+            <div className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-3.5">
               <CircleAlert size={18} className="mt-0.5 shrink-0 text-red-600" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-red-900">
                 You are about to delete <strong>{pendingDelete.name}</strong> (SKU{" "}

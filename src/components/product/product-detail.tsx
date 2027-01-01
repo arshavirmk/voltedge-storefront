@@ -36,25 +36,25 @@ import type { Product } from "@/types";
 
 function ProductDetailSkeleton() {
   return (
-    <div className="bg-canvas pb-16 pt-8" aria-hidden="true">
+    <div className="bg-mist pb-16 pt-8" aria-hidden="true">
       <div className="container-page">
-        <div className="h-4 w-64 animate-pulse rounded bg-slate-200" />
+        <div className="h-4 w-64 animate-pulse rounded-full bg-slate-200" />
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <div className="aspect-[4/5] w-full animate-pulse rounded-[2px] bg-slate-200" />
+            <div className="aspect-[4/5] w-full animate-pulse rounded-[26px] bg-slate-200" />
             <div className="mt-4 flex gap-3">
               {Array.from({ length: 3 }, (_, index) => (
-                <div key={index} className="aspect-[4/5] w-20 animate-pulse rounded-[2px] bg-slate-200" />
+                <div key={index} className="aspect-[4/5] w-20 animate-pulse rounded-[14px] bg-slate-200" />
               ))}
             </div>
           </div>
           <div className="space-y-4 lg:col-span-6">
-            <div className="h-4 w-40 animate-pulse rounded bg-slate-200" />
-            <div className="h-12 w-4/5 animate-pulse rounded bg-slate-200" />
-            <div className="h-5 w-48 animate-pulse rounded bg-slate-100" />
-            <div className="h-12 w-40 animate-pulse rounded bg-slate-200" />
-            <div className="h-20 w-full animate-pulse rounded bg-slate-100" />
-            <div className="h-44 w-full animate-pulse rounded-[3px] bg-slate-200" />
+            <div className="h-4 w-40 animate-pulse rounded-full bg-slate-200" />
+            <div className="h-12 w-4/5 animate-pulse rounded-xl bg-slate-200" />
+            <div className="h-5 w-48 animate-pulse rounded-full bg-slate-100" />
+            <div className="h-12 w-40 animate-pulse rounded-xl bg-slate-200" />
+            <div className="h-20 w-full animate-pulse rounded-xl bg-slate-100" />
+            <div className="h-44 w-full animate-pulse rounded-[24px] bg-slate-200" />
           </div>
         </div>
       </div>
@@ -83,24 +83,25 @@ export function ProductDetail({ slug }: { slug: string }) {
   if (!product) {
     if (!hydrated) return <ProductDetailSkeleton />;
     return (
-      <section className="bg-canvas py-20 sm:py-24">
+      <section className="bg-mist py-20 sm:py-24">
         <div className="container-page">
-          <div className="relative mx-auto max-w-xl border border-slate-300 bg-white p-8 sm:p-10">
-            <div className="absolute left-0 top-0 h-[3px] w-24 bg-amber-500" aria-hidden="true" />
-            <span className="flex size-12 items-center justify-center border border-slate-300 text-navy-700">
+          <div className="relative mx-auto max-w-xl overflow-hidden rounded-[28px] border border-line bg-white p-8 shadow-[0_28px_65px_-42px_rgba(14,34,56,0.45)] sm:p-10">
+            <div
+              className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.14),transparent_68%)]"
+              aria-hidden="true"
+            />
+            <span className="relative flex size-12 items-center justify-center rounded-2xl bg-mist text-volt-deep">
               <PackageSearch size={24} aria-hidden="true" />
             </span>
-            <p className="mt-6 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-amber-700">
-              Circuit not found
-            </p>
-            <h1 className="mt-2 font-display text-2xl font-extrabold tracking-[-0.03em] text-navy-950 sm:text-3xl">
-              This product isn’t in your local catalog
+            <p className="eyebrow relative mt-6 text-volt-deep">Circuit not found</p>
+            <h1 className="relative mt-2.5 font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+              This product isn&rsquo;t in your local catalog
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="relative mt-3 text-sm leading-relaxed text-slate-600">
               It may have been removed in the admin demo, or the link is out of date. Reset the demo data
               to restore the original catalog, or keep browsing the rest of the line card.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="relative mt-6 flex flex-wrap items-center gap-3">
               <ButtonLink href="/shop">
                 Browse the shop
                 <ArrowRight size={16} aria-hidden="true" />
@@ -164,8 +165,12 @@ export function ProductDetail({ slug }: { slug: string }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-slate-200 bg-canvas pb-14 pt-5 sm:pt-7 lg:pb-20">
+      <section className="relative overflow-hidden border-b border-line bg-mist pb-14 pt-5 sm:pt-7 lg:pb-20">
         <div className="blueprint-grid-light pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -left-28 top-20 size-[440px] rounded-full bg-[radial-gradient(circle,rgba(36,107,253,0.1),transparent_66%)]"
+          aria-hidden="true"
+        />
         <div className="container-page relative">
           <Breadcrumbs
             items={[
@@ -179,9 +184,8 @@ export function ProductDetail({ slug }: { slug: string }) {
           <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             <div className="min-w-0 lg:col-span-6">
               <div className="lg:sticky lg:top-[112px]">
-                <div className="relative border border-navy-950 bg-white p-2 shadow-[10px_10px_0_0_#d5d0c2] sm:p-2.5">
-                  <div className="busbar-draw delay-1 absolute left-0 top-0 z-10 h-full w-[5px] bg-amber-500" aria-hidden="true" />
-                  <div className="relative aspect-[4/5] overflow-hidden bg-slate-100">
+                <div className="relative overflow-hidden rounded-[30px] border border-white/80 bg-white p-2.5 shadow-[0_32px_75px_-42px_rgba(14,34,56,0.5)] sm:p-3">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-slate-100">
                     <Image
                       key={mainImage.src}
                       src={mainImage.src}
@@ -191,21 +195,21 @@ export function ProductDetail({ slug }: { slug: string }) {
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="gallery-swap object-cover"
                     />
-                    <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap gap-1.5 p-3 sm:p-4">
+                    <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap gap-1.5 p-4">
                       {onSale ? <Badge tone="sale">Sale</Badge> : null}
                       {product.isNew ? <Badge tone="new">New</Badge> : null}
                       {product.isBestSeller ? <Badge tone="best">Best seller</Badge> : null}
                     </div>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-navy-950/90 via-navy-950/25 to-transparent p-4 pt-16 text-white sm:p-5">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent p-4 pt-20 text-white sm:p-5">
                       <div>
-                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-amber-400">
+                        <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.11em] text-aqua">
                           {String(safeImageIndex + 1).padStart(2, "0")} / {String(product.images.length).padStart(2, "0")}
                         </p>
-                        <p className="mt-1 font-display text-[15px] font-bold tracking-[-0.01em] text-white">
+                        <p className="mt-1.5 font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
                           {mainImage.label}
                         </p>
                       </div>
-                      <span className="hidden rounded-[2px] bg-white px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-navy-950 sm:inline">
+                      <span className="hidden rounded-full bg-white/95 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-ink backdrop-blur sm:inline">
                         {product.sku}
                       </span>
                     </div>
@@ -224,10 +228,10 @@ export function ProductDetail({ slug }: { slug: string }) {
                           aria-label={`Show image ${index + 1}: ${image.label}`}
                           aria-pressed={selected}
                           className={cn(
-                            "relative aspect-[4/5] w-[68px] cursor-pointer overflow-hidden border bg-slate-100 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:w-[76px]",
+                            "relative aspect-[4/5] w-[68px] cursor-pointer overflow-hidden rounded-[14px] border-2 bg-slate-100 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt sm:w-[76px]",
                             selected
-                              ? "border-navy-950 ring-2 ring-amber-500 ring-offset-2 ring-offset-canvas"
-                              : "border-slate-300 opacity-80 hover:border-navy-950 hover:opacity-100",
+                              ? "border-volt ring-2 ring-volt/25 ring-offset-2 ring-offset-mist"
+                              : "border-white opacity-80 shadow-sm hover:border-volt/40 hover:opacity-100",
                           )}
                         >
                           <Image
@@ -254,23 +258,22 @@ export function ProductDetail({ slug }: { slug: string }) {
             </div>
 
             <div className="min-w-0 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em]">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.11em]">
                 <Link
                   href={`/shop?brand=${product.brand}`}
-                  className="rounded-sm text-amber-700 underline-offset-4 hover:underline"
+                  className="rounded-full border border-line bg-white px-3 py-1.5 text-volt-deep transition hover:border-volt/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
                 >
                   {brand?.name ?? product.brand}
                 </Link>
-                <span className="size-1 bg-slate-400" aria-hidden="true" />
                 <Link
                   href={`/categories/${category.slug}`}
-                  className="rounded-sm text-slate-600 underline-offset-4 hover:text-navy-950 hover:underline"
+                  className="rounded-full border border-line bg-white px-3 py-1.5 text-slate-600 transition hover:border-ink/20 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
                 >
                   {category.name}
                 </Link>
               </div>
 
-              <h1 className="mt-4 font-display text-[clamp(2.15rem,4.2vw,3.35rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.025em] text-navy-950">
+              <h1 className="type-condensed mt-4 text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1] tracking-[-0.04em] text-ink">
                 {product.name}
               </h1>
 
@@ -278,14 +281,14 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <Rating value={product.rating} count={product.reviewCount} size={15} />
                 <a
                   href="#reviews"
-                  className="rounded-sm text-xs font-bold text-navy-800 underline decoration-slate-300 underline-offset-4 transition hover:decoration-amber-600"
+                  className="rounded-sm text-xs font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 transition hover:decoration-volt"
                 >
                   Read demo reviews
                 </a>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2 border-y border-navy-950/15 py-5">
-                <span className="type-condensed text-[3.1rem] leading-none text-navy-950">
+              <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-2 border-y border-ink/10 py-5">
+                <span className="type-condensed text-[3.1rem] leading-none text-ink">
                   {formatCurrency(product.priceCents)}
                 </span>
                 {onSale && product.compareAtPriceCents !== null ? (
@@ -299,12 +302,12 @@ export function ProductDetail({ slug }: { slug: string }) {
                     Save {formatCurrency(savingsCents)} ({percentOff}%)
                   </Badge>
                 ) : null}
-                <p className="w-full text-[11.5px] leading-relaxed text-slate-600">
+                <p className="w-full text-[11.5px] leading-relaxed text-slate-500">
                   USD. Demo pricing — no real payment is collected.
                 </p>
               </div>
 
-              <p className="mt-5 text-[15px] leading-relaxed text-slate-700">{product.shortDescription}</p>
+              <p className="mt-5 text-[15px] leading-relaxed text-slate-600">{product.shortDescription}</p>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Badge tone={stockTone[stockStatus]}>{getStockLabel(product.stock)}</Badge>
@@ -313,25 +316,22 @@ export function ProductDetail({ slug }: { slug: string }) {
                     Demo inventory: {product.stock} {product.stock === 1 ? "unit" : "units"}
                   </span>
                 ) : null}
-                <span className="hidden text-xs text-slate-400 sm:inline" aria-hidden="true">
-                  ·
-                </span>
                 <span className="text-xs text-slate-600">
-                  SKU: <span className="font-mono font-semibold text-navy-950">{product.sku}</span>
+                  SKU: <span className="font-mono font-semibold text-ink">{product.sku}</span>
                 </span>
               </div>
 
-              <div className="relative mt-6 border-t-[3px] border-amber-500 bg-navy-950 p-5 text-white sm:p-6">
+              <div className="relative mt-6 overflow-hidden rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_55px_-42px_rgba(14,34,56,0.5)] sm:p-6">
                 {soldOut ? (
                   <div>
-                    <p className="font-display text-lg font-bold text-white">This item is out of stock.</p>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">
+                    <p className="font-display text-lg font-semibold text-ink">This item is out of stock.</p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
                       It may return after a stock update in the admin demo or a demo reset. In the
                       meantime, browse related products below.
                     </p>
                     <ButtonLink
                       href={`/categories/${category.slug}`}
-                      variant="light"
+                      variant="primary"
                       size="md"
                       className="mt-4"
                     >
@@ -351,24 +351,24 @@ export function ProductDetail({ slug }: { slug: string }) {
                         type="button"
                         size="lg"
                         onClick={handleAddToCart}
-                        className="min-w-[190px] flex-1 rounded-[3px]"
+                        className="min-w-[190px] flex-1"
                       >
                         <ShoppingCart size={17} aria-hidden="true" />
-                        Add to cart · {formatCurrency(product.priceCents * effectiveQuantity)}
+                        Add to cart — {formatCurrency(product.priceCents * effectiveQuantity)}
                       </Button>
                     </div>
 
                     <Button
                       type="button"
-                      variant="outline-light"
+                      variant="outline"
                       onClick={handleBuyNow}
-                      className="mt-2.5 w-full rounded-[3px]"
+                      className="mt-2.5 w-full"
                     >
                       <Zap size={16} aria-hidden="true" />
                       Buy it now — demo checkout
                     </Button>
 
-                    <p className="mt-3 text-xs leading-relaxed text-slate-300">
+                    <p className="mt-3 text-xs leading-relaxed text-slate-500">
                       {lowStock
                         ? `Only ${product.stock} ${product.stock === 1 ? "unit" : "units"} left in the demo warehouse. `
                         : ""}
@@ -380,21 +380,29 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
 
               <ul className="mt-6 grid gap-x-5 gap-y-3 text-[13px] leading-snug text-slate-600 sm:grid-cols-2">
-                <li className="flex items-start gap-2">
-                  <Truck size={16} className="mt-px shrink-0 text-amber-700" aria-hidden="true" />
-                  <span>Free standard shipping on orders over $250 after discounts</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white text-volt-deep shadow-[0_1px_0_rgba(23,43,70,0.04)]">
+                    <Truck size={15} aria-hidden="true" />
+                  </span>
+                  <span className="pt-1">Free standard shipping on orders over $250 after discounts</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <RotateCcw size={16} className="mt-px shrink-0 text-amber-700" aria-hidden="true" />
-                  <span>30-day demo returns on unused items</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white text-volt-deep shadow-[0_1px_0_rgba(23,43,70,0.04)]">
+                    <RotateCcw size={15} aria-hidden="true" />
+                  </span>
+                  <span className="pt-1">30-day demo returns on unused items</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <ShieldCheck size={16} className="mt-px shrink-0 text-amber-700" aria-hidden="true" />
-                  <span>Spec-first listing with clearly labelled demo data</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white text-volt-deep shadow-[0_1px_0_rgba(23,43,70,0.04)]">
+                    <ShieldCheck size={15} aria-hidden="true" />
+                  </span>
+                  <span className="pt-1">Spec-first listing with clearly labelled demo data</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <MessageCircle size={16} className="mt-px shrink-0 text-amber-700" aria-hidden="true" />
-                  <span>Spec questions? support@voltedge.example (demo)</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white text-volt-deep shadow-[0_1px_0_rgba(23,43,70,0.04)]">
+                    <MessageCircle size={15} aria-hidden="true" />
+                  </span>
+                  <span className="pt-1">Spec questions? support@voltedge.example (demo)</span>
                 </li>
               </ul>
             </div>
@@ -405,32 +413,32 @@ export function ProductDetail({ slug }: { slug: string }) {
       <section className="section-pad bg-white">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="min-w-0 lg:col-span-7" data-reveal>
-            <p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
-              <span className="text-amber-700">01</span>
+            <p className="eyebrow text-slate-500">
+              <span className="text-volt-deep">01</span>
               <span className="h-px w-7 bg-slate-300" aria-hidden="true" />
               Product overview
             </p>
-            <h2 className="type-condensed mt-4 text-[clamp(2.6rem,4.8vw,4.2rem)] uppercase leading-[0.9] text-navy-950">
+            <h2 className="type-condensed mt-4 text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[0.94] tracking-[-0.04em] text-ink">
               Engineered
               <br />
               for the job.
             </h2>
-            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-700">{product.description}</p>
+            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600">{product.description}</p>
 
-            <h3 className="mt-9 font-display text-[15px] font-extrabold uppercase tracking-[0.04em] text-navy-950">
+            <h3 className="mt-9 font-display text-[15px] font-semibold tracking-[-0.01em] text-ink">
               Key features
             </h3>
-            <ul className="mt-3 grid gap-x-6 gap-y-0 border-t border-slate-200 sm:grid-cols-2">
+            <ul className="mt-3 grid gap-x-7 border-t border-line sm:grid-cols-2">
               {product.features.map((feature, index) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-2.5 border-b border-slate-200 py-3 text-sm leading-relaxed text-slate-700"
+                  className="flex items-start gap-3 border-b border-line py-3.5 text-sm leading-relaxed text-slate-700"
                 >
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center bg-amber-500 text-navy-950">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-volt/10 text-volt-deep">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="mr-1.5 font-mono text-[10px] font-bold text-slate-500">
+                    <span className="mr-1.5 font-mono text-[10px] font-semibold text-slate-500">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {feature}
@@ -441,12 +449,12 @@ export function ProductDetail({ slug }: { slug: string }) {
 
             {product.tags.length > 0 ? (
               <div className="mt-7 flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-xs font-bold text-slate-600">Related searches:</span>
+                <span className="mr-1 text-xs font-semibold text-slate-600">Related searches:</span>
                 {product.tags.slice(0, 6).map((tag) => (
                   <Link
                     key={tag}
                     href={`/shop?q=${encodeURIComponent(tag)}`}
-                    className="rounded-[2px] border border-slate-300 bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-navy-800 transition hover:border-navy-950 hover:bg-navy-950 hover:text-white"
+                    className="rounded-full border border-line bg-canvas px-3 py-1.5 text-[11.5px] font-medium text-slate-700 transition hover:border-volt hover:bg-volt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt"
                   >
                     {tag}
                   </Link>
@@ -454,10 +462,10 @@ export function ProductDetail({ slug }: { slug: string }) {
               </div>
             ) : null}
 
-            <div className="mt-8 flex items-start gap-3 border-l-[3px] border-amber-500 bg-canvas p-4">
-              <CircleAlert size={18} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
-              <p className="text-[13px] leading-relaxed text-navy-900">
-                <span className="font-bold">Compatibility check:</span> This is a fictional catalog with
+            <div className="mt-8 flex items-start gap-3 rounded-[20px] border border-volt/15 bg-volt/[0.045] p-4 sm:p-5">
+              <CircleAlert size={18} className="mt-0.5 shrink-0 text-volt-deep" aria-hidden="true" />
+              <p className="text-[13px] leading-relaxed text-slate-700">
+                <span className="font-semibold text-ink">Compatibility check:</span> This is a fictional catalog with
                 representative specs and stock photography. Formats can differ by region — for example BS
                 1363 sockets, E26 lamps or IEC-rated components. Confirm voltage, plug type, frequency
                 and local code requirements before specifying real equipment.
@@ -467,33 +475,33 @@ export function ProductDetail({ slug }: { slug: string }) {
 
           <div className="min-w-0 lg:col-span-5" data-reveal>
             <div className="lg:sticky lg:top-[112px]">
-              <div className="border border-slate-300 bg-white">
-                <div className="flex items-center justify-between gap-3 border-b-2 border-navy-950 px-5 py-4">
+              <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_60px_-45px_rgba(14,34,56,0.5)]">
+                <div className="flex items-center justify-between gap-3 border-b border-line bg-mist/70 px-5 py-4">
                   <div>
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-amber-700">
+                    <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.11em] text-volt-deep">
                       Spec sheet
                     </p>
-                    <h2 className="mt-1 font-display text-lg font-extrabold tracking-[-0.02em] text-navy-950">
+                    <h2 className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
                       Specifications
                     </h2>
                   </div>
-                  <span className="font-mono text-[10.5px] font-semibold text-slate-500">
+                  <span className="rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[9.5px] font-medium text-slate-500">
                     {product.specs.length} fields
                   </span>
                 </div>
-                <div className="px-5 py-1.5">
+                <div className="px-5 py-1">
                   <table className="w-full text-sm">
                     <caption className="sr-only">Specifications for {product.name}</caption>
                     <tbody>
                       {product.specs.map((spec) => (
-                        <tr key={spec.label} className="border-b border-slate-200 last:border-b-0">
+                        <tr key={spec.label} className="border-b border-line last:border-b-0">
                           <th
                             scope="row"
-                            className="w-[42%] py-3 pr-3 text-left align-top text-[12.5px] font-medium text-slate-600"
+                            className="w-[42%] py-3.5 pr-3 text-left align-top text-[12px] font-medium text-slate-500"
                           >
                             {spec.label}
                           </th>
-                          <td className="py-3 align-top text-[13px] font-semibold text-navy-950">
+                          <td className="py-3.5 align-top text-[13px] font-medium text-ink">
                             {spec.value}
                           </td>
                         </tr>
@@ -511,16 +519,16 @@ export function ProductDetail({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section id="reviews" className="scroll-mt-28 border-y border-slate-200 bg-canvas py-14 sm:py-16 lg:py-20">
+      <section id="reviews" className="scroll-mt-28 border-y border-line bg-canvas py-14 sm:py-16 lg:py-20">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end" data-reveal>
             <div className="max-w-2xl">
-              <p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
-                <span className="text-amber-700">02</span>
+              <p className="eyebrow text-slate-500">
+                <span className="text-volt-deep">02</span>
                 <span className="h-px w-7 bg-slate-300" aria-hidden="true" />
                 Customer feedback
               </p>
-              <h2 className="type-condensed mt-4 text-[clamp(2.6rem,4.8vw,4.2rem)] uppercase leading-[0.9] text-navy-950">
+              <h2 className="type-condensed mt-4 text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[0.94] tracking-[-0.04em] text-ink">
                 Demo reviews
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600">
@@ -528,8 +536,8 @@ export function ProductDetail({ slug }: { slug: string }) {
                 real customer feedback. They are intentionally excluded from product structured data.
               </p>
             </div>
-            <div className="border border-slate-300 bg-white px-5 py-4 lg:min-w-[270px]">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+            <div className="rounded-[20px] border border-line bg-white px-5 py-4 shadow-[0_18px_45px_-38px_rgba(14,34,56,0.5)] lg:min-w-[270px]">
+              <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                 Seeded average
               </p>
               <Rating
@@ -548,7 +556,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             {product.reviews.map((review, index) => (
               <article
                 key={review.id}
-                className="flex flex-col border-t-2 border-navy-950 bg-white p-5"
+                className="flex flex-col rounded-[22px] border border-line bg-white p-5 shadow-[0_20px_48px_-42px_rgba(14,34,56,0.5)]"
                 data-reveal
               >
                 <div className="flex items-center justify-between gap-3">
@@ -571,17 +579,17 @@ export function ProductDetail({ slug }: { slug: string }) {
                       />
                     ))}
                   </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500">
+                  <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                     R{String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-navy-950">
+                <h3 className="mt-4 font-display text-[16px] font-semibold leading-snug tracking-[-0.015em] text-ink">
                   {review.title}
                 </h3>
                 <p className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">{review.body}</p>
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-3.5">
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-3.5">
                   <div>
-                    <p className="text-xs font-bold text-navy-950">{review.author}</p>
+                    <p className="text-xs font-semibold text-ink">{review.author}</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">{review.role}</p>
                   </div>
                   <Badge tone="neutral">Demo review</Badge>
@@ -598,12 +606,12 @@ export function ProductDetail({ slug }: { slug: string }) {
           <div className="container-page">
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end" data-reveal>
               <div>
-                <p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
-                  <span className="text-amber-700">03</span>
+                <p className="eyebrow text-slate-500">
+                  <span className="text-volt-deep">03</span>
                   <span className="h-px w-7 bg-slate-300" aria-hidden="true" />
                   Keep building
                 </p>
-                <h2 className="type-condensed mt-4 text-[clamp(2.6rem,4.8vw,4.2rem)] uppercase leading-[0.9] text-navy-950">
+                <h2 className="type-condensed mt-4 text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[0.94] tracking-[-0.04em] text-ink">
                   More from
                   <br />
                   {category.shortName}.
